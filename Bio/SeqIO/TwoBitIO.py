@@ -219,18 +219,57 @@ class TwoBitIterator(SequenceIterator):
             sequence = _TwoBitSequenceData(stream, offset, dnaSize)
             data = stream.read(4)
             nBlockCount = int.from_bytes(data, byteorder, signed=False)
-            nBlockStarts = np.fromfile(stream, dtype=dtype, count=nBlockCount)
-            nBlockSizes = np.fromfile(stream, dtype=dtype, count=nBlockCount)
             sequence.nBlocks = np.empty((nBlockCount, 2), dtype="uint32")
-            sequence.nBlocks[:, 0] = nBlockStarts
-            sequence.nBlocks[:, 1] = nBlockStarts + nBlockSizes
+            if nBlockCount:
+                nBlockStarts = np.fromfile(stream, dtype=dtype, count=nBlockCount)
+                if max(nBlockStarts) > dnaSize:
+                    raise ValueError(
+                        f"Ns block start {max(nBlockStarts)} exceeds"
+                        f" DNA length {dnaSize} in sequence {name}"
+                    )
+                nBlockSizes = np.fromfile(stream, dtype=dtype, count=nBlockCount)
+                if max(nBlockSizes) > dnaSize:
+                    raise ValueError(
+                        f"Ns block length {max(nBlockSizes)} exceeds"
+                        f" DNA length {dnaSize} in sequence {name}"
+                    )
+                # With unsigned 4-byte integers, the addition in checking if
+                # start+size > dnaSize can overflow. But having confirmed tha
+                # all the block sizes are at most the DNA length, we can do a
+                # subtraction to find the largest possible block start given
+                # the total DNA size and block size:
+                if any(dnaSize - nBlockSizes < nBlockStarts):
+                    raise ValueError(
+                        "Computed Ns block end exceeds "
+                        f"DNA length {dnaSize} in sequence {name}"
+                    )
+                # And now the addition can't overflow...
+                sequence.nBlocks[:, 0] = nBlockStarts
+                sequence.nBlocks[:, 1] = nBlockStarts + nBlockSizes
             data = stream.read(4)
             maskBlockCount = int.from_bytes(data, byteorder, signed=False)
-            maskBlockStarts = np.fromfile(stream, dtype=dtype, count=maskBlockCount)
-            maskBlockSizes = np.fromfile(stream, dtype=dtype, count=maskBlockCount)
             sequence.maskBlocks = np.empty((maskBlockCount, 2), dtype="uint32")
-            sequence.maskBlocks[:, 0] = maskBlockStarts
-            sequence.maskBlocks[:, 1] = maskBlockStarts + maskBlockSizes
+            if maskBlockCount:
+                maskBlockStarts = np.fromfile(stream, dtype=dtype, count=maskBlockCount)
+                if max(maskBlockStarts) > dnaSize:
+                    raise ValueError(
+                        f"Mask block start {max(maskBlockStarts)} exceeds"
+                        f" DNA length {dnaSize} in sequence {name}"
+                    )
+                maskBlockSizes = np.fromfile(stream, dtype=dtype, count=maskBlockCount)
+                if max(maskBlockSizes) > dnaSize:
+                    raise ValueError(
+                        f"Mask block length {max(maskBlockSizes)} exceeds"
+                        f" DNA length {dnaSize} in sequence {name}"
+                    )
+                if any(dnaSize - maskBlockSizes < maskBlockStarts):
+                    raise ValueError(
+                        "Computed mask block end exceeds "
+                        f"DNA length {dnaSize} in sequence {name}"
+                    )
+                # Now the addition can't overflow
+                sequence.maskBlocks[:, 0] = maskBlockStarts
+                sequence.maskBlocks[:, 1] = maskBlockStarts + maskBlockSizes
             data = stream.read(4)
             reserved = int.from_bytes(data, byteorder, signed=False)
             if reserved != 0:
