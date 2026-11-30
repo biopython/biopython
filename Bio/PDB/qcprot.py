@@ -155,15 +155,15 @@ def qcp(coords1, coords2, natoms):
 
     qsqr = q1 * q1 + q2 * q2 + q3 * q3 + q4 * q4
 
-    evecprec = 1e-6
-    if qsqr < evecprec:
+    evecprec = 1e-12 * (E0**6)
+    if qsqr <= evecprec:
         q1 = a12 * a3344_4334 - a13 * a3244_4234 + a14 * a3243_4233
         q2 = -a11 * a3344_4334 + a13 * a3144_4134 - a14 * a3143_4133
         q3 = a11 * a3244_4234 - a12 * a3144_4134 + a14 * a3142_4132
         q4 = -a11 * a3243_4233 + a12 * a3143_4133 - a13 * a3142_4132
         qsqr = q1 * q1 + q2 * q2 + q3 * q3 + q4 * q4
 
-        if qsqr < evecprec:
+        if qsqr <= evecprec:
             a1324_1423 = a13 * a24 - a14 * a23
             a1224_1422 = a12 * a24 - a14 * a22
             a1223_1322 = a12 * a23 - a13 * a22
@@ -177,14 +177,14 @@ def qcp(coords1, coords2, natoms):
             q4 = -a41 * a1223_1322 + a42 * a1123_1321 - a43 * a1122_1221
             qsqr = q1 * q1 + q2 * q2 + q3 * q3 + q4 * q4
 
-            if qsqr < evecprec:
+            if qsqr <= evecprec:
                 q1 = a32 * a1324_1423 - a33 * a1224_1422 + a34 * a1223_1322
                 q2 = -a31 * a1324_1423 + a33 * a1124_1421 - a34 * a1123_1321
                 q3 = a31 * a1224_1422 - a32 * a1124_1421 + a34 * a1122_1221
                 q4 = -a31 * a1223_1322 + a32 * a1123_1321 - a33 * a1122_1221
                 qsqr = q1 * q1 + q2 * q2 + q3 * q3 + q4 * q4
 
-                if qsqr < evecprec:
+                if qsqr <= evecprec:
                     u, _s, vt = np.linalg.svd(A)
                     rot = np.dot(u, vt)
                     if np.linalg.det(rot) < 0.0:

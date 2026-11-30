@@ -198,6 +198,31 @@ class QCPSuperimposerTest(unittest.TestCase):
         rms_fitted = np.sqrt(((ref - mob_fitted) ** 2).sum() / ref.shape[0])
         self.assertAlmostEqual(rms, rms_fitted, places=6)
 
+    def test_180_degree_rotation_protein_scale(self):
+        """Align 180-degree rotated coordinates at protein-sized spreads."""
+        axis = np.array([1.0, 2.0, 3.0])
+        axis /= np.linalg.norm(axis)
+        K = np.array(
+            [
+                [0.0, -axis[2], axis[1]],
+                [axis[2], 0.0, -axis[0]],
+                [-axis[1], axis[0], 0.0],
+            ]
+        )
+        rot_pi = np.eye(3) + 2.0 * (K @ K)
+
+        rng = np.random.default_rng(0)
+        for spread in (1, 10, 30, 100):
+            ref = rng.normal(size=(30, 3)) * spread
+            mob = ref @ rot_pi.T
+            sup = QCPSuperimposer()
+            sup.set(ref, mob)
+            sup.run()
+            mob_fitted = sup.get_transformed()
+            rms_fitted = np.sqrt(((ref - mob_fitted) ** 2).sum() / ref.shape[0])
+            self.assertLess(rms_fitted, 1e-6)
+            self.assertLess(sup.get_rms(), 1e-4)
+
 
 if __name__ == "__main__":
     runner = unittest.TextTestRunner(verbosity=2)
