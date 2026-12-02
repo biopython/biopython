@@ -489,10 +489,24 @@ class _FeatureConsumer(_BaseGenBankConsumer):
         """
         # During the transition period with both PROJECT and DBLINK lines,
         # we don't want to add the same cross reference twice.
-        while ": " in content:
-            content = content.replace(": ", ":")
-        if content.strip() not in self.data.dbxrefs:
-            self.data.dbxrefs.append(content.strip())
+        
+        # Get potential key:value pair: External database name and id within a database
+        database, sep, identifiers = content.partition(":")
+        if not sep:
+            # Malformed DBLINK line - nothing meaningful to extract.
+            return
+        database = database.strip()
+        
+        for identifier in identifiers.split(","):
+            identifier = identifier.strip()
+            if not identifier or identifier == "":
+                # Empty identifier (trailing comma etc.)
+                continue
+            dbxref = f"{database}:{identifier}"
+            if dbxref in self.data.dbxrefs:
+                # Repeated dbxref
+                continue
+            self.data.dbxrefs.append(dbxref)
 
     def version_suffix(self, version):
         """Set the version to overwrite the id.
