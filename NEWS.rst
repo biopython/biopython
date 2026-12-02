@@ -30,6 +30,7 @@ possible, especially the following contributors:
 - Brandon Mokrytzki (first contribution)
 - Mohit Arvind Khakharia (first contribution)
 - Peter Cock
+- Prakrith Vijey (first contribution)
 - Yuxuan Luo (first contribution)
 
 6 August 2026: Biopython 1.88
