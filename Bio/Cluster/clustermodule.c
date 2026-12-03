@@ -2377,14 +2377,10 @@ static struct PyMethodDef cluster_methods[] = {
 
 static struct PyModuleDef moduledef = {
     PyModuleDef_HEAD_INIT,
-    "_cluster",
-    "C Clustering Library",
-    -1,
-    cluster_methods,
-    NULL,
-    NULL,
-    NULL,
-    NULL
+    .m_name = "_cluster",
+    .m_doc = "C Clustering Library",
+    .m_size = -1,
+    .m_methods = cluster_methods,
 };
 
 PyObject *
