@@ -768,7 +768,7 @@ static PyGetSetDef PyNode_getset[] = {
      .get = (getter)PyNode_getdistance,
      .set = (setter)PyNode_setdistance,
      .doc = PyNode_distance__doc__},
-    (PyGetSetDef){}  /* Sentinel */
+    {}  /* Sentinel */
 };
 
 static char PyNode_doc[] =
@@ -1122,7 +1122,7 @@ static PyMethodDef PyTree_methods[] = {
     {"scale", (PyCFunction)PyTree_scale, METH_NOARGS, PyTree_scale__doc__},
     {"cut", (PyCFunction)PyTree_cut, METH_VARARGS, PyTree_cut__doc__},
     {"sort", (PyCFunction)PyTree_sort, METH_VARARGS, PyTree_sort__doc__},
-    (PyMethodDef){}  /* Sentinel */
+    {}  /* Sentinel */
 };
 
 static char PyTree_doc[] =
@@ -2372,7 +2372,7 @@ static struct PyMethodDef cluster_methods[] = {
      METH_VARARGS | METH_KEYWORDS,
      pca__doc__
     },
-    (PyMethodDef){} /* Sentinel */
+    {} /* Sentinel */
 };
 
 /* ========================================================================= */

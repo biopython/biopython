@@ -385,7 +385,7 @@ static PyGetSetDef Parser_getset[] = {
      .get = (getter)Parser_get_shape,
      .doc = Parser_shape__doc__,
     },
-    (PyGetSetDef) {} /* Sentinel */
+    {} /* Sentinel */
 };
 
 static PyMethodDef Parser_methods[] = {
@@ -399,7 +399,7 @@ static PyMethodDef Parser_methods[] = {
      METH_VARARGS,
      Parser_fill__doc__,
     },
-    (PyMethodDef){}  /* Sentinel */
+    {}  /* Sentinel */
 };
 
 static PyObject*

@@ -1707,7 +1707,7 @@ static PyMethodDef PathGenerator_methods[] = {
      METH_NOARGS,
      PathGenerator_reset__doc__
     },
-    (PyMethodDef){}  /* Sentinel */
+    {}  /* Sentinel */
 };
 
 static PySequenceMethods PathGenerator_as_sequence = {
@@ -4179,7 +4179,7 @@ static PyGetSetDef Aligner_getset[] = {
     {"algorithm",
      .get = (getter)Aligner_get_algorithm,
      .doc = Aligner_algorithm__doc__},
-    (PyGetSetDef){}  /* Sentinel */
+    {}  /* Sentinel */
 };
 
 #define SELECT_SCORE_GLOBAL(score1, score2, score3) \
@@ -7665,7 +7665,7 @@ static PyMethodDef Aligner_methods[] = {
      METH_VARARGS | METH_KEYWORDS,
      Aligner_align__doc__
     },
-    (PyMethodDef){}  /* Sentinel */
+    {}  /* Sentinel */
 };
 
 static PyTypeObject Aligner_Type = {
