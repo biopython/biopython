@@ -34,6 +34,17 @@
     } \
 }
 
+/* This is derived from _Py__has_attribute and _Py_FALLTHROUGH
+   in Python's Include/pyport.h */
+#if defined(__has_attribute) && __has_attribute(fallthrough) && (!defined(__clang__) || \
+    (!defined(__apple_build_version__) && __clang_major__ >= 10) || \
+    (defined(__apple_build_version__) && __clang_major__ >= 12))
+#  define FALLTHROUGH __attribute__((fallthrough))
+#else
+#  define FALLTHROUGH do { } while (0)
+#endif
+
+
 static PyTypeObject *Array_Type = NULL;
 /* this will be set when initializing the module */
 
@@ -957,12 +968,14 @@ static PyObject* PathGenerator_next_gotoh_global(PathGenerator* self)
                         m = Ix_MATRIX;
                         break;
                     }
+                    FALLTHROUGH;
                 case Ix_MATRIX:
                     if (trace & Iy_MATRIX) {
                         m = Iy_MATRIX;
                         break;
                     }
-                case Iy_MATRIX:
+                    FALLTHROUGH;
+                case Iy_MATRIX: FALLTHROUGH;
                 default:
                     switch (path) {
                         case HORIZONTAL: m = Iy_MATRIX; break;
@@ -989,16 +1002,19 @@ static PyObject* PathGenerator_next_gotoh_global(PathGenerator* self)
                    /* m = M_MATRIX; */
                    break;
                 }
+                FALLTHROUGH;
             case Ix_MATRIX:
                 if (gaps[nA][nB].Ix) {
                    m = Ix_MATRIX;
                    break;
                 }
+                FALLTHROUGH;
             case Iy_MATRIX:
                 if (gaps[nA][nB].Iy) {
                    m = Iy_MATRIX;
                    break;
                 }
+                FALLTHROUGH;
             default:
                 /* exhausted this generator */
                 M[0][0].path = DONE;
@@ -1090,12 +1106,14 @@ static PyObject* PathGenerator_next_gotoh_local(PathGenerator* self)
                         m = Ix_MATRIX;
                         break;
                     }
+                    FALLTHROUGH;
                 case Ix_MATRIX:
                     if (trace & Iy_MATRIX) {
                         m = Iy_MATRIX;
                         break;
                     }
-                case Iy_MATRIX:
+                    FALLTHROUGH;
+                case Iy_MATRIX: FALLTHROUGH;
                 default:
                     switch (path) {
                         case HORIZONTAL: m = Iy_MATRIX; break;
@@ -1294,13 +1312,15 @@ PathGenerator_next_waterman_smith_beyer_global(PathGenerator* self)
                             M[i][j].path = DIAGONAL;
                             break;
                         }
+                        FALLTHROUGH;
                     case Ix_MATRIX:
                         if (trace & Iy_MATRIX) {
                             m = Iy_MATRIX;
                             M[i][j].path = DIAGONAL;
                             break;
                         }
-                    case Iy_MATRIX:
+                        FALLTHROUGH;
+                    case Iy_MATRIX: FALLTHROUGH;
                     default:
                         /* no alternative found; continue pruning */
                         m = M_MATRIX;
@@ -1324,16 +1344,19 @@ PathGenerator_next_waterman_smith_beyer_global(PathGenerator* self)
                     /* m = M_MATRIX; */
                     break;
                 }
+                FALLTHROUGH;
             case Ix_MATRIX:
                 if (gaps[nA][nB].MIx[0] || gaps[nA][nB].IyIx[0]) {
                     m = Ix_MATRIX;
                     break;
                 }
+                FALLTHROUGH;
             case Iy_MATRIX:
                 if (gaps[nA][nB].MIy[0] || gaps[nA][nB].IxIy[0]) {
                     m = Iy_MATRIX;
                     break;
                 }
+                FALLTHROUGH;
             default:
                 M[0][0].path = DONE;
                 return NULL;
@@ -1506,13 +1529,15 @@ PathGenerator_next_waterman_smith_beyer_local(PathGenerator* self)
                             M[i][j].path = DIAGONAL;
                             break;
                         }
+                        FALLTHROUGH;
                     case Ix_MATRIX:
                         if (trace & Iy_MATRIX) {
                             m = Iy_MATRIX;
                             M[i][j].path = DIAGONAL;
                             break;
                         }
-                    case Iy_MATRIX:
+                        FALLTHROUGH;
+                    case Iy_MATRIX: FALLTHROUGH;
                     default:
                         /* no alternative found; continue pruning */
                         m = M_MATRIX;
@@ -1674,6 +1699,7 @@ PathGenerator_reset(PathGenerator* self)
         case Local:
             self->iA = 0;
             self->iB = 0;
+            FALLTHROUGH;
         case Global: {
             Trace** M = self->M;
             switch (self->algorithm) {
