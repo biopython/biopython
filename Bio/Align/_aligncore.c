@@ -400,7 +400,7 @@ static PyMethodDef Parser_methods[] = {
      METH_VARARGS,
      Parser_fill__doc__,
     },
-    {NULL, NULL, 0, NULL}  /* Sentinel */
+    (PyMethodDef){}  /* Sentinel */
 };
 
 static PyObject*
