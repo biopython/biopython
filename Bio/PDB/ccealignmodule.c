@@ -649,7 +649,7 @@ findPath(
                 "length",
                 NULL,
             },
-            (PyStructSequence_Field){},  /* Sentinel */
+            {},  /* Sentinel */
         };
         PyStructSequence_Desc namedtupleDesc = (PyStructSequence_Desc) {
             "ccealign.CEAlignment",
