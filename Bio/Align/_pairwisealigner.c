@@ -4127,7 +4127,7 @@ static PyGetSetDef Aligner_getset[] = {
         (getter)Aligner_get_algorithm,
         (setter)NULL,
         Aligner_algorithm__doc__, NULL},
-    {NULL, NULL, 0, NULL}  /* Sentinel */
+    (PyGetSetDef){}  /* Sentinel */
 };
 
 #define SELECT_SCORE_GLOBAL(score1, score2, score3) \

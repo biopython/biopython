@@ -735,7 +735,7 @@ static PyGetSetDef Aligner_getset[] = {
         (getter)Aligner_get_frameshift_score,
         (setter)Aligner_set_frameshift_score,
         Aligner_frameshift_score__doc__, NULL},
-    {NULL, NULL, 0, NULL}  /* Sentinel */
+    (PyGetSetDef){}  /* Sentinel */
 };
 
 /* ----------------- alignment algorithms ----------------- */

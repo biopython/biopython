@@ -175,7 +175,7 @@ static PyGetSetDef Neighbor_getset[] = {
     {"index1", (getter)Neighbor_getindex1, NULL, Neighbor_index1__doc__, NULL},
     {"index2", (getter)Neighbor_getindex2, NULL, Neighbor_index2__doc__, NULL},
     {"radius", (getter)Neighbor_getradius, NULL, Neighbor_radius__doc__, NULL},
-    {NULL}  /* Sentinel */
+    (PyGetSetDef){}  /* Sentinel */
 };
 
 static char Neighbor_doc[] =

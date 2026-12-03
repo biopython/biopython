@@ -187,10 +187,9 @@ static PyMethodDef IntegerUnpackMethods[] = {
 
 static struct PyModuleDef moduledef = {
     PyModuleDef_HEAD_INIT,
-    "_bcif_helper",
-    NULL,
-    -1,
-    IntegerUnpackMethods
+    .m_name = "_bcif_helper",
+    .m_size = -1,
+    .m_methods = IntegerUnpackMethods,
 };
 
 PyMODINIT_FUNC
