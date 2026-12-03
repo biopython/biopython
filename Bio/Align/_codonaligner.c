@@ -285,7 +285,7 @@ static PyMethodDef PathGenerator_methods[] = {
      METH_NOARGS,
      PathGenerator_reset__doc__
     },
-    {NULL, NULL, 0, NULL}  /* Sentinel */
+    (PyMethodDef){}  /* Sentinel */
 };
 
 static PySequenceMethods PathGenerator_as_sequence = {
@@ -1062,7 +1062,7 @@ static PyMethodDef Aligner_methods[] = {
      METH_VARARGS | METH_KEYWORDS,
      Aligner_align__doc__
     },
-    {NULL, NULL, 0, NULL}  /* Sentinel */
+    (PyMethodDef){}  /* Sentinel */
 };
 
 static PyTypeObject AlignerType = {
