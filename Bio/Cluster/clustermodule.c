@@ -943,7 +943,7 @@ PyTree_str(PyTree* self)
     return output;
 }
 
-static int
+static Py_ssize_t
 PyTree_length(PyTree *self)
 {
     return self->n;
