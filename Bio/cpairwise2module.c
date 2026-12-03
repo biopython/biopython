@@ -447,15 +447,11 @@ static char cpairwise2__doc__[] =
 #if PY_MAJOR_VERSION >= 3
 
 static struct PyModuleDef moduledef = {
-        PyModuleDef_HEAD_INIT,
-        "cpairwise2",
-        cpairwise2__doc__,
-        -1,
-        cpairwise2Methods,
-        NULL,
-        NULL,
-        NULL,
-        NULL
+  PyModuleDef_HEAD_INIT,
+  .m_name = "cpairwise2",
+  .m_doc = cpairwise2__doc__,
+  .m_size = -1,
+  .m_methods = cpairwise2Methods,
 };
 
 PyObject *

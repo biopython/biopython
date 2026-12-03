@@ -465,14 +465,10 @@ static struct PyMethodDef _twoBitIO_methods[] = {
 
 static struct PyModuleDef moduledef = {
     PyModuleDef_HEAD_INIT,
-    "_twoBitIO",
-    "Parser for DNA sequence data in 2bit format",
-    -1,
-    _twoBitIO_methods,
-    NULL,
-    NULL,
-    NULL,
-    NULL
+    .m_name = "_twoBitIO",
+    .m_doc = "Parser for DNA sequence data in 2bit format",
+    .m_size = -1,
+    .m_methods = _twoBitIO_methods,
 };
 
 PyObject *

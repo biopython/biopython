@@ -199,14 +199,10 @@ static struct PyMethodDef methods[] = {
 
 static struct PyModuleDef moduledef = {
     PyModuleDef_HEAD_INIT,
-    "_pwm",
-    PyDoc_STR("Fast calculations involving position-weight matrices"),
-    -1,
-    methods,
-    NULL,
-    NULL,
-    NULL,
-    NULL
+    .m_name = "_pwm",
+    .m_doc = PyDoc_STR("Fast calculations involving position-weight matrices"),
+    .m_size = -1,
+    .m_methods = methods,
 };
 
 PyObject*

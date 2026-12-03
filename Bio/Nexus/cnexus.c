@@ -110,15 +110,10 @@ static PyMethodDef cNexusMethods[] =
 };
 
 static struct PyModuleDef moduledef = {
-        PyModuleDef_HEAD_INIT,
-        "cnexus",
-        NULL,
-        -1,
-        cNexusMethods,
-        NULL,
-        NULL,
-        NULL,
-        NULL
+  PyModuleDef_HEAD_INIT,
+  .m_name = "cnexus",
+  .m_size = -1,
+  .m_methods = cNexusMethods,
 };
 
 PyObject *

@@ -750,14 +750,12 @@ Refer to its docstring for more documentation on usage and implementation.");
 
 PyObject *PyInit_ccealign(void)
 {
-    static struct PyModuleDef moduledef = {PyModuleDef_HEAD_INIT,
-                                           "ccealign",
-                                           module_doc,
-                                           -1,
-                                           CEAlignMethods,
-                                           NULL,
-                                           NULL,
-                                           NULL,
-                                           NULL};
+    static struct PyModuleDef moduledef = {
+      PyModuleDef_HEAD_INIT,
+      .m_name = "ccealign",
+      .m_doc = module_doc,
+      .m_size = -1,
+      .m_methods = CEAlignMethods,
+    };
     return PyModule_Create(&moduledef);
 }
