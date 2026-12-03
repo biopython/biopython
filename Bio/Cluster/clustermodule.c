@@ -779,41 +779,13 @@ static char PyNode_doc[] =
 
 static PyTypeObject PyNodeType = {
     PyVarObject_HEAD_INIT(NULL, 0)
-    "_cluster.Node",           /* tp_name */
-    sizeof(PyNode),            /* tp_basicsize */
-    0,                         /* tp_itemsize */
-    0,                         /* tp_dealloc */
-    0,                         /* tp_print */
-    0,                         /* tp_getattr */
-    0,                         /* tp_setattr */
-    0,                         /* tp_compare */
-    (reprfunc)PyNode_repr,     /* tp_repr */
-    0,                         /* tp_as_number */
-    0,                         /* tp_as_sequence */
-    0,                         /* tp_as_mapping */
-    0,                         /* tp_hash */
-    0,                         /* tp_call */
-    0,                         /* tp_str */
-    0,                         /* tp_getattro */
-    0,                         /* tp_setattro */
-    0,                         /* tp_as_buffer */
-    Py_TPFLAGS_DEFAULT | Py_TPFLAGS_BASETYPE,          /*tp_flags*/
-    PyNode_doc,                /* tp_doc */
-    0,                         /* tp_traverse */
-    0,                         /* tp_clear */
-    0,                         /* tp_richcompare */
-    0,                         /* tp_weaklistoffset */
-    0,                         /* tp_iter */
-    0,                         /* tp_iternext */
-    0,                         /* tp_methods */
-    0,                         /* tp_members */
-    PyNode_getset,             /* tp_getset */
-    0,                         /* tp_base */
-    0,                         /* tp_dict */
-    0,                         /* tp_descr_get */
-    0,                         /* tp_descr_set */
-    0,                         /* tp_dictoffset */
-    (initproc)PyNode_init,     /* tp_init */
+    .tp_name = "_cluster.Node",
+    .tp_basicsize = sizeof(PyNode),
+    .tp_repr = (reprfunc) PyNode_repr,
+    .tp_flags = Py_TPFLAGS_DEFAULT | Py_TPFLAGS_BASETYPE,
+    .tp_doc = PyNode_doc,
+    .tp_getset = PyNode_getset,
+    .tp_init = (initproc) PyNode_init,
 };
 
 typedef struct {
@@ -1030,6 +1002,7 @@ PyTree_subscript(PyTree* self, PyObject* item)
 static PyMappingMethods PyTree_mapping = {
     (lenfunc)PyTree_length,           /* mp_length */
     (binaryfunc)PyTree_subscript,     /* mp_subscript */
+    NULL,                             /* mp_ass_subscript */
 };
 
 static char PyTree_scale__doc__[] =
@@ -1162,43 +1135,15 @@ static char PyTree_doc[] =
 
 static PyTypeObject PyTreeType = {
     PyVarObject_HEAD_INIT(NULL, 0)
-    "_cluster.Tree",             /* tp_name */
-    sizeof(PyTree),              /* tp_basicsize */
-    0,                           /* tp_itemsize */
-    (destructor)PyTree_dealloc,  /* tp_dealloc */
-    0,                           /* tp_print */
-    0,                           /* tp_getattr */
-    0,                           /* tp_setattr */
-    0,                           /* tp_compare */
-    0,                           /* tp_repr */
-    0,                           /* tp_as_number */
-    0,                           /* tp_as_sequence */
-    &PyTree_mapping,             /* tp_as_mapping */
-    0,                           /* tp_hash */
-    0,                           /* tp_call */
-    (reprfunc)PyTree_str,        /* tp_str */
-    0,                           /* tp_getattro */
-    0,                           /* tp_setattro */
-    0,                           /* tp_as_buffer */
-    Py_TPFLAGS_DEFAULT | Py_TPFLAGS_BASETYPE,          /*tp_flags*/
-    PyTree_doc,                  /* tp_doc */
-    0,                           /* tp_traverse */
-    0,                           /* tp_clear */
-    0,                           /* tp_richcompare */
-    0,                           /* tp_weaklistoffset */
-    0,                           /* tp_iter */
-    0,                           /* tp_iternext */
-    PyTree_methods,              /* tp_methods */
-    NULL,                        /* tp_members */
-    0,                           /* tp_getset */
-    0,                           /* tp_base */
-    0,                           /* tp_dict */
-    0,                           /* tp_descr_get */
-    0,                           /* tp_descr_set */
-    0,                           /* tp_dictoffset */
-    0,                           /* tp_init */
-    0,                           /* tp_alloc */
-    (newfunc)PyTree_new,         /* tp_new */
+    .tp_name = "_cluster.Tree",
+    .tp_basicsize = sizeof(PyTree),
+    .tp_dealloc = (destructor)PyTree_dealloc,
+    .tp_as_mapping = &PyTree_mapping,
+    .tp_str = (reprfunc)PyTree_str,
+    .tp_flags = Py_TPFLAGS_DEFAULT | Py_TPFLAGS_BASETYPE,
+    .tp_doc = PyTree_doc,
+    .tp_methods = PyTree_methods,
+    .tp_new = (newfunc)PyTree_new,
 };
 
 /* ========================================================================= */
