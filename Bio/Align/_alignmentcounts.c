@@ -1276,7 +1276,7 @@ AlignmentCounts_new(PyTypeObject *type, PyObject *args, PyObject *keywords)
         deletion_score_function = aligner->deletion_score_function;
     }
 
-    counts = (AlignmentCounts*)PyType_GenericAlloc(&AlignmentCounts_Type, 0);
+    counts = (AlignmentCounts*)type->tp_alloc(type, 0);
     if (!counts) goto exit;
 
     if (substitution_matrix.obj) {
