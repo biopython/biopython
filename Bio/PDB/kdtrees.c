@@ -77,7 +77,7 @@ static char Point_index__doc__[] =
 "index";
 
 static PyObject*
-Point_getindex(Point* self, void* closure)
+Point_getindex(Point* self, void* Py_UNUSED(closure))
 {
     return PyLong_FromSsize_t(self->index);
 }
@@ -85,7 +85,7 @@ Point_getindex(Point* self, void* closure)
 static char Point_radius__doc__[] = "the radius";
 
 static PyObject*
-Point_getradius(Point* self, void* closure)
+Point_getradius(Point* self, void* Py_UNUSED(closure))
 {
     const double value = self->radius;
     return PyFloat_FromDouble(value);
@@ -148,7 +148,7 @@ static char Neighbor_index1__doc__[] =
 "index of the first neighbor";
 
 static PyObject*
-Neighbor_getindex1(Neighbor* self, void* closure)
+Neighbor_getindex1(Neighbor* self, void* Py_UNUSED(closure))
 {
     return PyLong_FromSsize_t(self->index1);
 }
@@ -157,7 +157,7 @@ static char Neighbor_index2__doc__[] =
 "index of the second neighbor";
 
 static PyObject*
-Neighbor_getindex2(Neighbor* self, void* closure)
+Neighbor_getindex2(Neighbor* self, void* Py_UNUSED(closure))
 {
     return PyLong_FromSsize_t(self->index2);
 }
@@ -165,7 +165,7 @@ Neighbor_getindex2(Neighbor* self, void* closure)
 static char Neighbor_radius__doc__[] = "the radius";
 
 static PyObject*
-Neighbor_getradius(Neighbor* self, void* closure)
+Neighbor_getradius(Neighbor* self, void* Py_UNUSED(closure))
 {
     const double value = self->radius;
     return PyFloat_FromDouble(value);
@@ -967,7 +967,7 @@ KDTree_dealloc(KDTree* self)
 }
 
 static PyObject*
-KDTree_new(PyTypeObject* type, PyObject* args, PyObject* kwds)
+KDTree_new(PyTypeObject* type, PyObject* args, PyObject* Py_UNUSED(kwds))
 {
     int bucket_size = 1;
     double* coords;

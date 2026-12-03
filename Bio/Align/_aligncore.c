@@ -117,7 +117,7 @@ PyDoc_STRVAR(
     "   of the Alignment object.");
 
 static PyObject*
-Parser_feed(Parser* self, PyObject* args, PyObject *kwds)
+Parser_feed(Parser* self, PyObject* args, PyObject *Py_UNUSED(kwds))
 {
     PyObject* line = NULL;
     PyObject* sequence;
@@ -340,7 +340,7 @@ PyDoc_STRVAR(
 );
 
 static PyObject*
-Parser_get_shape(Parser* self, void* closure)
+Parser_get_shape(Parser* self, void* Py_UNUSED(closure))
 {
     Py_ssize_t i;
     Py_ssize_t index;

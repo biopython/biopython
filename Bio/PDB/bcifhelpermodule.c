@@ -124,7 +124,7 @@ integer_unpack_i16(Py_buffer *in_view, Py_buffer *out_view)
 }
 
 static PyObject *
-integer_unpack(PyObject *self, PyObject *args)
+integer_unpack(PyObject *Py_UNUSED(self), PyObject *args)
 {
     PyObject *in = NULL;
     PyObject *out = NULL;

@@ -318,7 +318,7 @@ typedef struct {
 
 
 static int
-Aligner_init(Aligner *self, PyObject *args, PyObject *kwds)
+Aligner_init(Aligner *self, PyObject *Py_UNUSED(args), PyObject *Py_UNUSED(kwds))
 {
     self->match = 1.0;
     self->mismatch = 0.0;
@@ -339,7 +339,7 @@ Aligner_dealloc(Aligner* self)
 }
 
 static PyObject*
-Aligner_repr(Aligner* self)
+Aligner_repr(Aligner* Py_UNUSED(self))
 {
   const char text[] = "Codon aligner, implementing a dynamic programming algorithm to align a nucleotide sequence to an amino acid sequence";
   return PyUnicode_FromString(text);
@@ -395,13 +395,13 @@ exit:
 static char Aligner_match_score__doc__[] = "match score";
 
 static PyObject*
-Aligner_get_match_score(Aligner* self, void* closure)
+Aligner_get_match_score(Aligner* self, void* Py_UNUSED(closure))
 {
     return PyFloat_FromDouble(self->match);
 }
 
 static int
-Aligner_set_match_score(Aligner* self, PyObject* value, void* closure)
+Aligner_set_match_score(Aligner* self, PyObject* value, void* Py_UNUSED(closure))
 {
     const double match = PyFloat_AsDouble(value);
     if (PyErr_Occurred()) {
@@ -415,13 +415,13 @@ Aligner_set_match_score(Aligner* self, PyObject* value, void* closure)
 static char Aligner_mismatch_score__doc__[] = "mismatch score";
 
 static PyObject*
-Aligner_get_mismatch_score(Aligner* self, void* closure)
+Aligner_get_mismatch_score(Aligner* self, void* Py_UNUSED(closure))
 {
     return PyFloat_FromDouble(self->mismatch);
 }
 
 static int
-Aligner_set_mismatch_score(Aligner* self, PyObject* value, void* closure)
+Aligner_set_mismatch_score(Aligner* self, PyObject* value, void* Py_UNUSED(closure))
 {
     const double mismatch = PyFloat_AsDouble(value);
     if (PyErr_Occurred()) {
@@ -435,13 +435,13 @@ Aligner_set_mismatch_score(Aligner* self, PyObject* value, void* closure)
 static char Aligner_epsilon__doc__[] = "roundoff epsilon";
 
 static PyObject*
-Aligner_get_epsilon(Aligner* self, void* closure)
+Aligner_get_epsilon(Aligner* self, void* Py_UNUSED(closure))
 {
     return PyFloat_FromDouble(self->epsilon);
 }
 
 static int
-Aligner_set_epsilon(Aligner* self, PyObject* value, void* closure)
+Aligner_set_epsilon(Aligner* self, PyObject* value, void* Py_UNUSED(closure))
 {   const double epsilon = PyFloat_AsDouble(value);
     if (PyErr_Occurred()) return -1;
     self->epsilon = epsilon;
@@ -449,13 +449,13 @@ Aligner_set_epsilon(Aligner* self, PyObject* value, void* closure)
 }
 
 static PyObject*
-Aligner_get_wildcard(Aligner* self, void* closure)
+Aligner_get_wildcard(Aligner* self, void* Py_UNUSED(closure))
 {
     return PyUnicode_FromFormat("%c", self->wildcard);
 }
 
 static int
-Aligner_set_wildcard(Aligner* self, PyObject* value, void* closure)
+Aligner_set_wildcard(Aligner* self, PyObject* value, void* Py_UNUSED(closure))
 {
     Py_UCS4 wildcard;
     if (!PyUnicode_Check(value)) {
@@ -482,13 +482,13 @@ Aligner_set_wildcard(Aligner* self, PyObject* value, void* closure)
 static char Aligner_wildcard__doc__[] = "wildcard character";
 
 static PyObject*
-Aligner_get_frameshift_minus_two_score(Aligner* self, void* closure)
+Aligner_get_frameshift_minus_two_score(Aligner* self, void* Py_UNUSED(closure))
 {
     return PyFloat_FromDouble(self->frameshift_minus_two_score);
 }
 
 static int
-Aligner_set_frameshift_minus_two_score(Aligner* self, PyObject* value, void* closure)
+Aligner_set_frameshift_minus_two_score(Aligner* self, PyObject* value, void* Py_UNUSED(closure))
 {
     const double score = PyFloat_AsDouble(value);
     if (PyErr_Occurred()) return -1;
@@ -499,13 +499,13 @@ Aligner_set_frameshift_minus_two_score(Aligner* self, PyObject* value, void* clo
 static char Aligner_frameshift_minus_two_score__doc__[] = "score for a -2 frame shift";
 
 static PyObject*
-Aligner_get_frameshift_minus_one_score(Aligner* self, void* closure)
+Aligner_get_frameshift_minus_one_score(Aligner* self, void* Py_UNUSED(closure))
 {
     return PyFloat_FromDouble(self->frameshift_minus_one_score);
 }
 
 static int
-Aligner_set_frameshift_minus_one_score(Aligner* self, PyObject* value, void* closure)
+Aligner_set_frameshift_minus_one_score(Aligner* self, PyObject* value, void* Py_UNUSED(closure))
 {
     const double score = PyFloat_AsDouble(value);
     if (PyErr_Occurred()) return -1;
@@ -516,13 +516,13 @@ Aligner_set_frameshift_minus_one_score(Aligner* self, PyObject* value, void* clo
 static char Aligner_frameshift_minus_one_score__doc__[] = "score for a -1 frame shift";
 
 static PyObject*
-Aligner_get_frameshift_plus_one_score(Aligner* self, void* closure)
+Aligner_get_frameshift_plus_one_score(Aligner* self, void* Py_UNUSED(closure))
 {
     return PyFloat_FromDouble(self->frameshift_plus_one_score);
 }
 
 static int
-Aligner_set_frameshift_plus_one_score(Aligner* self, PyObject* value, void* closure)
+Aligner_set_frameshift_plus_one_score(Aligner* self, PyObject* value, void* Py_UNUSED(closure))
 {
     const double score = PyFloat_AsDouble(value);
     if (PyErr_Occurred()) return -1;
@@ -533,13 +533,13 @@ Aligner_set_frameshift_plus_one_score(Aligner* self, PyObject* value, void* clos
 static char Aligner_frameshift_plus_one_score__doc__[] = "score for a +1 frame shift";
 
 static PyObject*
-Aligner_get_frameshift_plus_two_score(Aligner* self, void* closure)
+Aligner_get_frameshift_plus_two_score(Aligner* self, void* Py_UNUSED(closure))
 {
     return PyFloat_FromDouble(self->frameshift_plus_two_score);
 }
 
 static int
-Aligner_set_frameshift_plus_two_score(Aligner* self, PyObject* value, void* closure)
+Aligner_set_frameshift_plus_two_score(Aligner* self, PyObject* value, void* Py_UNUSED(closure))
 {
     const double score = PyFloat_AsDouble(value);
     if (PyErr_Occurred()) return -1;
@@ -551,7 +551,7 @@ static char Aligner_frameshift_plus_two_score__doc__[] = "score for a +2 frame s
 
 
 static PyObject*
-Aligner_get_frameshift_minus_score(Aligner* self, void* closure)
+Aligner_get_frameshift_minus_score(Aligner* self, void* Py_UNUSED(closure))
 {
     const double score = self->frameshift_minus_two_score;
     if (score != self->frameshift_minus_one_score) {
@@ -562,7 +562,7 @@ Aligner_get_frameshift_minus_score(Aligner* self, void* closure)
 }
 
 static int
-Aligner_set_frameshift_minus_score(Aligner* self, PyObject* value, void* closure)
+Aligner_set_frameshift_minus_score(Aligner* self, PyObject* value, void* Py_UNUSED(closure))
 {
     const double score = PyFloat_AsDouble(value);
     if (PyErr_Occurred()) return -1;
@@ -575,7 +575,7 @@ static char Aligner_frameshift_minus_score__doc__[] = "score for a negative fram
 
 
 static PyObject*
-Aligner_get_frameshift_plus_score(Aligner* self, void* closure)
+Aligner_get_frameshift_plus_score(Aligner* self, void* Py_UNUSED(closure))
 {
     const double score = self->frameshift_plus_two_score;
     if (score != self->frameshift_plus_one_score) {
@@ -586,7 +586,7 @@ Aligner_get_frameshift_plus_score(Aligner* self, void* closure)
 }
 
 static int
-Aligner_set_frameshift_plus_score(Aligner* self, PyObject* value, void* closure)
+Aligner_set_frameshift_plus_score(Aligner* self, PyObject* value, void* Py_UNUSED(closure))
 {
     const double score = PyFloat_AsDouble(value);
     if (PyErr_Occurred()) return -1;
@@ -599,7 +599,7 @@ static char Aligner_frameshift_plus_score__doc__[] = "score for a positive frame
 
 
 static PyObject*
-Aligner_get_frameshift_two_score(Aligner* self, void* closure)
+Aligner_get_frameshift_two_score(Aligner* self, void* Py_UNUSED(closure))
 {
     const double score = self->frameshift_minus_two_score;
     if (score != self->frameshift_plus_two_score) {
@@ -610,7 +610,7 @@ Aligner_get_frameshift_two_score(Aligner* self, void* closure)
 }
 
 static int
-Aligner_set_frameshift_two_score(Aligner* self, PyObject* value, void* closure)
+Aligner_set_frameshift_two_score(Aligner* self, PyObject* value, void* Py_UNUSED(closure))
 {
     const double score = PyFloat_AsDouble(value);
     if (PyErr_Occurred()) return -1;
@@ -623,7 +623,7 @@ static char Aligner_frameshift_two_score__doc__[] = "score for a -2 or +2 frame 
 
 
 static PyObject*
-Aligner_get_frameshift_one_score(Aligner* self, void* closure)
+Aligner_get_frameshift_one_score(Aligner* self, void* Py_UNUSED(closure))
 {
     const double score = self->frameshift_minus_one_score;
     if (score != self->frameshift_plus_one_score) {
@@ -634,7 +634,7 @@ Aligner_get_frameshift_one_score(Aligner* self, void* closure)
 }
 
 static int
-Aligner_set_frameshift_one_score(Aligner* self, PyObject* value, void* closure)
+Aligner_set_frameshift_one_score(Aligner* self, PyObject* value, void* Py_UNUSED(closure))
 {
     const double score = PyFloat_AsDouble(value);
     if (PyErr_Occurred()) return -1;
@@ -647,7 +647,7 @@ static char Aligner_frameshift_one_score__doc__[] = "score for a -1 or +1 frame 
 
 
 static PyObject*
-Aligner_get_frameshift_score(Aligner* self, void* closure)
+Aligner_get_frameshift_score(Aligner* self, void* Py_UNUSED(closure))
 {
     const double score = self->frameshift_minus_one_score;
     if (score != self->frameshift_minus_two_score ||
@@ -660,7 +660,7 @@ Aligner_get_frameshift_score(Aligner* self, void* closure)
 }
 
 static int
-Aligner_set_frameshift_score(Aligner* self, PyObject* value, void* closure)
+Aligner_set_frameshift_score(Aligner* self, PyObject* value, void* Py_UNUSED(closure))
 {
     const double score = PyFloat_AsDouble(value);
     if (PyErr_Occurred()) return -1;

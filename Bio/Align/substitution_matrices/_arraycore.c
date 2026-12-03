@@ -46,7 +46,7 @@ static PyMethodDef Array_methods[] = {
     {NULL}  /* Sentinel */
 };
 
-static PyObject *Array_get_alphabet(PyObject *self, void *closure) {
+static PyObject *Array_get_alphabet(PyObject *self, void *Py_UNUSED(closure)) {
     PyTypeObject* basetype = Array_Type.tp_base;
     Fields* fields = (Fields*)((intptr_t)self + basetype->tp_basicsize);
     PyObject* alphabet = fields->alphabet;
@@ -55,7 +55,7 @@ static PyObject *Array_get_alphabet(PyObject *self, void *closure) {
     return alphabet;
 }
 
-static int Array_set_alphabet(PyObject *self, PyObject *arg, void *closure) {
+static int Array_set_alphabet(PyObject *self, PyObject *arg, void *Py_UNUSED(closure)) {
     Py_buffer view;
     const Py_ssize_t length = PySequence_Size(arg);
     PyTypeObject* basetype = Array_Type.tp_base;
