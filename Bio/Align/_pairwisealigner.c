@@ -1665,7 +1665,8 @@ PathGenerator_next(PathGenerator* self)
     }
 }
 
-static const char PathGenerator_reset__doc__[] = "reset the iterator";
+PyDoc_STRVAR(PathGenerator_reset__doc__,
+             "reset the iterator");
 
 static PyObject*
 PathGenerator_reset(PathGenerator* self)
@@ -1960,7 +1961,8 @@ exit:
     return s;
 }
 
-static char Aligner_mode__doc__[] = "alignment mode ('global', 'local', 'fogsaa')";
+PyDoc_STRVAR(Aligner_mode__doc__,
+             "alignment mode ('global', 'local', 'fogsaa')");
 
 static PyObject*
 Aligner_get_mode(Aligner* self, void* Py_UNUSED(closure))
@@ -1996,7 +1998,8 @@ Aligner_set_mode(Aligner* self, PyObject* value, void* Py_UNUSED(closure))
     return -1;
 }
 
-static char Aligner_match_score__doc__[] = "match score";
+PyDoc_STRVAR(Aligner_match_score__doc__,
+             "match score");
 
 static PyObject*
 Aligner_get_match_score(Aligner* self, void* Py_UNUSED(closure))
@@ -2021,7 +2024,8 @@ Aligner_set_match_score(Aligner* self, PyObject* value, void* Py_UNUSED(closure)
     return 0;
 }
 
-static char Aligner_mismatch_score__doc__[] = "mismatch score";
+PyDoc_STRVAR(Aligner_mismatch_score__doc__,
+             "mismatch score");
 
 static PyObject*
 Aligner_get_mismatch_score(Aligner* self, void* Py_UNUSED(closure))
@@ -2046,7 +2050,8 @@ Aligner_set_mismatch_score(Aligner* self, PyObject* value, void* Py_UNUSED(closu
     return 0;
 }
 
-static char Aligner_substitution_matrix__doc__[] = "substitution_matrix";
+PyDoc_STRVAR(Aligner_substitution_matrix__doc__,
+             "substitution_matrix");
 
 static PyObject*
 Aligner_get_substitution_matrix(Aligner* self, void* Py_UNUSED(closure))
@@ -2119,7 +2124,8 @@ Aligner_set_substitution_matrix(Aligner* self, PyObject* values, void* Py_UNUSED
     return 0;
 }
 
-static char Aligner_gap_score__doc__[] = "gap score";
+PyDoc_STRVAR(Aligner_gap_score__doc__,
+             "gap score");
 
 static PyObject*
 Aligner_get_gap_score(Aligner* self, void* Py_UNUSED(closure))
@@ -2202,7 +2208,8 @@ Aligner_set_gap_score(Aligner* self, PyObject* value, void* Py_UNUSED(closure))
     return 0;
 }
 
-static char Aligner_open_gap_score__doc__[] = "internal and end open gap score";
+PyDoc_STRVAR(Aligner_open_gap_score__doc__,
+             "internal and end open gap score");
 
 static PyObject*
 Aligner_get_open_gap_score(Aligner* self, void* Py_UNUSED(closure))
@@ -2253,7 +2260,8 @@ Aligner_set_open_gap_score(Aligner* self, PyObject* value, void* Py_UNUSED(closu
     return 0;
 }
 
-static char Aligner_extend_gap_score__doc__[] = "extend gap score";
+PyDoc_STRVAR(Aligner_extend_gap_score__doc__,
+             "extend gap score");
 
 static PyObject*
 Aligner_get_extend_gap_score(Aligner* self, void* Py_UNUSED(closure))
@@ -2304,7 +2312,8 @@ Aligner_set_extend_gap_score(Aligner* self, PyObject* value, void* Py_UNUSED(clo
     return 0;
 }
 
-static char Aligner_internal_gap_score__doc__[] = "internal gap score";
+PyDoc_STRVAR(Aligner_internal_gap_score__doc__,
+             "internal gap score");
 
 static PyObject*
 Aligner_get_internal_gap_score(Aligner* self, void* Py_UNUSED(closure))
@@ -2348,7 +2357,8 @@ Aligner_set_internal_gap_score(Aligner* self, PyObject* value, void* Py_UNUSED(c
     return 0;
 }
 
-static char Aligner_open_internal_gap_score__doc__[] = "open internal gap score";
+PyDoc_STRVAR(Aligner_open_internal_gap_score__doc__,
+             "open internal gap score");
 
 static PyObject*
 Aligner_get_open_internal_gap_score(Aligner* self, void* Py_UNUSED(closure))
@@ -2386,7 +2396,8 @@ Aligner_set_open_internal_gap_score(Aligner* self, PyObject* value, void* Py_UNU
     return 0;
 }
 
-static char Aligner_extend_internal_gap_score__doc__[] = "extend internal gap score";
+PyDoc_STRVAR(Aligner_extend_internal_gap_score__doc__,
+             "extend internal gap score");
 
 static PyObject*
 Aligner_get_extend_internal_gap_score(Aligner* self, void* Py_UNUSED(closure))
@@ -2425,7 +2436,8 @@ Aligner_set_extend_internal_gap_score(Aligner* self, PyObject* value,
     return 0;
 }
 
-static char Aligner_end_gap_score__doc__[] = "end gap score";
+PyDoc_STRVAR(Aligner_end_gap_score__doc__,
+             "end gap score");
 
 static PyObject*
 Aligner_get_end_gap_score(Aligner* self, void* Py_UNUSED(closure))
@@ -2481,7 +2493,8 @@ Aligner_set_end_gap_score(Aligner* self, PyObject* value, void* Py_UNUSED(closur
     return 0;
 }
 
-static char Aligner_open_end_gap_score__doc__[] = "open end gap score";
+PyDoc_STRVAR(Aligner_open_end_gap_score__doc__,
+             "open end gap score");
 
 static PyObject*
 Aligner_get_open_end_gap_score(Aligner* self, void* Py_UNUSED(closure))
@@ -2525,7 +2538,8 @@ Aligner_set_open_end_gap_score(Aligner* self, PyObject* value, void* Py_UNUSED(c
     return 0;
 }
 
-static char Aligner_extend_end_gap_score__doc__[] = "extend end gap score";
+PyDoc_STRVAR(Aligner_extend_end_gap_score__doc__,
+             "extend end gap score");
 
 static PyObject*
 Aligner_get_extend_end_gap_score(Aligner* self, void* Py_UNUSED(closure))
@@ -2569,7 +2583,8 @@ Aligner_set_extend_end_gap_score(Aligner* self, PyObject* value, void* Py_UNUSED
     return 0;
 }
 
-static char Aligner_left_gap_score__doc__[] = "left gap score";
+PyDoc_STRVAR(Aligner_left_gap_score__doc__,
+             "left gap score");
 
 static PyObject*
 Aligner_get_left_gap_score(Aligner* self, void* Py_UNUSED(closure))
@@ -2613,7 +2628,8 @@ Aligner_set_left_gap_score(Aligner* self, PyObject* value, void* Py_UNUSED(closu
     return 0;
 }
 
-static char Aligner_right_gap_score__doc__[] = "right gap score";
+PyDoc_STRVAR(Aligner_right_gap_score__doc__,
+             "right gap score");
 
 static PyObject*
 Aligner_get_right_gap_score(Aligner* self, void* Py_UNUSED(closure))
@@ -2657,7 +2673,8 @@ Aligner_set_right_gap_score(Aligner* self, PyObject* value, void* Py_UNUSED(clos
     return 0;
 }
 
-static char Aligner_open_left_gap_score__doc__[] = "open left gap score";
+PyDoc_STRVAR(Aligner_open_left_gap_score__doc__,
+             "open left gap score");
 
 static PyObject*
 Aligner_get_open_left_gap_score(Aligner* self, void* Py_UNUSED(closure))
@@ -2695,7 +2712,8 @@ Aligner_set_open_left_gap_score(Aligner* self, PyObject* value, void* Py_UNUSED(
     return 0;
 }
 
-static char Aligner_extend_left_gap_score__doc__[] = "extend left gap score";
+PyDoc_STRVAR(Aligner_extend_left_gap_score__doc__,
+             "extend left gap score");
 
 static PyObject*
 Aligner_get_extend_left_gap_score(Aligner* self, void* Py_UNUSED(closure))
@@ -2733,7 +2751,8 @@ Aligner_set_extend_left_gap_score(Aligner* self, PyObject* value, void* Py_UNUSE
     return 0;
 }
 
-static char Aligner_open_right_gap_score__doc__[] = "open right gap score";
+PyDoc_STRVAR(Aligner_open_right_gap_score__doc__,
+             "open right gap score");
 
 static PyObject*
 Aligner_get_open_right_gap_score(Aligner* self, void* Py_UNUSED(closure))
@@ -2771,7 +2790,8 @@ Aligner_set_open_right_gap_score(Aligner* self, PyObject* value, void* Py_UNUSED
     return 0;
 }
 
-static char Aligner_extend_right_gap_score__doc__[] = "extend right gap score";
+PyDoc_STRVAR(Aligner_extend_right_gap_score__doc__,
+             "extend right gap score");
 
 static PyObject*
 Aligner_get_extend_right_gap_score(Aligner* self, void* Py_UNUSED(closure))
@@ -2809,7 +2829,8 @@ Aligner_set_extend_right_gap_score(Aligner* self, PyObject* value, void* Py_UNUS
     return 0;
 }
 
-static char Aligner_open_insertion_score__doc__[] = "open insertion score";
+PyDoc_STRVAR(Aligner_open_insertion_score__doc__,
+             "open insertion score");
 
 static PyObject*
 Aligner_get_open_insertion_score(Aligner* self, void* Py_UNUSED(closure))
@@ -2846,7 +2867,8 @@ Aligner_set_open_insertion_score(Aligner* self, PyObject* value, void* Py_UNUSED
     return 0;
 }
 
-static char Aligner_extend_insertion_score__doc__[] = "extend insertion score";
+PyDoc_STRVAR(Aligner_extend_insertion_score__doc__,
+             "extend insertion score");
 
 static PyObject*
 Aligner_get_extend_insertion_score(Aligner* self, void* Py_UNUSED(closure))
@@ -2883,7 +2905,8 @@ Aligner_set_extend_insertion_score(Aligner* self, PyObject* value, void* Py_UNUS
     return 0;
 }
 
-static char Aligner_insertion_score__doc__[] = "insertion score";
+PyDoc_STRVAR(Aligner_insertion_score__doc__,
+             "insertion score");
 
 static PyObject*
 Aligner_get_insertion_score(Aligner* self, void* Py_UNUSED(closure))
@@ -2941,7 +2964,8 @@ Aligner_set_insertion_score(Aligner* self, PyObject* value, void* Py_UNUSED(clos
     return 0;
 }
 
-static char Aligner_open_deletion_score__doc__[] = "open deletion score";
+PyDoc_STRVAR(Aligner_open_deletion_score__doc__,
+             "open deletion score");
 
 static PyObject*
 Aligner_get_open_deletion_score(Aligner* self, void* Py_UNUSED(closure))
@@ -2978,7 +3002,8 @@ Aligner_set_open_deletion_score(Aligner* self, PyObject* value, void* Py_UNUSED(
     return 0;
 }
 
-static char Aligner_extend_deletion_score__doc__[] = "extend deletion score";
+PyDoc_STRVAR(Aligner_extend_deletion_score__doc__,
+             "extend deletion score");
 
 static PyObject*
 Aligner_get_extend_deletion_score(Aligner* self, void* Py_UNUSED(closure))
@@ -3015,7 +3040,8 @@ Aligner_set_extend_deletion_score(Aligner* self, PyObject* value, void* Py_UNUSE
     return 0;
 }
 
-static char Aligner_deletion_score__doc__[] = "deletion score";
+PyDoc_STRVAR(Aligner_deletion_score__doc__,
+             "deletion score");
 
 static PyObject*
 Aligner_get_deletion_score(Aligner* self, void* Py_UNUSED(closure))
@@ -3072,7 +3098,8 @@ Aligner_set_deletion_score(Aligner* self, PyObject* value, void* Py_UNUSED(closu
     return 0;
 }
 
-static char Aligner_open_internal_insertion_score__doc__[] = "open internal insertion score";
+PyDoc_STRVAR(Aligner_open_internal_insertion_score__doc__,
+             "open internal insertion score");
 
 static PyObject*
 Aligner_get_open_internal_insertion_score(Aligner* self, void* Py_UNUSED(closure))
@@ -3098,7 +3125,8 @@ Aligner_set_open_internal_insertion_score(Aligner* self,
     return 0;
 }
 
-static char Aligner_extend_internal_insertion_score__doc__[] = "extend internal insertion score";
+PyDoc_STRVAR(Aligner_extend_internal_insertion_score__doc__,
+             "extend internal insertion score");
 
 static PyObject*
 Aligner_get_extend_internal_insertion_score(Aligner* self, void* Py_UNUSED(closure))
@@ -3124,7 +3152,8 @@ Aligner_set_extend_internal_insertion_score(Aligner* self,
     return 0;
 }
 
-static char Aligner_internal_insertion_score__doc__[] = "internal insertion score";
+PyDoc_STRVAR(Aligner_internal_insertion_score__doc__,
+             "internal insertion score");
 
 static PyObject*
 Aligner_get_internal_insertion_score(Aligner* self, void* Py_UNUSED(closure))
@@ -3159,7 +3188,8 @@ Aligner_set_internal_insertion_score(Aligner* self, PyObject* value,
     return 0;
 }
 
-static char Aligner_end_insertion_score__doc__[] = "end insertion score";
+PyDoc_STRVAR(Aligner_end_insertion_score__doc__,
+             "end insertion score");
 
 static PyObject*
 Aligner_get_end_insertion_score(Aligner* self, void* Py_UNUSED(closure))
@@ -3199,7 +3229,8 @@ Aligner_set_end_insertion_score(Aligner* self, PyObject* value, void* Py_UNUSED(
     return 0;
 }
 
-static char Aligner_open_end_insertion_score__doc__[] = "open end insertion score";
+PyDoc_STRVAR(Aligner_open_end_insertion_score__doc__,
+             "open end insertion score");
 
 static PyObject*
 Aligner_get_open_end_insertion_score(Aligner* self, void* Py_UNUSED(closure))
@@ -3234,7 +3265,8 @@ Aligner_set_open_end_insertion_score(Aligner* self, PyObject* value,
     return 0;
 }
 
-static char Aligner_extend_end_insertion_score__doc__[] = "extend end insertion score";
+PyDoc_STRVAR(Aligner_extend_end_insertion_score__doc__,
+             "extend end insertion score");
 
 static PyObject*
 Aligner_get_extend_end_insertion_score(Aligner* self, void* Py_UNUSED(closure))
@@ -3268,7 +3300,8 @@ Aligner_set_extend_end_insertion_score(Aligner* self, PyObject* value, void* Py_
     return 0;
 }
 
-static char Aligner_open_left_insertion_score__doc__[] = "open left insertion score";
+PyDoc_STRVAR(Aligner_open_left_insertion_score__doc__,
+             "open left insertion score");
 
 static PyObject*
 Aligner_get_open_left_insertion_score(Aligner* self, void* Py_UNUSED(closure))
@@ -3293,7 +3326,8 @@ Aligner_set_open_left_insertion_score(Aligner* self, PyObject* value, void* Py_U
     return 0;
 }
 
-static char Aligner_extend_left_insertion_score__doc__[] = "extend left insertion score";
+PyDoc_STRVAR(Aligner_extend_left_insertion_score__doc__,
+             "extend left insertion score");
 
 static PyObject*
 Aligner_get_extend_left_insertion_score(Aligner* self, void* Py_UNUSED(closure))
@@ -3318,7 +3352,8 @@ Aligner_set_extend_left_insertion_score(Aligner* self, PyObject* value, void* Py
     return 0;
 }
 
-static char Aligner_left_insertion_score__doc__[] = "left insertion score";
+PyDoc_STRVAR(Aligner_left_insertion_score__doc__,
+             "left insertion score");
 
 static PyObject*
 Aligner_get_left_insertion_score(Aligner* self, void* Py_UNUSED(closure))
@@ -3352,7 +3387,8 @@ Aligner_set_left_insertion_score(Aligner* self, PyObject* value, void* Py_UNUSED
     return 0;
 }
 
-static char Aligner_open_right_insertion_score__doc__[] = "open right insertion score";
+PyDoc_STRVAR(Aligner_open_right_insertion_score__doc__,
+             "open right insertion score");
 
 static PyObject*
 Aligner_get_open_right_insertion_score(Aligner* self, void* Py_UNUSED(closure))
@@ -3377,7 +3413,8 @@ Aligner_set_open_right_insertion_score(Aligner* self, PyObject* value, void* Py_
     return 0;
 }
 
-static char Aligner_extend_right_insertion_score__doc__[] = "extend right insertion score";
+PyDoc_STRVAR(Aligner_extend_right_insertion_score__doc__,
+             "extend right insertion score");
 
 static PyObject*
 Aligner_get_extend_right_insertion_score(Aligner* self, void* Py_UNUSED(closure))
@@ -3402,7 +3439,8 @@ Aligner_set_extend_right_insertion_score(Aligner* self, PyObject* value, void* P
     return 0;
 }
 
-static char Aligner_right_insertion_score__doc__[] = "right insertion score";
+PyDoc_STRVAR(Aligner_right_insertion_score__doc__,
+             "right insertion score");
 
 static PyObject*
 Aligner_get_right_insertion_score(Aligner* self, void* Py_UNUSED(closure))
@@ -3436,7 +3474,8 @@ Aligner_set_right_insertion_score(Aligner* self, PyObject* value, void* Py_UNUSE
     return 0;
 }
 
-static char Aligner_end_deletion_score__doc__[] = "end deletion score";
+PyDoc_STRVAR(Aligner_end_deletion_score__doc__,
+             "end deletion score");
 
 static PyObject*
 Aligner_get_end_deletion_score(Aligner* self, void* Py_UNUSED(closure))
@@ -3476,7 +3515,8 @@ Aligner_set_end_deletion_score(Aligner* self, PyObject* value, void* Py_UNUSED(c
     return 0;
 }
 
-static char Aligner_open_end_deletion_score__doc__[] = "open end deletion score";
+PyDoc_STRVAR(Aligner_open_end_deletion_score__doc__,
+             "open end deletion score");
 
 static PyObject*
 Aligner_get_open_end_deletion_score(Aligner* self, void* Py_UNUSED(closure))
@@ -3510,7 +3550,8 @@ Aligner_set_open_end_deletion_score(Aligner* self, PyObject* value, void* Py_UNU
     return 0;
 }
 
-static char Aligner_extend_end_deletion_score__doc__[] = "extend end deletion score";
+PyDoc_STRVAR(Aligner_extend_end_deletion_score__doc__,
+             "extend end deletion score");
 
 static PyObject*
 Aligner_get_extend_end_deletion_score(Aligner* self, void* Py_UNUSED(closure))
@@ -3544,7 +3585,8 @@ Aligner_set_extend_end_deletion_score(Aligner* self, PyObject* value, void* Py_U
     return 0;
 }
 
-static char Aligner_open_internal_deletion_score__doc__[] = "open internal deletion score";
+PyDoc_STRVAR(Aligner_open_internal_deletion_score__doc__,
+             "open internal deletion score");
 
 static PyObject*
 Aligner_get_open_internal_deletion_score(Aligner* self, void* Py_UNUSED(closure))
@@ -3570,7 +3612,8 @@ Aligner_set_open_internal_deletion_score(Aligner* self, PyObject* value,
     return 0;
 }
 
-static char Aligner_extend_internal_deletion_score__doc__[] = "extend internal deletion score";
+PyDoc_STRVAR(Aligner_extend_internal_deletion_score__doc__,
+             "extend internal deletion score");
 
 static PyObject*
 Aligner_get_extend_internal_deletion_score(Aligner* self, void* Py_UNUSED(closure))
@@ -3596,7 +3639,8 @@ Aligner_set_extend_internal_deletion_score(Aligner* self, PyObject* value,
     return 0;
 }
 
-static char Aligner_internal_deletion_score__doc__[] = "internal deletion score";
+PyDoc_STRVAR(Aligner_internal_deletion_score__doc__,
+             "internal deletion score");
 
 static PyObject*
 Aligner_get_internal_deletion_score(Aligner* self, void* Py_UNUSED(closure))
@@ -3631,7 +3675,8 @@ Aligner_set_internal_deletion_score(Aligner* self, PyObject* value,
     return 0;
 }
 
-static char Aligner_open_left_deletion_score__doc__[] = "open left deletion score";
+PyDoc_STRVAR(Aligner_open_left_deletion_score__doc__,
+             "open left deletion score");
 
 static PyObject*
 Aligner_get_open_left_deletion_score(Aligner* self, void* Py_UNUSED(closure))
@@ -3656,7 +3701,8 @@ Aligner_set_open_left_deletion_score(Aligner* self, PyObject* value, void* Py_UN
     return 0;
 }
 
-static char Aligner_extend_left_deletion_score__doc__[] = "extend left deletion score";
+PyDoc_STRVAR(Aligner_extend_left_deletion_score__doc__,
+             "extend left deletion score");
 
 static PyObject*
 Aligner_get_extend_left_deletion_score(Aligner* self, void* Py_UNUSED(closure))
@@ -3681,7 +3727,8 @@ Aligner_set_extend_left_deletion_score(Aligner* self, PyObject* value, void* Py_
     return 0;
 }
 
-static char Aligner_left_deletion_score__doc__[] = "left deletion score";
+PyDoc_STRVAR(Aligner_left_deletion_score__doc__,
+             "left deletion score");
 
 static PyObject*
 Aligner_get_left_deletion_score(Aligner* self, void* Py_UNUSED(closure))
@@ -3715,7 +3762,8 @@ Aligner_set_left_deletion_score(Aligner* self, PyObject* value, void* Py_UNUSED(
     return 0;
 }
 
-static char Aligner_open_right_deletion_score__doc__[] = "open right deletion score";
+PyDoc_STRVAR(Aligner_open_right_deletion_score__doc__,
+             "open right deletion score");
 
 static PyObject*
 Aligner_get_open_right_deletion_score(Aligner* self, void* Py_UNUSED(closure))
@@ -3740,7 +3788,8 @@ Aligner_set_open_right_deletion_score(Aligner* self, PyObject* value, void* Py_U
     return 0;
 }
 
-static char Aligner_extend_right_deletion_score__doc__[] = "extend right deletion score";
+PyDoc_STRVAR(Aligner_extend_right_deletion_score__doc__,
+             "extend right deletion score");
 
 static PyObject*
 Aligner_get_extend_right_deletion_score(Aligner* self, void* Py_UNUSED(closure))
@@ -3765,7 +3814,8 @@ Aligner_set_extend_right_deletion_score(Aligner* self, PyObject* value, void* Py
     return 0;
 }
 
-static char Aligner_right_deletion_score__doc__[] = "right deletion score";
+PyDoc_STRVAR(Aligner_right_deletion_score__doc__,
+             "right deletion score");
 
 static PyObject*
 Aligner_get_right_deletion_score(Aligner* self, void* Py_UNUSED(closure))
@@ -3799,7 +3849,8 @@ Aligner_set_right_deletion_score(Aligner* self, PyObject* value, void* Py_UNUSED
     return 0;
 }
 
-static char Aligner_epsilon__doc__[] = "roundoff epsilon";
+PyDoc_STRVAR(Aligner_epsilon__doc__,
+             "roundoff epsilon");
 
 static PyObject*
 Aligner_get_epsilon(Aligner* self, void* Py_UNUSED(closure))
@@ -3815,7 +3866,8 @@ Aligner_set_epsilon(Aligner* self, PyObject* value, void* Py_UNUSED(closure))
     return 0;
 }
 
-static char Aligner_wildcard__doc__[] = "wildcard character";
+PyDoc_STRVAR(Aligner_wildcard__doc__,
+             "wildcard character");
 
 static PyObject*
 Aligner_get_wildcard(Aligner* self, void* Py_UNUSED(closure))
@@ -3851,7 +3903,8 @@ Aligner_set_wildcard(Aligner* self, PyObject* value, void* Py_UNUSED(closure))
     return 0;
 }
 
-static char Aligner_algorithm__doc__[] = "alignment algorithm";
+PyDoc_STRVAR(Aligner_algorithm__doc__,
+             "alignment algorithm");
 
 static PyObject*
 Aligner_get_algorithm(Aligner* self, void* Py_UNUSED(closure))
