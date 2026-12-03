@@ -268,7 +268,7 @@ PathGenerator_next(PathGenerator* self)
     return PathGenerator_create_path(self, j);
 }
 
-static const char PathGenerator_reset__doc__[] = "reset the iterator";
+PyDoc_STRVAR(PathGenerator_reset__doc__, "reset the iterator");
 
 static PyObject*
 PathGenerator_reset(PathGenerator* self)
@@ -392,7 +392,7 @@ exit:
     return text;
 }
 
-static char Aligner_match_score__doc__[] = "match score";
+PyDoc_STRVAR(Aligner_match_score__doc__, "match score");
 
 static PyObject*
 Aligner_get_match_score(Aligner* self, void* Py_UNUSED(closure))
@@ -412,7 +412,7 @@ Aligner_set_match_score(Aligner* self, PyObject* value, void* Py_UNUSED(closure)
     return 0;
 }
 
-static char Aligner_mismatch_score__doc__[] = "mismatch score";
+PyDoc_STRVAR(Aligner_mismatch_score__doc__, "mismatch score");
 
 static PyObject*
 Aligner_get_mismatch_score(Aligner* self, void* Py_UNUSED(closure))
@@ -432,7 +432,7 @@ Aligner_set_mismatch_score(Aligner* self, PyObject* value, void* Py_UNUSED(closu
     return 0;
 }
 
-static char Aligner_epsilon__doc__[] = "roundoff epsilon";
+PyDoc_STRVAR(Aligner_epsilon__doc__, "roundoff epsilon");
 
 static PyObject*
 Aligner_get_epsilon(Aligner* self, void* Py_UNUSED(closure))
@@ -479,7 +479,7 @@ Aligner_set_wildcard(Aligner* self, PyObject* value, void* Py_UNUSED(closure))
     return 0;
 }
 
-static char Aligner_wildcard__doc__[] = "wildcard character";
+PyDoc_STRVAR(Aligner_wildcard__doc__, "wildcard character");
 
 static PyObject*
 Aligner_get_frameshift_minus_two_score(Aligner* self, void* Py_UNUSED(closure))
@@ -496,7 +496,8 @@ Aligner_set_frameshift_minus_two_score(Aligner* self, PyObject* value, void* Py_
     return 0;
 }
 
-static char Aligner_frameshift_minus_two_score__doc__[] = "score for a -2 frame shift";
+PyDoc_STRVAR(Aligner_frameshift_minus_two_score__doc__,
+             "score for a -2 frame shift");
 
 static PyObject*
 Aligner_get_frameshift_minus_one_score(Aligner* self, void* Py_UNUSED(closure))
@@ -513,7 +514,8 @@ Aligner_set_frameshift_minus_one_score(Aligner* self, PyObject* value, void* Py_
     return 0;
 }
 
-static char Aligner_frameshift_minus_one_score__doc__[] = "score for a -1 frame shift";
+PyDoc_STRVAR(Aligner_frameshift_minus_one_score__doc__,
+             "score for a -1 frame shift");
 
 static PyObject*
 Aligner_get_frameshift_plus_one_score(Aligner* self, void* Py_UNUSED(closure))
@@ -530,7 +532,8 @@ Aligner_set_frameshift_plus_one_score(Aligner* self, PyObject* value, void* Py_U
     return 0;
 }
 
-static char Aligner_frameshift_plus_one_score__doc__[] = "score for a +1 frame shift";
+PyDoc_STRVAR(Aligner_frameshift_plus_one_score__doc__,
+             "score for a +1 frame shift");
 
 static PyObject*
 Aligner_get_frameshift_plus_two_score(Aligner* self, void* Py_UNUSED(closure))
@@ -743,7 +746,7 @@ static PyGetSetDef Aligner_getset[] = {
 #define COMPARE_SCORE (cA == wildcard || cB == wildcard) ? 0 : (cA == cB) ? match : mismatch
 
 
-static const char Aligner_score__doc__[] = "calculates the alignment score";
+PyDoc_STRVAR(Aligner_score__doc__, "calculates the alignment score");
 
 static PyObject*
 Aligner_score(Aligner* self, PyObject* args, PyObject* keywords)
@@ -860,7 +863,7 @@ exit:
     return result;
 }
 
-static const char Aligner_align__doc__[] = "align two sequences";
+PyDoc_STRVAR(Aligner_align__doc__, "align two sequences");
 
 static PyObject*
 Aligner_align(Aligner* self, PyObject* args, PyObject* keywords)
@@ -1047,9 +1050,9 @@ exit:
     return result;
 }
 
-static char Aligner_doc[] =
+PyDoc_STRVAR(Aligner_doc,
 "The CodonAligner class implements a dynamic programming algorithm to\n"
-"align a nucleotide sequence to an amino acid sequence.\n";
+"align a nucleotide sequence to an amino acid sequence.\n");
 
 static PyMethodDef Aligner_methods[] = {
     {"score",
@@ -1082,8 +1085,9 @@ static PyTypeObject AlignerType = {
 
 /* Module definition */
 
-static char _codonaligner__doc__[] =
-"C extension module implementing a dynamic programming algorithm to align a nucleotide sequence to an amino acid sequence";
+PyDoc_STRVAR(_codonaligner__doc__,
+             "C extension module implementing a dynamic programming algorithm "
+             "to align a nucleotide sequence to an amino acid sequence");
 
 static struct PyModuleDef moduledef = {
     PyModuleDef_HEAD_INIT,

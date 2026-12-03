@@ -7412,7 +7412,7 @@ error:
     return 0;
 }
 
-static const char Aligner_score__doc__[] = "calculates the alignment score";
+PyDoc_STRVAR(Aligner_score__doc__, "calculates the alignment score");
 
 static PyObject*
 Aligner_score(Aligner* self, PyObject* args, PyObject* keywords)
@@ -7531,7 +7531,7 @@ exit:
     return result;
 }
 
-static const char Aligner_align__doc__[] = "align two sequences";
+PyDoc_STRVAR(Aligner_align__doc__, "align two sequences");
 
 static PyObject*
 Aligner_align(Aligner* self, PyObject* args, PyObject* keywords)
@@ -7650,9 +7650,9 @@ exit:
     return result;
 }
 
-static char Aligner_doc[] =
+PyDoc_STRVAR(Aligner_doc,
 "The PairwiseAligner class implements common algorithms to align two\n"
-"sequences to each other.\n";
+"sequences to each other.\n");
 
 static PyMethodDef Aligner_methods[] = {
     {"score",
@@ -7685,8 +7685,8 @@ static PyTypeObject Aligner_Type = {
 
 /* Module definition */
 
-static char _pairwisealigner__doc__[] =
-"C extension module implementing pairwise alignment algorithms";
+PyDoc_STRVAR(_pairwisealigner__doc__,
+             "C extension module implementing pairwise alignment algorithms");
 
 static struct PyModuleDef moduledef = {
     PyModuleDef_HEAD_INIT,
