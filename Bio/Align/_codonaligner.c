@@ -1085,14 +1085,14 @@ static PyTypeObject AlignerType = {
 
 /* Module definition */
 
-PyDoc_STRVAR(_codonaligner__doc__,
+PyDoc_STRVAR(codonaligner__doc__,
              "C extension module implementing a dynamic programming algorithm "
              "to align a nucleotide sequence to an amino acid sequence");
 
 static struct PyModuleDef moduledef = {
     PyModuleDef_HEAD_INIT,
     .m_name = "_codonaligner",
-    .m_doc = _codonaligner__doc__,
+    .m_doc = codonaligner__doc__,
     .m_size = -1,
 };
 

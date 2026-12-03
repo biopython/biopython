@@ -7685,13 +7685,13 @@ static PyTypeObject Aligner_Type = {
 
 /* Module definition */
 
-PyDoc_STRVAR(_pairwisealigner__doc__,
+PyDoc_STRVAR(pairwisealigner__doc__,
              "C extension module implementing pairwise alignment algorithms");
 
 static struct PyModuleDef moduledef = {
     PyModuleDef_HEAD_INIT,
     .m_name = "_pairwisealigner",
-    .m_doc = _pairwisealigner__doc__,
+    .m_doc = pairwisealigner__doc__,
     .m_size = -1,
 };
 
