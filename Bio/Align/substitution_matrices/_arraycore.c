@@ -156,7 +156,10 @@ static int Array_set_alphabet(PyObject *self, PyObject *arg, void *Py_UNUSED(clo
 }
 
 static PyGetSetDef Array_getset[] = {
-    {"alphabet", (getter)Array_get_alphabet, (setter)Array_set_alphabet, "alphabet", NULL},
+    {"alphabet",
+     .get = Array_get_alphabet,
+     .set = Array_set_alphabet,
+     .doc = "alphabet"},
     (PyGetSetDef){}  /* Sentinel */
 };
 

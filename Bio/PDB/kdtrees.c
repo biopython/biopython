@@ -92,8 +92,12 @@ Point_getradius(Point* self, void* Py_UNUSED(closure))
 }
 
 static PyGetSetDef Point_getset[] = {
-    {"index", (getter)Point_getindex, NULL, Point_index__doc__, NULL},
-    {"radius", (getter)Point_getradius, NULL, Point_radius__doc__, NULL},
+    {"index",
+     .get = (getter)Point_getindex,
+     .doc = Point_index__doc__},
+    {"radius",
+     .get = (getter)Point_getradius,
+     .doc = Point_radius__doc__},
     (PyGetSetDef){}  /* Sentinel */
 };
 
@@ -172,9 +176,15 @@ Neighbor_getradius(Neighbor* self, void* Py_UNUSED(closure))
 }
 
 static PyGetSetDef Neighbor_getset[] = {
-    {"index1", (getter)Neighbor_getindex1, NULL, Neighbor_index1__doc__, NULL},
-    {"index2", (getter)Neighbor_getindex2, NULL, Neighbor_index2__doc__, NULL},
-    {"radius", (getter)Neighbor_getradius, NULL, Neighbor_radius__doc__, NULL},
+    {"index1",
+     .get = (getter)Neighbor_getindex1,
+     .doc = Neighbor_index1__doc__},
+    {"index2",
+     .get = (getter)Neighbor_getindex2,
+     .doc = Neighbor_index2__doc__},
+    {"radius",
+     .get = (getter)Neighbor_getradius,
+     .doc = Neighbor_radius__doc__},
     (PyGetSetDef){}  /* Sentinel */
 };
 

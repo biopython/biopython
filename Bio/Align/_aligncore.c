@@ -381,10 +381,9 @@ Parser_get_shape(Parser* self, void* Py_UNUSED(closure))
 }
 
 static PyGetSetDef Parser_getset[] = {
-    {"shape", (getter)Parser_get_shape,
-     NULL,
-     Parser_shape__doc__,
-     NULL,
+    {"shape",
+     .get = (getter)Parser_get_shape,
+     .doc = Parser_shape__doc__,
     },
     (PyGetSetDef) {} /* Sentinel */
 };
