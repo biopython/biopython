@@ -739,7 +739,7 @@ Arguments:\n\
 
 static PyMethodDef CEAlignMethods[] = {
     {"run_cealign", PyCealign, METH_VARARGS, method_doc},
-    {NULL, NULL, 0, NULL}
+    {}  /* Sentinel */
 };
 
 PyDoc_STRVAR(module_doc,
