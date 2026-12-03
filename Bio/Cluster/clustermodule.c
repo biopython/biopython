@@ -757,17 +757,17 @@ static char PyNode_distance__doc__[] =
 
 static PyGetSetDef PyNode_getset[] = {
     {"left",
-     (getter)PyNode_getleft,
-     (setter)PyNode_setleft,
-     PyNode_left__doc__, NULL},
+     .get = (getter)PyNode_getleft,
+     .set = (setter)PyNode_setleft,
+     .doc = PyNode_left__doc__},
     {"right",
-     (getter)PyNode_getright,
-     (setter)PyNode_setright,
-     PyNode_right__doc__, NULL},
+     .get = (getter)PyNode_getright,
+     .set = (setter)PyNode_setright,
+     .doc = PyNode_right__doc__},
     {"distance",
-     (getter)PyNode_getdistance,
-     (setter)PyNode_setdistance,
-     PyNode_distance__doc__, NULL},
+     .get = (getter)PyNode_getdistance,
+     .set = (setter)PyNode_setdistance,
+     .doc = PyNode_distance__doc__},
     (PyGetSetDef){}  /* Sentinel */
 };
 
