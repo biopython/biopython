@@ -698,7 +698,7 @@ static char PyNode_left__doc__[] =
 "integer representing the first member of this node";
 
 static PyObject*
-PyNode_getleft(PyNode* self, void* closure)
+PyNode_getleft(PyNode* self, void* Py_UNUSED(closure))
 {
     int left = self->node.left;
 
@@ -706,7 +706,7 @@ PyNode_getleft(PyNode* self, void* closure)
 }
 
 static int
-PyNode_setleft(PyNode* self, PyObject* value, void* closure)
+PyNode_setleft(PyNode* self, PyObject* value, void* Py_UNUSED(closure))
 {
     long left = PyLong_AsLong(value);
 
@@ -719,7 +719,7 @@ static char PyNode_right__doc__[] =
 "integer representing the second member of this node";
 
 static PyObject*
-PyNode_getright(PyNode* self, void* closure)
+PyNode_getright(PyNode* self, void* Py_UNUSED(closure))
 {
     int right = self->node.right;
 
@@ -727,7 +727,7 @@ PyNode_getright(PyNode* self, void* closure)
 }
 
 static int
-PyNode_setright(PyNode* self, PyObject* value, void* closure)
+PyNode_setright(PyNode* self, PyObject* value, void* Py_UNUSED(closure))
 {
     long right = PyLong_AsLong(value);
 
@@ -737,13 +737,13 @@ PyNode_setright(PyNode* self, PyObject* value, void* closure)
 }
 
 static PyObject*
-PyNode_getdistance(PyNode* self, void* closure)
+PyNode_getdistance(PyNode* self, void* Py_UNUSED(closure))
 {
     return PyFloat_FromDouble(self->node.distance);
 }
 
 static int
-PyNode_setdistance(PyNode* self, PyObject* value, void* closure)
+PyNode_setdistance(PyNode* self, PyObject* value, void* Py_UNUSED(closure))
 {
     const double distance = PyFloat_AsDouble(value);
 
@@ -830,7 +830,7 @@ PyTree_dealloc(PyTree* self)
 }
 
 static PyObject*
-PyTree_new(PyTypeObject *type, PyObject* args, PyObject* kwds)
+PyTree_new(PyTypeObject *type, PyObject* args, PyObject* Py_UNUSED(kwds))
 {
     int i, j;
     int n;
@@ -1212,7 +1212,7 @@ static char version__doc__[] =
 "Return the version number of the C Clustering Library as a string.\n";
 
 static PyObject*
-py_version(PyObject* self)
+py_version(PyObject* Py_UNUSED(self))
 {
     return PyUnicode_FromString( CLUSTERVERSION );
 }
@@ -1268,7 +1268,7 @@ static char kcluster__doc__[] =
 "\n";
 
 static PyObject*
-py_kcluster(PyObject* self, PyObject* args, PyObject* keywords)
+py_kcluster(PyObject* Py_UNUSED(self), PyObject* args, PyObject* keywords)
 {
     int nclusters = 2;
     int nrows, ncols;
@@ -1428,7 +1428,7 @@ static char kmedoids__doc__[] =
 " - nfound: the number of times this solution was found.\n";
 
 static PyObject*
-py_kmedoids(PyObject* self, PyObject* args, PyObject* keywords)
+py_kmedoids(PyObject* Py_UNUSED(self), PyObject* args, PyObject* keywords)
 {
     int nclusters = 2;
     Distancematrix distances = {0};
@@ -1584,7 +1584,7 @@ static char treecluster__doc__[] =
 "calculated from either the data or from the distance matrix.\n";
 
 static PyObject*
-py_treecluster(PyObject* self, PyObject* args, PyObject* keywords)
+py_treecluster(PyObject* Py_UNUSED(self), PyObject* args, PyObject* keywords)
 {
     Data data = {0};
     Mask mask = {0};
@@ -1761,7 +1761,7 @@ static char somcluster__doc__[] =
 "   - dist == 'k': Kendall's tau\n";
 
 static PyObject*
-py_somcluster(PyObject* self, PyObject* args, PyObject* keywords)
+py_somcluster(PyObject* Py_UNUSED(self), PyObject* args, PyObject* keywords)
 {
     int nrows;
     int ncols;
@@ -1908,7 +1908,7 @@ static char clusterdistance__doc__[] =
 "\n";
 
 static PyObject*
-py_clusterdistance(PyObject* self, PyObject* args, PyObject* keywords)
+py_clusterdistance(PyObject* Py_UNUSED(self), PyObject* args, PyObject* keywords)
 {
     double distance;
     int nrows;
@@ -2028,7 +2028,7 @@ static char clustercentroids__doc__[] =
 "   in cdata, if any, are missing.\n";
 
 static PyObject*
-py_clustercentroids(PyObject* self, PyObject* args, PyObject* keywords)
+py_clustercentroids(PyObject* Py_UNUSED(self), PyObject* args, PyObject* keywords)
 {
     int nrows;
     int ncols;
@@ -2180,7 +2180,7 @@ static char distancematrix__doc__[] =
 "    [4.\t2.\t6.\t0.]\n";
 
 static PyObject*
-py_distancematrix(PyObject* self, PyObject* args, PyObject* keywords)
+py_distancematrix(PyObject* Py_UNUSED(self), PyObject* args, PyObject* keywords)
 {
     PyObject* list;
     Distancematrix distances = {0};
@@ -2287,7 +2287,7 @@ static char pca__doc__[] =
 "recreates the data matrix.\n";
 
 static PyObject*
-py_pca(PyObject* self, PyObject* args)
+py_pca(PyObject* Py_UNUSED(self), PyObject* args)
 {
     Py_buffer eigenvalues = {0};
     double** u;

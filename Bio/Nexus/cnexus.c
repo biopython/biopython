@@ -17,7 +17,7 @@
 #include <Python.h>
 #include <string.h>
 
-static PyObject * cnexus_scanfile(PyObject *self, PyObject *args)
+static PyObject * cnexus_scanfile(PyObject *Py_UNUSED(self), PyObject *args)
 {
     PyObject *cleaninput;
     const char *input;

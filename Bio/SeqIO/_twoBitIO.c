@@ -376,7 +376,7 @@ exit:
 static char TwoBit_convert__doc__[] = "convert twoBit data to the DNA sequence, apply blocks of N's (representing unknown sequences) and masked (lower case) blocks, and return the sequence as a bytes object";
 
 static PyObject*
-TwoBit_convert(PyObject* self, PyObject* args, PyObject* keywords)
+TwoBit_convert(PyObject* Py_UNUSED(self), PyObject* args, PyObject* keywords)
 {
     const unsigned char *data;
     Py_ssize_t start;

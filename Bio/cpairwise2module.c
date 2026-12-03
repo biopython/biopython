@@ -100,7 +100,7 @@ static PyObject* _create_bytes_object(PyObject* o)
  * equivalent function in pairwise2. Please see there for algorithm
  * documentation.
  */
-static PyObject *cpairwise2__make_score_matrix_fast(PyObject *self,
+static PyObject *cpairwise2__make_score_matrix_fast(PyObject *Py_UNUSED(self),
                                                     PyObject *args)
 {
     int i;
@@ -410,7 +410,7 @@ static PyObject *cpairwise2__make_score_matrix_fast(PyObject *self,
     return py_retval;
 }
 
-static PyObject *cpairwise2_rint(PyObject *self, PyObject *args,
+static PyObject *cpairwise2_rint(PyObject *Py_UNUSED(self), PyObject *args,
                                  PyObject *keywds)
 {
     double x;

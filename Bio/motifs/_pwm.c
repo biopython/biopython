@@ -152,7 +152,7 @@ static char calculate__doc__[] =
 "them in the provided numpy array scores.\n";
 
 static PyObject*
-py_calculate(PyObject* self, PyObject* args, PyObject* keywords)
+py_calculate(PyObject* Py_UNUSED(self), PyObject* args, PyObject* keywords)
 {
     const char* sequence;
     static char* kwlist[] = {"sequence", "matrix", "scores", NULL};
