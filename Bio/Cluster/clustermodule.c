@@ -2327,7 +2327,11 @@ exit:
 
 
 static struct PyMethodDef cluster_methods[] = {
-    {"version", (PyCFunction) py_version, METH_NOARGS, version__doc__},
+    {"version",
+     (PyCFunction) py_version,
+     METH_NOARGS,
+     version__doc__
+    },
     {"kcluster",
      (PyCFunction) py_kcluster,
      METH_VARARGS | METH_KEYWORDS,
