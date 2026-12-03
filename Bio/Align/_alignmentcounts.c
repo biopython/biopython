@@ -986,7 +986,7 @@ substitution_matrix_converter(PyObject* argument, void* pointer)
     return Py_CLEANUP_SUPPORTED;
 }
 
-static bool inline
+static inline bool
 check_indices(int c, Py_ssize_t j, Py_ssize_t l, Py_ssize_t m)
 {
     if (c < 0) {
@@ -1003,7 +1003,7 @@ check_indices(int c, Py_ssize_t j, Py_ssize_t l, Py_ssize_t m)
     return true;
 }
 
-static bool inline
+static inline bool
 map_indices(int* cA, int* cB, int* mapping)
 {
     *cA = mapping[*cA];
@@ -1040,7 +1040,7 @@ static inline void reset_lazy_data(PyObject* obj, char** b) {
     }
 }
 
-static void inline
+static inline void
 add_identities_mismatches(int cA, int cB, int wildcard,
                           Py_ssize_t* identities, Py_ssize_t* mismatches)
 {
@@ -1049,7 +1049,7 @@ add_identities_mismatches(int cA, int cB, int wildcard,
     else (*mismatches)++;
 }
 
-static void inline
+static inline void
 add_identities_mismatches_score(int cA, int cB, int wildcard,
                                 Py_buffer* substitution_matrix,
                                 Py_ssize_t* identities,
