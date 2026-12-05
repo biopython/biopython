@@ -207,9 +207,11 @@ class Array(_arraycore.Array):
         return np.ndarray.__array_wrap__(self, out_arr, context)
 
     def flatten(self, order="C"):
+        """Return a flattened plain numpy array."""
         return self.view(np.ndarray).flatten(order)
 
     def ravel(self, order="C"):
+        """Return a raveled plain numpy array."""
         return self.view(np.ndarray).ravel(order)
 
     def __array_function__(self, func, types, args, kwargs):
