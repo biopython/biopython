@@ -16,6 +16,18 @@ from Bio.Align.substitution_matrices import _arraycore  # type: ignore
 from Bio.File import as_handle
 
 
+def _is_alphabet_aligned(shape, alphabet):
+    if alphabet is None:
+        return False
+    length = len(alphabet)
+    return shape in (
+        (length,),
+        (length, length),
+        (length, 1),
+        (1, length),
+    )
+
+
 class Array(_arraycore.Array):
     """numpy array subclass indexed by integers and by letters."""
 
@@ -128,19 +140,7 @@ class Array(_arraycore.Array):
             # None, or plain numpy array
             pass
         else:
-            length = len(alphabet) if alphabet is not None else None
-            valid = length is not None and (
-                (self.ndim == 1 and self.shape[0] == length)
-                or (
-                    self.ndim == 2
-                    and (
-                        self.shape == (length, length)
-                        or self.shape == (length, 1)
-                        or self.shape == (1, length)
-                    )
-                )
-            )
-            if valid:
+            if _is_alphabet_aligned(self.shape, alphabet):
                 self.alphabet = alphabet
 
     def _convert_key(self, key):
@@ -164,23 +164,10 @@ class Array(_arraycore.Array):
     def __getitem__(self, key):
         key = self._convert_key(key)
         value = np.ndarray.__getitem__(self, key)
-        if value.ndim == 2:
-            if self.ndim == 2:
-                if value.shape != self.shape:
-                    raise IndexError("Requesting truncated array")
-            elif self.ndim == 1:
-                length = self.shape[0]
-                if value.shape[0] == length and value.shape[1] == 1:
-                    pass
-                elif value.shape[0] == 1 and value.shape[1] == length:
-                    pass
-                else:
-                    raise IndexError("Requesting truncated array")
-        elif value.ndim == 1:
-            if value.shape[0] != self.shape[0]:
-                raise IndexError("Requesting truncated array")
-        elif value.ndim == 0:
+        if value.ndim == 0:
             return value.item()
+        if not _is_alphabet_aligned(value.shape, self.alphabet):
+            return np.asarray(value)
         return value.view(Array)
 
     def __setitem__(self, key, value):
@@ -215,6 +202,24 @@ class Array(_arraycore.Array):
         return self.view(np.ndarray).ravel(order)
 
     def __array_function__(self, func, types, args, kwargs):
+        if func is np.median:
+            has_out = kwargs.get("out") is not None or (
+                len(args) > 2 and args[2] is not None
+            )
+            if args:
+                args = (np.asarray(args[0]),) + args[1:]
+            else:
+                kwargs["a"] = np.asarray(kwargs["a"])
+            result = func(*args, **kwargs)
+            alphabet = self.alphabet
+            if (
+                not has_out
+                and type(result) is np.ndarray
+                and _is_alphabet_aligned(result.shape, alphabet)
+            ):
+                result = result.view(Array)
+                result.alphabet = alphabet
+            return result
         if func is np.unique:
             if args:
                 args = (np.asarray(args[0]),) + args[1:]
