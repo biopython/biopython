@@ -128,7 +128,19 @@ class Array(_arraycore.Array):
             # None, or plain numpy array
             pass
         else:
-            if alphabet is not None:
+            length = len(alphabet) if alphabet is not None else None
+            valid = length is not None and (
+                (self.ndim == 1 and self.shape[0] == length)
+                or (
+                    self.ndim == 2
+                    and (
+                        self.shape == (length, length)
+                        or self.shape == (length, 1)
+                        or self.shape == (1, length)
+                    )
+                )
+            )
+            if valid:
                 self.alphabet = alphabet
 
     def _convert_key(self, key):
@@ -193,6 +205,21 @@ class Array(_arraycore.Array):
         if len(out_arr) == 1:
             return out_arr[0]
         return np.ndarray.__array_wrap__(self, out_arr, context)
+
+    def flatten(self, order="C"):
+        return self.view(np.ndarray).flatten(order)
+
+    def ravel(self, order="C"):
+        return self.view(np.ndarray).ravel(order)
+
+    def __array_function__(self, func, types, args, kwargs):
+        if func is np.unique:
+            if args:
+                args = (np.asarray(args[0]),) + args[1:]
+            else:
+                kwargs["ar"] = np.asarray(kwargs["ar"])
+            return func(*args, **kwargs)
+        return super().__array_function__(func, types, args, kwargs)
 
     def __array_ufunc__(self, ufunc, method, *inputs, **kwargs):
         args = []
