@@ -517,7 +517,7 @@ class UniprotIterator(SequenceIterator):
         self._dbname = entry.attrib.get("dataset", "UnknownDataset")
         # add attribs to annotations
         for k, v in entry.attrib.items():
-            if k in ("version"):
+            if k in "version":
                 # original
                 # self.ParsedSeqRecord.annotations["entry_%s" % k] = int(v)
                 # To cope with swissProt plain text parser. this can cause errors

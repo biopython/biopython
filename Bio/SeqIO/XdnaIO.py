@@ -117,7 +117,7 @@ def _read_feature(handle, record):
     # byte 2 tells whether to display the feature;
     # byte 4 tells whether to draw an arrow when displaying the feature;
     # meaning of byte 3 is unknown.
-    (forward, display, arrow) = unpack(">BBxB", _read(handle, 4))
+    forward, display, arrow = unpack(">BBxB", _read(handle, 4))
     if forward:
         strand = 1
     else:
@@ -177,7 +177,7 @@ class XdnaIterator(SequenceIterator):
         # Biopython's SeqRecord has no such concept of a sequence origin as far
         # as I know, so we ignore that value. SerialCloner has no such concept
         # either and always generates files with a neg_length of zero.
-        (version, seq_type, topology, length, neg_length, com_length) = unpack(
+        version, seq_type, topology, length, neg_length, com_length = unpack(
             ">BBB25xII60xI12x", self._header
         )
         if version != 0:

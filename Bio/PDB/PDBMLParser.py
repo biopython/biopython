@@ -41,23 +41,30 @@ def _parse_header_from(
     tree: ElementTree, namespaces: dict[str, str]
 ) -> dict[str, str | float]:
     return {
-        "name": tree.find(
-            "PDBx:structCategory/PDBx:struct/PDBx:title", namespaces
-        ).text,
-        "head": tree.find(
-            "PDBx:struct_keywordsCategory/PDBx:struct_keywords/PDBx:text", namespaces
-        ).text,
-        "idcode": tree.find(
-            "PDBx:entryCategory/PDBx:entry",
-            namespaces,
-        ).attrib["id"],
-        "deposition_date": tree.find(
-            "PDBx:pdbx_database_statusCategory/PDBx:pdbx_database_status/PDBx:recvd_initial_deposition_date",
-            namespaces,
-        ).text,
-        "structure_method": tree.find(
-            "PDBx:exptlCategory/PDBx:exptl", namespaces
-        ).attrib["method"],
+        "name": (
+            tree.find("PDBx:structCategory/PDBx:struct/PDBx:title", namespaces).text
+        ),
+        "head": (
+            tree.find(
+                "PDBx:struct_keywordsCategory/PDBx:struct_keywords/PDBx:text",
+                namespaces,
+            ).text
+        ),
+        "idcode": (
+            tree.find(
+                "PDBx:entryCategory/PDBx:entry",
+                namespaces,
+            ).attrib["id"]
+        ),
+        "deposition_date": (
+            tree.find(
+                "PDBx:pdbx_database_statusCategory/PDBx:pdbx_database_status/PDBx:recvd_initial_deposition_date",
+                namespaces,
+            ).text
+        ),
+        "structure_method": (
+            tree.find("PDBx:exptlCategory/PDBx:exptl", namespaces).attrib["method"]
+        ),
         "resolution": _parse_resolution_from(tree, namespaces),
     }
 

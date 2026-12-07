@@ -366,7 +366,7 @@ def _read_pfm_four_rows(handle):
         if name_match:
             motif_name = name_match.group(1)
         elif row_match_with_nucleotide_letter:
-            (nucleotide, counts_str) = row_match_with_nucleotide_letter.group(1, 2)
+            nucleotide, counts_str = row_match_with_nucleotide_letter.group(1, 2)
             current_nucleotide_counts = counts_str.split()
             nucleotide_counts[nucleotide.upper()] = [
                 float(current_nucleotide_count)

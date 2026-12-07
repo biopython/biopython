@@ -19,7 +19,6 @@ function. If you ran eprimer3 with multiple targets, use the parse
 function to iterate over the retsults.
 """
 
-
 # --- primer3
 
 

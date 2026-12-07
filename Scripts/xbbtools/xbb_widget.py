@@ -332,7 +332,7 @@ class xbb_widget:
 
     def insert_sequence(self, name_sequence):
         """Load new sequence in sequence window."""
-        (name, sequence) = name_sequence
+        name, sequence = name_sequence
         self.sequence_id.delete(0.0, "end")
         self.sequence_id.insert("end", sequence.upper())
         self.fix_sequence()

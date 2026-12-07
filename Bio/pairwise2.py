@@ -1296,7 +1296,7 @@ class dictionary_match:
             # If the score dictionary is symmetric, then look up the
             # score both ways.
             charB, charA = charA, charB
-        return self.score_dict[(charA, charB)]
+        return self.score_dict[charA, charB]
 
 
 class affine_penalty:
