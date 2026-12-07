@@ -260,6 +260,7 @@ please open an issue on GitHub or mention it on the mailing list.
 - Melissa Gymrek <https://github.com/mgymrek>
 - Meridia Jane Bryant <https://github.com/meridiajane>
 - Michael Hoffman <https://github.com/michaelmhoffman>
+- Michael Koksharov <https://github.com/LuciferaseMaster>
 - Michael M. <https://github.com/michaelfm1211>
 - Michael R. Crusoe <https://orcid.org/0000-0002-2961-9670>
 - Michal Kurowski <michal at domain genesilico.pl>

@@ -31,6 +31,7 @@ Many thanks to the Biopython developers and community for making this release
 possible, especially the following contributors:
 
 - Brandon Mokrytzki (first contribution)
+- Michael Koksharov (first contribution)
 - Mohit Arvind Khakharia (first contribution)
 - Peter Cock
 - Prakrith Vijey (first contribution)
