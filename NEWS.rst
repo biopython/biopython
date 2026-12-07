@@ -24,6 +24,9 @@ name longer than the legacy PDB format three character limit.
 The Clustal parsers in ``Bio.AlignIO`` and ``Bio.Align`` now accept files whose
 header line starts with ``CLUSTALW`` as a single word, as written by some tools.
 
+Corrected the isoleucine and leucine reference accessible surface areas in the
+Ahmad scale used by ``Bio.PDB.DSSP`` to normalize solvent accessibility.
+
 Many thanks to the Biopython developers and community for making this release
 possible, especially the following contributors:
 
