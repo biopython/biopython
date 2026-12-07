@@ -294,6 +294,7 @@ nucleic_letters_3to1_extended = {
 # Solvent accessibility scales
 residue_sasa_scales = {
     # Ahmad: Ahmad et al. 2003 https://doi.org/10.1002/prot.10328
+    # Values listed in Ahmad et al. 2004 https://doi.org/10.1186/1471-2105-5-51
     "Ahmad": {
         "ALA": 110.2,
         "ARG": 229.0,
@@ -304,8 +305,8 @@ residue_sasa_scales = {
         "GLU": 174.7,
         "GLY": 78.7,
         "HIS": 181.9,
-        "ILE": 183.1,
-        "LEU": 164.0,
+        "ILE": 185.0,
+        "LEU": 183.1,
         "LYS": 205.7,
         "MET": 200.1,
         "PHE": 200.7,

@@ -15,6 +15,7 @@ to the Sander and Rost values:
 
     Ahmad
         Ahmad et al. 2003 https://doi.org/10.1002/prot.10328
+        Values listed in Ahmad et al. 2004 https://doi.org/10.1186/1471-2105-5-51
     Miller
         Miller et al. 1987 https://doi.org/10.1016/0022-2836(87)90038-6
     Sander
