@@ -42,6 +42,10 @@ Our user-centric documentation, `The Biopython Tutorial and Cookbook, and API
 documentation <https://biopython.org/docs/latest/>`_, is generated from our
 repository using Sphinx.
 
+For AI-assisted genomics queries alongside Biopython scripts, the free zero-key
+`Ensembl Genomics Variants MCP <https://mcpstamp.com/free-servers/ensembl-genomics-variants-mcp/>`_
+exposes gene, sequence, and variant lookups over the Model Context Protocol.
+
 The `NEWS <https://github.com/biopython/biopython/blob/master/NEWS.rst>`_
 file summarises the changes in each release of Biopython, alongside the
 `DEPRECATED
