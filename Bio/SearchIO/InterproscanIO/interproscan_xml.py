@@ -6,6 +6,7 @@
 # package.
 
 """Bio.SearchIO parser for InterProScan XML output formats."""
+
 # for more info: https://github.com/ebi-pf-team/interproscan/wiki/OutputFormats
 
 import re

@@ -768,7 +768,7 @@ def _yn00(seq1, seq2, k, codon_table):
         for i, j in zip(seq1, seq2):
             if i != "---" and j != "---":
                 codon_npath.setdefault((i, j), 0)
-                codon_npath[(i, j)] += 1
+                codon_npath[i, j] += 1
         for i in codon_npath:
             tv = _count_diff_YN00(i[0], i[1], P, codon_lst, codon_table)
             TV = [m + n * codon_npath[i] for m, n in zip(TV, tv)]
@@ -878,7 +878,7 @@ def _count_site_YN00(codon_lst1, codon_lst2, pi, k, codon_table):
     for i, j in zip(codon_lst1, codon_lst2):
         if i != "---" and j != "---":
             codon_npath.setdefault((i, j), 0)
-            codon_npath[(i, j)] += 1
+            codon_npath[i, j] += 1
     S_sites = N_sites = 0
     freqSN = [
         {"A": 0, "T": 0, "C": 0, "G": 0},  # synonymous
@@ -1077,7 +1077,7 @@ def _ml(seq1, seq2, cmethod, codon_table):
     for i, j in zip(seq1, seq2):
         # if i != j and ('---' not in (i, j)):
         if "---" not in (i, j):
-            codon_cnt[(i, j)] += 1
+            codon_cnt[i, j] += 1
     codon_lst = [
         i
         for i in list(codon_table.forward_table.keys()) + codon_table.stop_codons
@@ -1307,9 +1307,9 @@ def _likelihood_func(t, k, w, pi, codon_cnt, codon_lst, codon_table):
         for j, c2 in enumerate(codon_lst):
             if (c1, c2) in codon_cnt:
                 if P[i, j] * pi[c1] <= 0:
-                    likelihood += codon_cnt[(c1, c2)] * 0
+                    likelihood += codon_cnt[c1, c2] * 0
                 else:
-                    likelihood += codon_cnt[(c1, c2)] * log(pi[c1] * P[i, j])
+                    likelihood += codon_cnt[c1, c2] * log(pi[c1] * P[i, j])
     return likelihood
 
 

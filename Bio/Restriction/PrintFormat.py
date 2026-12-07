@@ -78,7 +78,6 @@ Example output::
 
 """  # noqa: W291
 
-
 import re
 
 

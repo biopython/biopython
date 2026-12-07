@@ -261,7 +261,7 @@ class SeqMap:
             if chainid == "_":
                 chainid = " "
             resid = r.resid
-            resSet[(chainid, resid)] = r
+            resSet[chainid, resid] = r
 
         resFound = {}
         for line in pdb_handle:

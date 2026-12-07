@@ -61,13 +61,13 @@ class Motif(motifs.Motif):
     @property
     def base_id(self):
         """Return the JASPAR base matrix ID."""
-        (base_id, __) = split_jaspar_id(self.matrix_id)
+        base_id, __ = split_jaspar_id(self.matrix_id)
         return base_id
 
     @property
     def version(self):
         """Return the JASPAR matrix version."""
-        (__, version) = split_jaspar_id(self.matrix_id)
+        __, version = split_jaspar_id(self.matrix_id)
         return version
 
     def __str__(self):
@@ -298,7 +298,7 @@ def _read_jaspar(handle):
             else:
                 name = identifier
         elif row_match_long:
-            (letter, counts_str) = row_match_long.group(1, 2)
+            letter, counts_str = row_match_long.group(1, 2)
             words = counts_str.split()
             counts[letter] = [float(x) for x in words]
             row_count += 1

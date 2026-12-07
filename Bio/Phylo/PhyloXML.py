@@ -1251,42 +1251,48 @@ class Sequence(PhyloElement):
                 "id_ref": self.id_ref,
                 "id_source": self.id_source,
                 "location": self.location,
-                "uri": self.uri
-                and clean_dict(
-                    {
-                        "value": self.uri.value,
-                        "desc": self.uri.desc,
-                        "type": self.uri.type,
-                    }
-                ),
-                "molecule_type": molecule_type,
-                "annotations": self.annotations
-                and [
-                    clean_dict(
+                "uri": (
+                    self.uri
+                    and clean_dict(
                         {
-                            "ref": ann.ref,
-                            "source": ann.source,
-                            "evidence": ann.evidence,
-                            "type": ann.type,
-                            "confidence": ann.confidence
-                            and [ann.confidence.value, ann.confidence.type],
-                            "properties": [
-                                clean_dict(
-                                    {
-                                        "value": prop.value,
-                                        "ref": prop.ref,
-                                        "applies_to": prop.applies_to,
-                                        "datatype": prop.datatype,
-                                        "unit": prop.unit,
-                                        "id_ref": prop.id_ref,
-                                    }
-                                )
-                                for prop in ann.properties
-                            ],
+                            "value": self.uri.value,
+                            "desc": self.uri.desc,
+                            "type": self.uri.type,
                         }
                     )
-                    for ann in self.annotations
-                ],
+                ),
+                "molecule_type": molecule_type,
+                "annotations": (
+                    self.annotations
+                    and [
+                        clean_dict(
+                            {
+                                "ref": ann.ref,
+                                "source": ann.source,
+                                "evidence": ann.evidence,
+                                "type": ann.type,
+                                "confidence": (
+                                    ann.confidence
+                                    and [ann.confidence.value, ann.confidence.type]
+                                ),
+                                "properties": [
+                                    clean_dict(
+                                        {
+                                            "value": prop.value,
+                                            "ref": prop.ref,
+                                            "applies_to": prop.applies_to,
+                                            "datatype": prop.datatype,
+                                            "unit": prop.unit,
+                                            "id_ref": prop.id_ref,
+                                        }
+                                    )
+                                    for prop in ann.properties
+                                ],
+                            }
+                        )
+                        for ann in self.annotations
+                    ]
+                ),
             }
         )
         return seqrec

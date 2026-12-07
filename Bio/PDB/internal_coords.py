@@ -1692,7 +1692,7 @@ class IC_Chain:
             h2ndx = gCBd.hedron2.ndx
             self.hedraL12[h2ndx] = Ca_Cb_Len
             self.hedraAngle[h2ndx] = 110.17513
-            self.hedraL23[h2ndx] = self.hedraL12[self.hedraNdx[(rCA, rC, rO)]]
+            self.hedraL23[h2ndx] = self.hedraL12[self.hedraNdx[rCA, rC, rO]]
 
             self.hAtoms_needs_update[gCBd.hedron2.ndx] = True
             for ak in gCBd.hedron2.atomkeys:
@@ -3921,8 +3921,7 @@ class Edron:
         # 3 atom specifiers for hedron
         r"(?P<a1>[\w\-\.]+):(?P<a2>[\w\-\.]+):(?P<a3>[\w\-\.]+)"
         # 4th atom specifier for dihedron
-        r"(:(?P<a4>[\w\-\.]+))?"
-        r"\s+"
+        r"(:(?P<a4>[\w\-\.]+))?\s+"
         # len-angle-len for hedron
         r"(((?P<len12>\S+)\s+(?P<angle>\S+)\s+(?P<len23>\S+)\s*$)|"
         # dihedral angle for dihedron

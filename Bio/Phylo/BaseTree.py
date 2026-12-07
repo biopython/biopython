@@ -856,7 +856,7 @@ class Tree(TreeElement, TreeMixin):
                 parent = outgroup_path.pop(-2)
                 # First iteration of reversing the path to the outgroup
                 parent.clades.pop(parent.clades.index(outgroup))
-                (prev_blen, parent.branch_length) = (
+                prev_blen, parent.branch_length = (
                     parent.branch_length,
                     prev_blen - outgroup.branch_length,
                 )

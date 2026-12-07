@@ -108,9 +108,7 @@ class ProteinAnalysis:
         where the percentage is in the range 0-100.
         """
         aa_counts = self.count_amino_acids()
-        percentages = {
-            aa: (count * 100 / self.length) for aa, count in aa_counts.items()
-        }
+        percentages = {aa: count * 100 / self.length for aa, count in aa_counts.items()}
 
         return percentages
 

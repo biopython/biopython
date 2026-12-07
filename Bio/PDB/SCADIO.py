@@ -41,6 +41,7 @@ matrices generated here, by using the `includeCode=False` option to
 write_SCAD().  An example project using rotatable backbone and magnetic
 hydrogen bonds is at <https://www.thingiverse.com/thing:3957471>.
 """
+
 # import re
 
 import numpy as np  # type: ignore
