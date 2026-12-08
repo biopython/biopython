@@ -57,6 +57,14 @@ class SpiralTest(unittest.TestCase):
         ]
         self.assertEqual(cstr, expected)
 
+    def test_invalid_offset(self):
+        """Reject offset outside the open interval (0, 1)."""
+        cs = ColorSpiral(a=4, b=0.33, jitter=0)
+        for offset in (0, 1, -0.1, 1.5):
+            with self.assertRaises(ValueError) as ctx:
+                list(cs.get_colors(4, offset=offset))
+            self.assertEqual(str(ctx.exception), "offset must be in (0,1)")
+
     def test_colorspiral(self):
         """Get set of 16 colours, no jitter, using ColorSpiral."""
         cs = ColorSpiral(a=4, b=0.33, jitter=0)
