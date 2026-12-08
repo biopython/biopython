@@ -863,7 +863,7 @@ static PyGetSetDef AlignmentCounts_getset[] = {
     {"internal_gaps",
      .get = (getter)AlignmentCounts_get_internal_gaps,
      .doc = AlignmentCounts_internal_gaps__doc__},
-    {}  /* Sentinel */
+    {NULL, NULL, NULL, NULL, NULL}  /* Sentinel */
 };
 
 static int

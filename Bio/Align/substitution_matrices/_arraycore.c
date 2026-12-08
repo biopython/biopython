@@ -43,7 +43,7 @@ Array_finalize(PyObject *self, PyObject *obj)
 static PyMethodDef Array_methods[] = {
     {"__array_finalize__", (PyCFunction)Array_finalize, METH_O,
      "Called by NumPy to finalize new views or copies"},
-    {}  /* Sentinel */
+   {NULL, NULL, 0, NULL}  /* Sentinel */
 };
 
 static PyObject *Array_get_alphabet(PyObject *self, void *Py_UNUSED(closure)) {
@@ -160,7 +160,7 @@ static PyGetSetDef Array_getset[] = {
      .get = Array_get_alphabet,
      .set = Array_set_alphabet,
      .doc = "alphabet"},
-    {}  /* Sentinel */
+    {NULL, NULL, NULL, NULL, NULL}  /* Sentinel */
 };
 
 static PyTypeObject Array_Type = {

@@ -106,7 +106,7 @@ static PyObject * cnexus_scanfile(PyObject *Py_UNUSED(self), PyObject *args)
 static PyMethodDef cNexusMethods[] =
 {
     {"scanfile",cnexus_scanfile,METH_VARARGS,"Scan file and deal with comments and quotes."},
-    {}  /* Sentinel */
+    {NULL, NULL, 0, NULL}  /* Sentinel */
 };
 
 static struct PyModuleDef moduledef = {

@@ -649,7 +649,7 @@ findPath(
                 "length",
                 NULL,
             },
-            {},  /* Sentinel */
+            {NULL, NULL},  /* Sentinel */
         };
         PyStructSequence_Desc namedtupleDesc = (PyStructSequence_Desc) {
             "ccealign.CEAlignment",
@@ -739,7 +739,7 @@ Arguments:\n\
 
 static PyMethodDef CEAlignMethods[] = {
     {"run_cealign", PyCealign, METH_VARARGS, method_doc},
-    {}  /* Sentinel */
+    {NULL, NULL, 0, NULL}  /* Sentinel */
 };
 
 PyDoc_STRVAR(module_doc,
