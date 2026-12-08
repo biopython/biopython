@@ -285,7 +285,7 @@ static PyMethodDef PathGenerator_methods[] = {
      METH_NOARGS,
      PathGenerator_reset__doc__
     },
-    {}  /* Sentinel */
+    {NULL, NULL, 0, NULL}  /* Sentinel */
 };
 
 static PySequenceMethods PathGenerator_as_sequence = {
@@ -738,7 +738,7 @@ static PyGetSetDef Aligner_getset[] = {
      .get = (getter)Aligner_get_frameshift_score,
      .set = (setter)Aligner_set_frameshift_score,
      .doc = Aligner_frameshift_score__doc__},
-    {}  /* Sentinel */
+    {NULL, NULL, NULL, NULL, NULL}  /* Sentinel */
 };
 
 /* ----------------- alignment algorithms ----------------- */
@@ -1065,7 +1065,7 @@ static PyMethodDef Aligner_methods[] = {
      METH_VARARGS | METH_KEYWORDS,
      Aligner_align__doc__
     },
-    {}  /* Sentinel */
+    {NULL, NULL, 0, NULL}  /* Sentinel */
 };
 
 static PyTypeObject AlignerType = {

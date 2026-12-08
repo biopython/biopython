@@ -182,7 +182,7 @@ exit:
 
 static PyMethodDef IntegerUnpackMethods[] = {
     {"integer_unpack", integer_unpack, METH_VARARGS, NULL},
-    {} /* Sentinel */
+    {NULL, NULL, 0, NULL}  /* Sentinel */
 };
 
 static struct PyModuleDef moduledef = {

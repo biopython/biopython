@@ -98,7 +98,7 @@ static PyGetSetDef Point_getset[] = {
     {"radius",
      .get = (getter)Point_getradius,
      .doc = Point_radius__doc__},
-    {}  /* Sentinel */
+    {NULL, NULL, NULL, NULL, NULL}  /* Sentinel */
 };
 
 static char Point_doc[] =
@@ -185,7 +185,7 @@ static PyGetSetDef Neighbor_getset[] = {
     {"radius",
      .get = (getter)Neighbor_getradius,
      .doc = Neighbor_radius__doc__},
-    {}  /* Sentinel */
+    {NULL, NULL, NULL, NULL, NULL}  /* Sentinel */
 };
 
 static char Neighbor_doc[] =
@@ -1273,7 +1273,7 @@ static PyMethodDef KDTree_methods[] = {
      (PyCFunction)PyKDTree_neighbor_simple_search,
       METH_VARARGS,
       PyKDTree_neighbor_simple_search__doc__},
-    {}  /* Sentinel */
+    {NULL, NULL, 0, NULL}  /* Sentinel */
 };
 
 PyDoc_STRVAR(KDTree_doc,
