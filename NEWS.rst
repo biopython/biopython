@@ -24,10 +24,15 @@ name longer than the legacy PDB format three character limit.
 The Clustal parsers in ``Bio.AlignIO`` and ``Bio.Align`` now accept files whose
 header line starts with ``CLUSTALW`` as a single word, as written by some tools.
 
+Additionally, a number of small bugs, compiler warnings, and typos have been
+fixed with additions to the test suite annotations.
+
 Many thanks to the Biopython developers and community for making this release
 possible, especially the following contributors:
 
+- Andrew Dalke
 - Brandon Mokrytzki (first contribution)
+- Michiel de Hoon
 - Mohit Arvind Khakharia (first contribution)
 - Peter Cock
 - Prakrith Vijey (first contribution)
