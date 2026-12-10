@@ -106,6 +106,19 @@ class TestPhylipIO(unittest.TestCase):
         handle = StringIO(phylip_text3 + "\n" + phylip_text4 + "\n\n\n" + phylip_text)
         self.assertEqual(len(list(PhylipIterator(handle))), 3)
 
+    def test_bad_header(self):
+        handle = StringIO("17 -1\n")
+        with self.assertRaisesRegex(
+            ValueError, "First line should have two positive integers"
+        ):
+            next(PhylipIterator(handle))
+
+        handle = StringIO("0 23\n")
+        with self.assertRaisesRegex(
+            ValueError, "First line should have two positive integers"
+        ):
+            next(PhylipIterator(handle))
+
     def test_write_read(self):
         path = "Phylip/six.dat"
         with open(path) as handle:

@@ -169,7 +169,7 @@ class PhylipIterator(AlignmentIterator):
             length_of_seqs = int(parts[1])
             return True
         except ValueError:
-            return False  # First line should have two integers
+            return False  # First line should have two positive integers
 
     def _split_id(self, line):
         """Extract the sequence ID from a Phylip line (PRIVATE).
@@ -208,6 +208,8 @@ class PhylipIterator(AlignmentIterator):
             raise ValueError("First line should have two integers") from None
 
         assert self._is_header(line)
+        if number_of_seqs < 1 or length_of_seqs < 1:
+            raise ValueError("First line should have two positive integers") from None
 
         if (
             self.records_per_alignment is not None
