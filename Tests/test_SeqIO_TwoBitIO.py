@@ -1,5 +1,9 @@
 """Tests for SeqIO TwoBitIO module."""
 
+import io
+import math
+import struct
+import tempfile
 import unittest
 
 from Bio import SeqIO
@@ -60,6 +64,122 @@ class Parsing(unittest.TestCase):
                 str(cm.exception),
                 "version-1 twoBit files with 64-bit offsets for index are currently not supported",
             )
+
+    def test_bad_reserved(self):
+        dna_len = 100
+        data = struct.pack("<IIII", 0x1A412743, 0, 1, 0)  # header: 1 sequence
+        data += struct.pack("<B4sI", 4, b"chr1", 25)  # index: chr1 at byte 25
+        data += struct.pack("<III", dna_len, 0, 0)  # max dnaSize, N blocks, mask blocks
+        data += struct.pack("<I", 474)  # reserved should be 0
+        data += bytes(math.ceil(dna_len / 4))  # 2 bits per base means 4 bases/byte
+        with tempfile.TemporaryFile() as stream:
+            stream.write(data)
+            stream.seek(0)
+            with self.assertRaisesRegex(
+                ValueError, "Found non-zero reserved field 474"
+            ):
+                SeqIO.parse(stream, "twobit")
+
+    def test_bad_Nblocks_start(self):
+        dna_len = 100
+        data = struct.pack("<IIII", 0x1A412743, 0, 1, 0)  # header: 1 sequence
+        data += struct.pack("<B4sI", 4, b"chr1", 25)  # index: chr1 at byte 25
+        data += struct.pack("<I", dna_len)  # max dnaSize
+        data += struct.pack("<III", 1, dna_len + 1, 10)  # 1 N block: start & length
+        data += struct.pack("<II", 0, 0)  # maskBlockCount 0, reserved 0
+        data += bytes(math.ceil(dna_len / 4))  # 2 bits per base means 4 bases/byte
+        with tempfile.TemporaryFile() as stream:
+            stream.write(data)
+            stream.seek(0)
+            with self.assertRaisesRegex(
+                ValueError, "Ns block start 101 exceeds DNA length 100 in sequence chr1"
+            ):
+                SeqIO.parse(stream, "twobit")
+
+    def test_bad_Nblocks_length(self):
+        dna_len = 100
+        data = struct.pack("<IIII", 0x1A412743, 0, 1, 0)  # header: 1 sequence
+        data += struct.pack("<B4sI", 4, b"chr1", 25)  # index: chr1 at byte 25
+        data += struct.pack("<I", dna_len)  # max dnaSize
+        data += struct.pack("<III", 1, 10, 91)  # 1 N block: start & length
+        data += struct.pack("<II", 0, 0)  # maskBlockCount 0, reserved 0
+        data += bytes(math.ceil(dna_len / 4))  # 2 bits per base means 4 bases/byte
+        with tempfile.TemporaryFile() as stream:
+            stream.write(data)
+            stream.seek(0)
+            with self.assertRaisesRegex(
+                ValueError,
+                "Computed Ns block end exceeds DNA length 100 in sequence chr1",
+            ):
+                SeqIO.parse(stream, "twobit")
+
+    def test_bad_Nblocks_end(self):
+        dna_len = 0xFFFFFFFF
+        data = struct.pack("<IIII", 0x1A412743, 0, 1, 0)  # header: 1 sequence
+        data += struct.pack("<B4sI", 4, b"chr1", 25)  # index: chr1 at byte 25
+        data += struct.pack("<I", dna_len)  # max dnaSize
+        data += struct.pack("<III", 1, 6, dna_len - 5)  # 1 N block: start & length
+        data += struct.pack("<II", 0, 0)  # maskBlockCount 0, reserved 0
+        data += bytes(math.ceil(dna_len / 4))  # 2 bits per base means 4 bases/byte
+        with tempfile.TemporaryFile() as stream:
+            stream.write(data)
+            stream.seek(0)
+            with self.assertRaisesRegex(
+                ValueError,
+                "Computed Ns block end exceeds DNA length 4294967295 in sequence chr1",
+            ):
+                SeqIO.parse(stream, "twobit")
+
+    def test_bad_mask_start(self):
+        dna_len = 100
+        data = struct.pack("<IIII", 0x1A412743, 0, 1, 0)  # header: 1 sequence
+        data += struct.pack("<B4sI", 4, b"chr1", 25)  # index: chr1 at byte 25
+        data += struct.pack("<II", dna_len, 0)  # max dnaSize, nBlockCount 0
+        data += struct.pack("<III", 1, dna_len + 1, 5)  # 1 mask block: start & length
+        data += struct.pack("<I", 0)  # reserved 0
+        data += bytes(math.ceil(dna_len / 4))  # 2 bits per base means 4 bases/byte
+        with tempfile.TemporaryFile() as stream:
+            stream.write(data)
+            stream.seek(0)
+            with self.assertRaisesRegex(
+                ValueError,
+                "Mask block start 101 exceeds DNA length 100 in sequence chr1",
+            ):
+                SeqIO.parse(stream, "twobit")
+
+    def test_bad_mask_length(self):
+        dna_len = 100
+        data = struct.pack("<IIII", 0x1A412743, 0, 1, 0)  # header: 1 sequence
+        data += struct.pack("<B4sI", 4, b"chr1", 25)  # index: chr1 at byte 25
+        data += struct.pack("<II", dna_len, 0)  # max dnaSize, nBlockCount 0
+        data += struct.pack("<III", 1, 10, 91)  # 1 mask block: start & length
+        data += struct.pack("<I", 0)  # reserved 0
+        data += bytes(math.ceil(dna_len / 4))  # 2 bits per base means 4 bases/byte
+        with tempfile.TemporaryFile() as stream:
+            stream.write(data)
+            stream.seek(0)
+            with self.assertRaisesRegex(
+                ValueError,
+                "Computed mask block end exceeds DNA length 100 in sequence chr1",
+            ):
+                SeqIO.parse(stream, "twobit")
+
+    def test_bad_mask_end(self):
+        dna_len = 0xFFFFFFFF
+        data = struct.pack("<IIII", 0x1A412743, 0, 1, 0)  # header: 1 sequence
+        data += struct.pack("<B4sI", 4, b"chr1", 25)  # index: chr1 at byte 25
+        data += struct.pack("<II", dna_len, 0)  # max dnaSize, nBlockCount 0
+        data += struct.pack("<III", 1, 6, dna_len - 5)  # 1 mask block: start & length
+        data += struct.pack("<I", 0)  # reserved 0
+        data += bytes(math.ceil(dna_len / 4))  # 2 bits per base means 4 bases/byte
+        with tempfile.TemporaryFile() as stream:
+            stream.write(data)
+            stream.seek(0)
+            with self.assertRaisesRegex(
+                ValueError,
+                "Computed mask block end exceeds DNA length 4294967295 in sequence chr1",
+            ):
+                SeqIO.parse(stream, "twobit")
 
 
 class TestComparisons(unittest.TestCase):
