@@ -3427,6 +3427,27 @@ AlignmentCounts object with
             with self.assertRaises(StopIteration):
                 next(alignments)
 
+    def test_unexpected_lines(self):
+        header = "########################################\n# Program: needle\n"
+        texts = (
+            # not an EMBOSS file at all
+            "CLUSTAL W multiple sequence alignment\n",
+            # unexpected line in the header
+            "########################################\nfoo\n",
+            # unexpected line in the alignment metadata
+            header + "########################################\n"
+            "#=======================================\nfoo\n",
+            # unexpected line in the list of sequence identifiers
+            header + "########################################\n"
+            "#=======================================\n"
+            "# Aligned_sequences: 2\n# 1: a\nfoo\n",
+        )
+        for text in texts:
+            with self.subTest(text=text):
+                stream = StringIO(text)
+                with self.assertRaisesRegex(ValueError, "^Unexpected line: "):
+                    list(Align.parse(stream, "emboss"))
+
 
 if __name__ == "__main__":
     runner = unittest.TextTestRunner(verbosity=2)
