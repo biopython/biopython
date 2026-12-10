@@ -10,6 +10,8 @@ from io import StringIO
 
 from Bio.AlignIO.PhylipIO import PhylipIterator
 from Bio.AlignIO.PhylipIO import PhylipWriter
+from Bio.AlignIO.PhylipIO import RelaxedPhylipIterator
+from Bio.AlignIO.PhylipIO import SequentialPhylipIterator
 
 
 class TestPhylipIO(unittest.TestCase):
@@ -122,6 +124,39 @@ class TestPhylipIO(unittest.TestCase):
             for r1, r2 in zip(a1, a2):
                 self.assertEqual(r1.id, r2.id)
                 self.assertEqual(r1.seq, r2.seq)
+
+    def test_zero_sequences_with_data(self):
+        # The header says there are no sequences, but there is sequence data.
+        # This used to loop forever instead of raising an exception.
+        for iterator in (PhylipIterator, RelaxedPhylipIterator):
+            for text in (" 0 384\nfoo\n", " 0 0\n\nACGT\n"):
+                with self.subTest(iterator=iterator.__name__, text=text):
+                    handle = StringIO(text)
+                    with self.assertRaises(ValueError):
+                        list(iterator(handle))
+
+    def test_bad_sequence_count(self):
+        # Negative or too large sequence counts used to loop forever
+        # (or until running out of memory) instead of raising an exception.
+        iterators = (PhylipIterator, RelaxedPhylipIterator, SequentialPhylipIterator)
+        texts = (
+            " -1 4\nAlpha     ACGT\n",
+            " 1 -4\nAlpha     ACGT\n",
+            " 2147483647 4\nAlpha     ACGT\n",
+            " 3 4\nAlpha     ACGT\nBeta      ACGT\n",
+        )
+        for iterator in iterators:
+            for text in texts:
+                with self.subTest(iterator=iterator.__name__, text=text):
+                    handle = StringIO(text)
+                    with self.assertRaises(ValueError):
+                        list(iterator(handle))
+
+    def test_zero_sequences(self):
+        handle = StringIO(" 0 0\n")
+        alignments = list(PhylipIterator(handle))
+        self.assertEqual(len(alignments), 1)
+        self.assertEqual(len(alignments[0]), 0)
 
 
 if __name__ == "__main__":

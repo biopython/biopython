@@ -206,6 +206,8 @@ class PhylipIterator(AlignmentIterator):
             length_of_seqs = int(parts[1])
         except ValueError:
             raise ValueError("First line should have two integers") from None
+        if number_of_seqs < 0 or length_of_seqs < 0:
+            raise ValueError("First line should have two non-negative integers")
 
         assert self._is_header(line)
 
@@ -224,7 +226,12 @@ class PhylipIterator(AlignmentIterator):
         # By default, expects STRICT truncation / padding to 10 characters.
         # Does not require any whitespace between name and seq.
         for i in range(number_of_seqs):
-            line = handle.readline().rstrip()
+            line = handle.readline()
+            if not line:
+                raise ValueError(
+                    "End of file after %i of %i sequences" % (i, number_of_seqs)
+                )
+            line = line.rstrip()
             sequence_id, s = self._split_id(line)
             ids.append(sequence_id)
             if "." in s:
@@ -246,6 +253,13 @@ class PhylipIterator(AlignmentIterator):
                 # Looks like the start of a concatenated alignment
                 self._header = line
                 break
+
+            if number_of_seqs == 0:
+                # Without this check, the loop below would never consume
+                # the line, and we would loop forever.
+                raise ValueError(
+                    "Found sequence data, but the header says there are no sequences"
+                )
 
             # print("New block...")
             for i in range(number_of_seqs):
@@ -386,6 +400,8 @@ class SequentialPhylipIterator(PhylipIterator):
             length_of_seqs = int(parts[1])
         except ValueError:
             raise ValueError("First line should have two integers") from None
+        if number_of_seqs < 0 or length_of_seqs < 0:
+            raise ValueError("First line should have two non-negative integers")
 
         assert self._is_header(line)
 
@@ -404,7 +420,12 @@ class SequentialPhylipIterator(PhylipIterator):
         # By default, expects STRICT truncation / padding to 10 characters.
         # Does not require any whitespace between name and seq.
         for i in range(number_of_seqs):
-            line = handle.readline().rstrip()
+            line = handle.readline()
+            if not line:
+                raise ValueError(
+                    "End of file after %i of %i sequences" % (i, number_of_seqs)
+                )
+            line = line.rstrip()
             sequence_id, s = self._split_id(line)
             ids.append(sequence_id)
             while len(s) < length_of_seqs:
