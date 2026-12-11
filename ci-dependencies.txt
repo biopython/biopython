@@ -7,7 +7,7 @@ wheel
 
 # Style (for RST linting)
 # Most style dependencies are handled by pre-commit.
-black==24.10.0
+black==26.11.0
 
 ## Coverage
 coverage
