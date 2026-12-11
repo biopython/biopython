@@ -252,11 +252,9 @@ def _infer_tabular_format(handle, is_byte=False):
     elif fields == _TABULAR_FMT_3_HEADER_FIELDS:
         return 3
     else:
-        raise ValueError(
-            "Cannot determine the tabular format from the header. \
+        raise ValueError("Cannot determine the tabular format from the header. \
             The tabular file is likely incorrect or its format is unsupported. \
-            Tabular format 1, 2 and 3 are currently supported)."
-        )
+            Tabular format 1, 2 and 3 are currently supported).")
 
 
 class InfernalTabParser(_BaseInfernalParser):

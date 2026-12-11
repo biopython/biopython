@@ -651,17 +651,14 @@ class IndexDictTests(SeqRecordTestBaseClass, SeqIOTestBaseClass):
                 self.assertTrue(raw.endswith(b"</entry>"), msg=msg)
                 # Currently the __getitem__ method uses this
                 # trick too, but we hope to fix that later
-                raw = (
-                    b"""<?xml version='1.0' encoding='UTF-8'?>
+                raw = b"""<?xml version='1.0' encoding='UTF-8'?>
                 <uniprot xmlns="http://uniprot.org/uniprot"
                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                 xsi:schemaLocation="http://uniprot.org/uniprot
                 http://www.uniprot.org/support/docs/uniprot.xsd">
                 %s
                 </uniprot>
-                """
-                    % raw
-                )
+                """ % raw
                 handle = BytesIO(raw)
                 rec2 = SeqIO.read(handle, fmt)
             else:
