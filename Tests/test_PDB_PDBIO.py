@@ -343,7 +343,7 @@ class WriteTest(unittest.TestCase):
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore", PDBConstructionWarning)
                 struct2 = self.parser.get_structure("test", filename)
-            atoms = struct2[0]["A"][(" ", 152, " ")]
+            atoms = struct2[0]["A"][" ", 152, " "]
             self.assertIsNone(atoms["N"].get_occupancy())
         finally:
             os.remove(filename)

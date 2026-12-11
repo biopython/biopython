@@ -105,7 +105,7 @@ class FlawedPDB_tests(unittest.TestCase):
             structure = self.permissive.get_structure("test", "PDB/occupancy.pdb")
             self.assertEqual(len(w), 3, w)
 
-        atoms = structure[0]["A"][(" ", 152, " ")]
+        atoms = structure[0]["A"][" ", 152, " "]
 
         # Blank occupancy behavior set in Bio/PDB/PDBParser
         self.assertIsNone(atoms["N"].get_occupancy())
