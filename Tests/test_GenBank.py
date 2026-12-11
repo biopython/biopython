@@ -7786,13 +7786,18 @@ KEYWORDS    """,
             record.dbxrefs,
             [
                 "BioProject:PRJNA39555",
-                "Sequence Read Archive:SRX001885, SRX001121, SRX001531, SRX001530, SRX001529",
+                "Sequence Read Archive:SRX001885",
+                "Sequence Read Archive:SRX001121",
+                "Sequence Read Archive:SRX001531",
+                "Sequence Read Archive:SRX001530",
+                "Sequence Read Archive:SRX001529",
             ],
         )
         self.assertTrue(
             """
 DBLINK      BioProject: PRJNA39555
-            Sequence Read Archive: SRX001885, SRX001121, SRX001531, SRX001530, SRX001529
+            Sequence Read Archive: SRX001885, SRX001121, SRX001531, SRX001530,
+            SRX001529
 KEYWORDS    """
             in gb,
             gb,
@@ -7825,8 +7830,7 @@ KEYWORDS    """,
             """
 DBLINK      Project: PRJNA16232
             MD5: 387e72e4f7ae804780d06f875ab3bc41
-            ENA: ABJB010000000
-            ENA: ABJB000000000
+            ENA: ABJB010000000, ABJB000000000
             BioSample: SAMN03004382
 KEYWORDS    """,
             gb,

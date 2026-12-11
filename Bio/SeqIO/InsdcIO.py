@@ -619,9 +619,9 @@ class GenBankWriter(_InsdcWriter):
         # If the list of strings is empty, nothing is written.
         for i, text in enumerate(text_list):
             if i == 0:
-                self._write_single_line(tag, text)
+                self._write_multi_line(tag, text)
             else:
-                self._write_single_line("", text)
+                self._write_multi_line("", text)
 
     @staticmethod
     def _get_date(record):
@@ -1107,12 +1107,27 @@ class GenBankWriter(_InsdcWriter):
         #             Sequence Read Archive: SRR433859
         # ...
         dbxrefs_with_space = []
+        dbxrefs_db_names = []
+        dbxrefs_key_values = {}
+
+        # Make dictionary with keys - DBLINK database names
+        # and values - lists of identifiers
         for x in record.dbxrefs:
-            if ": " not in x:
-                x = x.replace(":", ": ")
-            dbxrefs_with_space.append(x)
+            database, sep, identifier = x.partition(":")
+            if not sep:
+                # Malformed DBLINK line - nothing meaningful to write.
+                continue
+            db_items_list = dbxrefs_key_values.get(database)
+            if not db_items_list:
+                dbxrefs_db_names.append(database)
+                db_items_list = []
+                dbxrefs_key_values[database] = db_items_list
+            db_items_list.append(identifier)
+
+        for dbxref_db_name in dbxrefs_db_names:
+            dbxref_ids = ", ".join(dbxrefs_key_values.get(dbxref_db_name))
+            dbxrefs_with_space.append(f"{dbxref_db_name}: {dbxref_ids}")
         self._write_multi_entries("DBLINK", dbxrefs_with_space)
-        del dbxrefs_with_space
 
         try:
             # List of strings
