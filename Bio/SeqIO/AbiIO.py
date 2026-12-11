@@ -271,8 +271,10 @@ _INSTRUMENT_SPECIFIC_TAGS["abi_3530/3530xl"] = {
     ),
     "P1AM1": "Amplitude of primary peak, which is not necessarily equal to corresponding signal strength at that position",
     "P1RL1": "Deviation of primary peak position from (PLoc,2), times 100, rounded to integer",
-    "P1WD1": "Full-width Half-max of primary peak, times 100, rounded to integer. "
-    "Corresponding signal intensity is not necessarily equal to one half of primary peak amplitude",
+    "P1WD1": (
+        "Full-width Half-max of primary peak, times 100, rounded to integer. "
+        "Corresponding signal intensity is not necessarily equal to one half of primary peak amplitude"
+    ),
     "P2AM1": "Amplitude of secondary peak, which is not necessarily equal to corresponding signal strength at that position",
     "P2BA1": "Base of secondary peak",
     "P2RL1": "Deviation of secondary peak position from (PLoc,2), times 100, rounded to integer",
