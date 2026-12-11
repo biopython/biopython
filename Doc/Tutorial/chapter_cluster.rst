@@ -1744,8 +1744,8 @@ Similarly, we can save a :math:`k`-means clustering solution:
    >>> with open("cyano.txt") as handle:
    ...     record = Cluster.read(handle)
    ...
-   >>> (geneclusters, error, ifound) = record.kcluster(nclusters=5, npass=1000)
-   >>> (expclusters, error, ifound) = record.kcluster(nclusters=2, npass=100, transpose=1)
+   >>> geneclusters, error, ifound = record.kcluster(nclusters=5, npass=1000)
+   >>> expclusters, error, ifound = record.kcluster(nclusters=2, npass=100, transpose=1)
    >>> record.save("cyano_result", geneclusters, expclusters)
 
 This will create the files ``cyano_result_K_G2_A2.cdt``,
