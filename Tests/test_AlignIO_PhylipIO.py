@@ -34,17 +34,11 @@ class TestPhylipIO(unittest.TestCase):
             ],
         )
 
-        expected = (
-            """mkklvlslsl vlafssataa faaipqniri gtdptyapfe sknsqgelvg
+        expected = """mkklvlslsl vlafssataa faaipqniri gtdptyapfe sknsqgelvg
         fdidlakelc krintqctfv enpldalips lkakkidaim sslsitekrq qeiaftdkly
         aadsrlvvak nsdiqptves lkgkrvgvlq gttqetfgne hwapkgieiv syqgqdniys
         dltagridaafqdevaaseg flkqpvgkdy kfggpsvkde klfgvgtgmg lrkednelre
-        alnkafaemradgtyeklak kyfdfdvygg""".replace(
-                " ", ""
-            )
-            .replace("\n", "")
-            .upper()
-        )
+        alnkafaemradgtyeklak kyfdfdvygg""".replace(" ", "").replace("\n", "").upper()
         self.assertEqual(str(record.seq).replace("-", ""), expected)
 
     def test_two_and_three(self):

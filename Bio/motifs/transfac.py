@@ -234,14 +234,11 @@ def write(motifs):
         pass
     else:
         if version is not None:
-            block = (
-                """\
+            block = """\
 VV  %s
 XX
 //
-"""
-                % version
-            )
+""" % version
             blocks.append(block)
     multiple_value_keys = Motif.multiple_value_keys
     sections = (
