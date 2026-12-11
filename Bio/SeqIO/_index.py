@@ -483,12 +483,13 @@ class UniprotRandomAccess(SequentialSeqFileRandomAccess):
         # TODO - Can we handle this directly in the parser?
         # This is a hack - use get_raw for <entry>...</entry> and wrap it with
         # the apparently required XML header and footer.
-        data = b"""<?xml version='1.0' encoding='UTF-8'?>
-        <uniprot xmlns="http://uniprot.org/uniprot"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://uniprot.org/uniprot
-        http://www.uniprot.org/support/docs/uniprot.xsd">
-        """ + self.get_raw(offset) + b"</uniprot>"
+        data = b"""\
+<?xml version='1.0' encoding='UTF-8'?>
+<uniprot xmlns="http://uniprot.org/uniprot"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:schemaLocation="http://uniprot.org/uniprot
+http://www.uniprot.org/support/docs/uniprot.xsd">
+""" + self.get_raw(offset) + b"</uniprot>"
         return next(SeqIO.UniprotIO.UniprotIterator(BytesIO(data)))
 
 

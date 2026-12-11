@@ -15,7 +15,8 @@ from Bio import Entrez
 
 def print_usage():
     """Print a help message."""
-    print("""query_pubmed.py [-h] [-c] [-d delay] query
+    print("""\
+query_pubmed.py [-h] [-c] [-d delay] query
 
 This script sends a query to PubMed (via the NCBI Entrez webservice*)
 and prints the MEDLINE formatted results to the screen.
