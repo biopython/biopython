@@ -20,7 +20,6 @@ from Bio.Data.IUPACData import protein_letters_3to1 as _protein_letters_3to1
 protein_letters_3to1 = {k.upper(): v for k, v in _protein_letters_3to1.items()}
 protein_letters_1to3 = {v: k for k, v in protein_letters_3to1.items()}
 
-# fmt: off
 protein_letters_3to1_extended = {
     "A5N": "N", "A8E": "V", "A9D": "S", "AA3": "A", "AA4": "A", "AAR": "R",
     "ABA": "A", "ACL": "R", "AEA": "C", "AEI": "D", "AFA": "N", "AGM": "R",
@@ -194,15 +193,20 @@ protein_letters_3to1_extended = {
     "4N8": "P", "4N9": "P", "4OG": "W", "4OU": "F", "4OV": "S", "4OZ": "S",
     "4PQ": "W", "4SJ": "F", "4WQ": "A", "4HH": "S", "4HJ": "S", "4J4": "C",
     "4J5": "R", "4II": "F", "4VI": "R", "823": "N", "8SP": "S", "8AY": "A",
-}
+}  # fmt: skip
 
 # Nucleic Acids
 nucleic_letters_3to1 = {
-    "A  ": "A", "C  ": "C", "G  ": "G", "U  ": "U",
-    "DA ": "A", "DC ": "C", "DG ": "G", "DT ": "T",
+    "A  ": "A",
+    "C  ": "C",
+    "G  ": "G",
+    "U  ": "U",
+    "DA ": "A",
+    "DC ": "C",
+    "DG ": "G",
+    "DT ": "T",
 }
 
-# fmt: off
 nucleic_letters_3to1_extended = {
     "A  ": "A", "A23": "A", "A2L": "A", "A2M": "A", "A34": "A", "A35": "A",
     "A38": "A", "A39": "A", "A3A": "A", "A3P": "A", "A40": "A", "A43": "A",
@@ -289,7 +293,7 @@ nucleic_letters_3to1_extended = {
     "4OC": "C", "4PC": "C", "4PD": "C", "4PE": "C", "4SC": "C", "4SU": "U",
     "45A": "A", "4U3": "C", "8AG": "G", "8AN": "A", "8BA": "A", "8FG": "G",
     "8MG": "G", "8OG": "G", "8PY": "G", "8AA": "G", "85Y": "U", "8OS": "G",
-}
+}  # fmt: skip
 
 # Solvent accessibility scales
 residue_sasa_scales = {
@@ -384,5 +388,5 @@ residue_sasa_scales = {
         "TRP": 285.0,
         "TYR": 263.0,
         "VAL": 174.0,
-    }
+    },
 }

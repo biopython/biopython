@@ -260,29 +260,71 @@ class Hmmer3TabWriter:
             taccw = max(10, len(first_qresult[0].accession))
         else:
             qnamew, tnamew, qaccw, taccw = 20, 20, 10, 10
-        # Turn black code style off
-        # fmt: off
-        header = ("#%*s %22s %22s %33s\n"
-                  % (tnamew + qnamew + taccw + qaccw + 2, "",
-                     "--- full sequence ----", "--- best 1 domain ----",
-                     "--- domain number estimation ----"))
-        header += ("#%-*s %-*s %-*s %-*s %9s %6s %5s %9s %6s %5s %5s %3s "
-                   "%3s %3s %3s %3s %3s %3s %s\n"
-                   % (tnamew - 1, " target name",
-                      taccw, "accession", qnamew, "query name", qaccw,
-                      "accession", "  E-value", " score", " bias",
-                      "  E-value", " score", " bias", "exp",
-                      "reg", "clu", " ov", "env", "dom", "rep",
-                      "inc", "description of target"))
-        header += ("#%*s %*s %*s %*s %9s %6s %5s %9s %6s %5s %5s %3s %3s "
-                   "%3s %3s %3s %3s %3s %s\n"
-                   % (tnamew - 1, "-------------------",
-                      taccw, "----------", qnamew, "--------------------", qaccw,
-                      "----------", "---------", "------", "-----", "---------",
-                      "------", "-----", "---", "---", "---", "---", "---", "---",
-                      "---", "---", "---------------------"))
-        # Turn black code style on
-        # fmt: on
+        header = "#%*s %22s %22s %33s\n" % (
+            tnamew + qnamew + taccw + qaccw + 2,
+            "",
+            "--- full sequence ----",
+            "--- best 1 domain ----",
+            "--- domain number estimation ----",
+        )
+        header += (
+            "#%-*s %-*s %-*s %-*s %9s %6s %5s %9s %6s %5s %5s %3s "
+            "%3s %3s %3s %3s %3s %3s %s\n"
+            % (
+                tnamew - 1,
+                " target name",
+                taccw,
+                "accession",
+                qnamew,
+                "query name",
+                qaccw,
+                "accession",
+                "  E-value",
+                " score",
+                " bias",
+                "  E-value",
+                " score",
+                " bias",
+                "exp",
+                "reg",
+                "clu",
+                " ov",
+                "env",
+                "dom",
+                "rep",
+                "inc",
+                "description of target",
+            )
+        )
+        header += (
+            "#%*s %*s %*s %*s %9s %6s %5s %9s %6s %5s %5s %3s %3s "
+            "%3s %3s %3s %3s %3s %s\n"
+            % (
+                tnamew - 1,
+                "-------------------",
+                taccw,
+                "----------",
+                qnamew,
+                "--------------------",
+                qaccw,
+                "----------",
+                "---------",
+                "------",
+                "-----",
+                "---------",
+                "------",
+                "-----",
+                "---",
+                "---",
+                "---",
+                "---",
+                "---",
+                "---",
+                "---",
+                "---",
+                "---------------------",
+            )
+        )
         return header
 
     def _build_row(self, qresult):

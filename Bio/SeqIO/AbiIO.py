@@ -53,7 +53,6 @@ _EXTRACT = {
 # for them for all of the available fields.
 _INSTRUMENT_SPECIFIC_TAGS = {}
 
-# fmt: off
 _INSTRUMENT_SPECIFIC_TAGS["general"] = {
     "APFN2": "Sequencing Analysis parameters file name",
     "APXV1": "Analysis Protocol XML schema version",
@@ -114,30 +113,46 @@ _INSTRUMENT_SPECIFIC_TAGS["general"] = {
     "OfSc1": "List of scans that are marked off scale in Collection. (optional)",
     # OvrI and OrvV are listed as "1-N", and "One for each dye (unanalyzed
     # and/or analyzed data)"
-    "OvrI1": "List of scan number indexes that have values greater than 32767 but did not "
-             "saturate the camera. In Genemapper samples, this can have indexes with "
-             "values greater than 32000. In sequencing samples, this cannot have "
-             "indexes with values greater than 32000.",
-    "OvrI2": "List of scan number indexes that have values greater than 32767 but did not "
-             "saturate the camera. In Genemapper samples, this can have indexes with "
-             "values greater than 32000. In sequencing samples, this cannot have "
-             "indexes with values greater than 32000.",
-    "OvrI3": "List of scan number indexes that have values greater than 32767 but did not "
-             "saturate the camera. In Genemapper samples, this can have indexes with "
-             "values greater than 32000. In sequencing samples, this cannot have "
-             "indexes with values greater than 32000.",
-    "OvrI4": "List of scan number indexes that have values greater than 32767 but did not "
-             "saturate the camera. In Genemapper samples, this can have indexes with "
-             "values greater than 32000. In sequencing samples, this cannot have "
-             "indexes with values greater than 32000.",
-    "OvrV1": "List of color data values found at the locations listed in the OvrI tag. "
-             "There must be exactly as many numbers in this array as in the OvrI array.",
-    "OvrV2": "List of color data values found at the locations listed in the OvrI tag. "
-             "There must be exactly as many numbers in this array as in the OvrI array.",
-    "OvrV3": "List of color data values found at the locations listed in the OvrI tag. "
-             "There must be exactly as many numbers in this array as in the OvrI array.",
-    "OvrV4": "List of color data values found at the locations listed in the OvrI tag. "
-             "There must be exactly as many numbers in this array as in the OvrI array.",
+    "OvrI1": (
+        "List of scan number indexes that have values greater than 32767 but "
+        "did not saturate the camera. In Genemapper samples, this can have "
+        "indexes with values greater than 32000. In sequencing samples, this "
+        "cannot have indexes with values greater than 32000."
+    ),
+    "OvrI2": (
+        "List of scan number indexes that have values greater than 32767 but "
+        "did not saturate the camera. In Genemapper samples, this can have "
+        "indexes with values greater than 32000. In sequencing samples, this "
+        "cannot have indexes with values greater than 32000."
+    ),
+    "OvrI3": (
+        "List of scan number indexes that have values greater than 32767 but "
+        "did not saturate the camera. In Genemapper samples, this can have "
+        "indexes with values greater than 32000. In sequencing samples, this "
+        "cannot have indexes with values greater than 32000."
+    ),
+    "OvrI4": (
+        "List of scan number indexes that have values greater than 32767 but "
+        "did not saturate the camera. In Genemapper samples, this can have "
+        "indexes with values greater than 32000. In sequencing samples, this "
+        "cannot have indexes with values greater than 32000."
+    ),
+    "OvrV1": (
+        "List of color data values found at the locations listed in the OvrI tag. "
+        "There must be exactly as many numbers in this array as in the OvrI array."
+    ),
+    "OvrV2": (
+        "List of color data values found at the locations listed in the OvrI tag. "
+        "There must be exactly as many numbers in this array as in the OvrI array."
+    ),
+    "OvrV3": (
+        "List of color data values found at the locations listed in the OvrI tag. "
+        "There must be exactly as many numbers in this array as in the OvrI array."
+    ),
+    "OvrV4": (
+        "List of color data values found at the locations listed in the OvrI tag. "
+        "There must be exactly as many numbers in this array as in the OvrI array."
+    ),
     "PDMF1": "Sequencing Analysis Mobility file name chosen in collection",
     "RMXV1": "Run Module XML schema version",
     "RMdN1": "Run Module name (same as MODF)",
@@ -160,7 +175,10 @@ _INSTRUMENT_SPECIFIC_TAGS["general"] = {
     "SMPL1": "Sample name",
     "SVER1": "Data collection software version",
     "SVER3": "Data collection firmware version",
-    "Satd1": "Array of longs representing the scan numbers of data points, which are flagged as saturated by data collection (optional)",
+    "Satd1": (
+        "Array of longs representing the scan numbers of data points, "
+        "which are flagged as saturated by data collection (optional)"
+    ),
     "Scal1": "Rescaling divisor for color data",
     "Scan1": "Number of scans (legacy - use SCAN)",
     "TUBE1": "Well ID",
@@ -182,9 +200,15 @@ _INSTRUMENT_SPECIFIC_TAGS["abi_3130/3130xl"] = {
 }
 
 _INSTRUMENT_SPECIFIC_TAGS["abi_3530/3530xl"] = {
-    "AAct1": "Primary Analysis Audit Active indication. True if system auditing was enabled during the last write of this file, "
-             "false if system auditing was disabled.",
-    "ABED1": "Anode buffer expiration date using ISO 8601 format using the patterns YYYY-MM-DDTHH:MM:SS.ss+/-HH:MM. Hundredths of a second are optional.",
+    "AAct1": (
+        "Primary Analysis Audit Active indication. "
+        "True if system auditing was enabled during the last write of this file, "
+        "false if system auditing was disabled."
+    ),
+    "ABED1": (
+        "Anode buffer expiration date using ISO 8601 format using the patterns "
+        "YYYY-MM-DDTHH:MM:SS.ss+/-HH:MM. Hundredths of a second are optional."
+    ),
     "ABID1": "Anode buffer tray first installed date",
     "ABLt1": "Anode buffer lot number",
     "ABRn1": "Number of runs (injections) processed with the current Anode Buffer (runs allowed - runs remaining)",
@@ -233,17 +257,22 @@ _INSTRUMENT_SPECIFIC_TAGS["abi_3530/3530xl"] = {
     "HCFG1": "The Instrument Class. All upper case, no spaces. Initial valid value: CE",
     "HCFG2": "The Instrument Family. All upper case, no spaces. Valid values: 31XX or 37XX for UDC, 35XX (for 3500)",
     "HCFG3": "The official instrument name. Mixed case, minus any special formatting. Initial valid values: 3130, 3130xl, 3730, 3730xl, 3500, 3500xl.",
-    "HCFG4": "Instrument parameters. Contains key-value pairs of instrument configuration information, separated by semicolons. "
-             "Four parameters are included initially: UnitID=<UNITD number>, CPUBoard=<board type>, "
-             "ArraySize=<# of capillaries>, SerialNumber=<Instrument Serial#>.",
+    "HCFG4": (
+        "Instrument parameters. Contains key-value pairs of instrument configuration "
+        "information, separated by semicolons. Four parameters are included initially: "
+        "UnitID=<UNITD number>, CPUBoard=<board type>, ArraySize=<# of capillaries>, "
+        "SerialNumber=<Instrument Serial#>."
+    ),
     "InjN1": "Injection name",
     "LAST1": "Parameter settings information",
-    "NOIS1": "The estimate of rms baseline noise (S/N ratio) for each dye for a successfully analyzed sample. "
-             "Corresponds in order to the raw data in tags DATA 1-4. KB basecaller only.",
+    "NOIS1": (
+        "The estimate of rms baseline noise (S/N ratio) for each dye for a successfully analyzed sample. "
+        "Corresponds in order to the raw data in tags DATA 1-4. KB basecaller only."
+    ),
     "P1AM1": "Amplitude of primary peak, which is not necessarily equal to corresponding signal strength at that position",
     "P1RL1": "Deviation of primary peak position from (PLoc,2), times 100, rounded to integer",
     "P1WD1": "Full-width Half-max of primary peak, times 100, rounded to integer. "
-             "Corresponding signal intensity is not necessarily equal to one half of primary peak amplitude",
+    "Corresponding signal intensity is not necessarily equal to one half of primary peak amplitude",
     "P2AM1": "Amplitude of secondary peak, which is not necessarily equal to corresponding signal strength at that position",
     "P2BA1": "Base of secondary peak",
     "P2RL1": "Deviation of secondary peak position from (PLoc,2), times 100, rounded to integer",
@@ -296,7 +325,6 @@ _INSTRUMENT_SPECIFIC_TAGS["abi_3530/3530xl"] = {
 _INSTRUMENT_SPECIFIC_TAGS["abi_3730/3730xl"] = {
     "BufT1": "Buffer tray heater temperature (degrees C)",
 }
-# fmt: on
 
 # dictionary for data unpacking format
 _BYTEFMT = {
