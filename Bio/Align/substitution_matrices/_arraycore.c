@@ -34,6 +34,25 @@ Array_finalize(PyObject *self, PyObject *obj)
     const Fields* obj_fields = (Fields*)((intptr_t)obj + basetype->tp_basicsize);
     PyObject* alphabet = obj_fields->alphabet;
     if (alphabet) {
+        Py_buffer view;
+        Py_ssize_t length = PySequence_Size(alphabet);
+        int valid;
+        if (length < 0) return NULL;
+        if (PyObject_GetBuffer(self, &view, PyBUF_STRIDES) != 0) return NULL;
+        switch (view.ndim) {
+            case 1:
+                valid = view.shape[0] == length;
+                break;
+            case 2:
+                valid = (view.shape[0] == length && view.shape[1] == length)
+                     || (view.shape[0] == length && view.shape[1] == 1)
+                     || (view.shape[0] == 1 && view.shape[1] == length);
+                break;
+            default:
+                valid = 0;
+        }
+        PyBuffer_Release(&view);
+        if (!valid) Py_RETURN_NONE;
         Py_INCREF(alphabet);
         self_fields->alphabet = obj_fields->alphabet;
     }
