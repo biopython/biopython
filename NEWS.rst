@@ -38,6 +38,11 @@ possible, especially the following contributors:
 - Prakrith Vijey (first contribution)
 - Yuxuan Luo (first contribution)
 
+Many thanks to the Biopython developers and community for making this release
+possible, especially the following contributors:
+
+- Cornelius Roemer (first contribution)
+
 6 August 2026: Biopython 1.88
 =============================
 
