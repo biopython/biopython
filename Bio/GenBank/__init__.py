@@ -489,10 +489,24 @@ class _FeatureConsumer(_BaseGenBankConsumer):
         """
         # During the transition period with both PROJECT and DBLINK lines,
         # we don't want to add the same cross reference twice.
-        while ": " in content:
-            content = content.replace(": ", ":")
-        if content.strip() not in self.data.dbxrefs:
-            self.data.dbxrefs.append(content.strip())
+
+        # Get potential key:value pair: External database name and id within a database
+        database, sep, identifiers = content.partition(":")
+        if not sep:
+            # Malformed DBLINK line - nothing meaningful to extract.
+            return
+        database = database.strip()
+
+        for identifier in identifiers.split(","):
+            identifier = identifier.strip()
+            if not identifier or identifier == "":
+                # Empty identifier (trailing comma etc.)
+                continue
+            dbxref = f"{database}:{identifier}"
+            if dbxref in self.data.dbxrefs:
+                # Repeated dbxref
+                continue
+            self.data.dbxrefs.append(dbxref)
 
     def version_suffix(self, version):
         """Set the version to overwrite the id.
@@ -642,7 +656,8 @@ class _FeatureConsumer(_BaseGenBankConsumer):
     def title(self, content):
         if self._cur_reference is None:
             warnings.warn(
-                "GenBank TITLE line without REFERENCE line.", BiopythonParserWarning
+                "GenBank TITLE line without REFERENCE line.",
+                BiopythonParserWarning,
             )
         elif self._cur_reference.title:
             self._cur_reference.title += " " + content
@@ -722,7 +737,8 @@ class _FeatureConsumer(_BaseGenBankConsumer):
             location = Location.fromstring(location_line, length, is_circular, stranded)
         except LocationParserError as e:
             warnings.warn(
-                f"{e}; setting feature location to None.", BiopythonParserWarning
+                f"{e}; setting feature location to None.",
+                BiopythonParserWarning,
             )
             location = None
         self._cur_feature.location = location
@@ -1026,7 +1042,8 @@ class _RecordConsumer(_BaseGenBankConsumer):
     def title(self, content):
         if self._cur_reference is None:
             warnings.warn(
-                "GenBank TITLE line without REFERENCE line.", BiopythonParserWarning
+                "GenBank TITLE line without REFERENCE line.",
+                BiopythonParserWarning,
             )
             return
         self._cur_reference.title = content
