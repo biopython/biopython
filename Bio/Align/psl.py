@@ -91,7 +91,6 @@ class AlignmentWriter(interfaces.AlignmentWriter):
             version = "3"
         else:
             version = metadata.get("psLayout version", "3")
-        # fmt: off
         stream.write(
             f"""\
 psLayout version {version}
@@ -101,7 +100,6 @@ match	mis- 	rep. 	N's	Q gap	Q gap	T gap	T gap	strand	Q        	Q   	Q    	Q  	T 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 """  # noqa: W191, E101
         )
-        # fmt: on
 
     def format_alignment(self, alignment):
         """Return a string with a single alignment formatted as one PSL line."""
@@ -158,7 +156,6 @@ match	mis- 	rep. 	N's	Q gap	Q gap	T gap	T gap	strand	Q        	Q   	Q    	Q  	T 
                 strand = "+"
         else:
             raise ValueError("inconsistent step sizes %d, %d" % (tCount, qCount))
-        # fmt: on
         wildcard = self.wildcard
         mask = self.mask
         # variable names follow those in the PSL file format specification
