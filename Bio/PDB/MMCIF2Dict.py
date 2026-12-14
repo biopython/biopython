@@ -126,6 +126,16 @@ class MMCIF2Dict(dict):
                     token_buffer.append(line)
                 else:
                     raise ValueError("Missing closing semicolon")
-            yield from self._splitline(line.strip())
+            if (
+                line.isascii()
+                and "'" not in line
+                and '"' not in line
+                and "#" not in line
+                and not any(char in line for char in "\v\f\x1c\x1d\x1e\x1f")
+                and ("\r" not in line or "\r" not in line.rstrip("\r\n"))
+            ):
+                yield from line.split()
+            else:
+                yield from self._splitline(line.strip())
         if empty:
             raise ValueError("Empty file.")
