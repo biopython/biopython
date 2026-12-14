@@ -43,6 +43,8 @@ from Bio.Graphics.GenomeDiagram import GraphSet
 from Bio.Graphics.GenomeDiagram import Track
 from Bio.Graphics.GenomeDiagram._Colors import ColorTranslator
 from Bio.Graphics.GenomeDiagram._Graph import GraphData
+from Bio.SeqFeature import CompoundLocation
+from Bio.SeqFeature import Location
 from Bio.SeqFeature import SeqFeature
 from Bio.SeqFeature import SimpleLocation
 
@@ -1270,6 +1272,198 @@ class DiagramTest(unittest.TestCase):
         )
         output_filename = os.path.join("Graphics", "GD_by_obj_frag_linear.pdf")
         gdd.write(output_filename, "PDF")
+
+
+class OriginWrappingTest(unittest.TestCase):
+    """Explicit tests for features spanning the origin of circular genomes."""
+
+    @staticmethod
+    def _collect_nodes(node):
+        """Return all ReportLab drawing nodes recursively."""
+        nodes = [node]
+        for child in getattr(node, "contents", []):
+            nodes.extend(OriginWrappingTest._collect_nodes(child))
+        return nodes
+
+    @staticmethod
+    def _build_origin_wrapping_diagram(sigil="ARROW"):
+        """Build a synthetic 400 bp genome with origin-wrapping features."""
+        gdd = Diagram("Origin Wrapping Test")
+        track = gdd.new_track(1, greytrack=False, scale=False)
+        fset = track.new_set()
+
+        fwd_loc = Location.fromstring("join(376..400,1..25)")
+        rev_loc = Location.fromstring("complement(join(376..400,1..25))")
+        none_loc = CompoundLocation(
+            [SimpleLocation(375, 400, strand=None), SimpleLocation(0, 25, strand=None)]
+        )
+
+        fset.add_feature(
+            SeqFeature(fwd_loc, type="CDS", qualifiers={"locus_tag": ["FWD_WRAP"]}),
+            sigil=sigil,
+            color=colors.red,
+            label=True,
+        )
+        fset.add_feature(
+            SeqFeature(rev_loc, type="CDS", qualifiers={"locus_tag": ["REV_WRAP"]}),
+            sigil=sigil,
+            color=colors.blue,
+            label=True,
+        )
+        fset.add_feature(
+            SeqFeature(
+                none_loc, type="misc_feature", qualifiers={"label": ["NONE_WRAP"]}
+            ),
+            sigil=sigil,
+            color=colors.green,
+            label=True,
+        )
+        return gdd, fset
+
+    def test_origin_wrapping_feature_locations(self):
+        """Check GenomeDiagram Feature preserves parts for origin-wrapping locations."""
+        # Nanoarchaeum equitans NC_005213 reverse-strand gene spanning the origin.
+        rev_loc = Location.fromstring("complement(join(490883..490885,1..879))")
+        fwd_loc = Location.fromstring("join(490883..490885,1..879)")
+
+        gdd = Diagram("NC_005213 origin wrap")
+        track = gdd.new_track(1, greytrack=False, scale=False)
+        fset = track.new_set()
+
+        rev_feat = fset.add_feature(
+            SeqFeature(rev_loc, type="CDS", qualifiers={"locus_tag": ["NEQ001"]}),
+            sigil="ARROW",
+            color=colors.blue,
+            label=True,
+        )
+        fwd_feat = fset.add_feature(
+            SeqFeature(fwd_loc, type="CDS", qualifiers={"locus_tag": ["FWD001"]}),
+            sigil="ARROW",
+            color=colors.red,
+            label=True,
+        )
+
+        self.assertEqual(rev_feat.strand, -1)
+        self.assertEqual(rev_feat.locations, [(0, 879), (490882, 490885)])
+        self.assertEqual((rev_feat.start, rev_feat.end), (0, 490885))
+
+        self.assertEqual(fwd_feat.strand, 1)
+        self.assertEqual(fwd_feat.locations, [(490882, 490885), (0, 879)])
+        self.assertEqual((fwd_feat.start, fwd_feat.end), (0, 490885))
+
+        # Verify both linear and circular modes draw both halves at real genome scale.
+        for fmt in ("linear", "circular"):
+            gdd.draw(
+                format=fmt,
+                pagesize=(15 * cm, 15 * cm),
+                fragments=1,
+                start=0,
+                end=490885,
+                tracklines=False,
+                circle_core=0.5,
+            )
+            nodes = self._collect_nodes(gdd.drawing)
+            shapes = [n for n in nodes if type(n).__name__ in ("Polygon", "ArcPath")]
+            self.assertEqual(len(shapes), 4)
+            labels = [n.text.strip() for n in nodes if type(n).__name__ == "String"]
+            self.assertEqual(labels.count("NEQ001"), 2)
+            self.assertEqual(labels.count("FWD001"), 2)
+
+    def test_origin_wrapping_linear_and_circular(self):
+        """Draw origin-wrapping features in linear and circular modes across sigils."""
+        for sigil in ("BOX", "OCTO", "JAGGY", "ARROW", "BIGARROW"):
+            gdd, _ = self._build_origin_wrapping_diagram(sigil=sigil)
+
+            # Linear single-fragment: each of the 3 wrapping features draws 2 separate
+            # polygons at opposite ends of the 400 bp track, not spanning the middle.
+            gdd.draw(
+                format="linear",
+                pagesize=(400, 200),
+                fragments=1,
+                start=0,
+                end=400,
+                tracklines=False,
+            )
+            nodes = self._collect_nodes(gdd.drawing)
+            polygons = [n for n in nodes if type(n).__name__ == "Polygon"]
+            self.assertEqual(len(polygons), 6)
+            for poly in polygons:
+                x0, _y0, x1, _y1 = poly.getBounds()
+                self.assertLess(x1 - x0, 100.0)
+                self.assertTrue(x1 < 100.0 or x0 > 300.0)
+
+            # Linear multi-fragment: the 1..25 and 376..400 parts appear on different rows.
+            gdd.draw(
+                format="linear",
+                pagesize=(400, 200),
+                fragments=2,
+                start=0,
+                end=400,
+                tracklines=False,
+            )
+            nodes = self._collect_nodes(gdd.drawing)
+            polygons = [n for n in nodes if type(n).__name__ == "Polygon"]
+            self.assertEqual(len(polygons), 6)
+            red_bounds = [p.getBounds() for p in polygons if p.fillColor == colors.red]
+            self.assertEqual(len(red_bounds), 2)
+            # One part near left edge of upper fragment, one near right edge of lower fragment.
+            self.assertNotAlmostEqual(red_bounds[0][1], red_bounds[1][1])
+
+            # Circular: each wrapping feature draws 2 arcs meeting around the 12 o'clock
+            # origin (x = 200, upper half y > 200).
+            gdd.draw(
+                format="circular",
+                pagesize=(400, 400),
+                start=0,
+                end=400,
+                tracklines=False,
+                circle_core=0.5,
+            )
+            nodes = self._collect_nodes(gdd.drawing)
+            arcs = [n for n in nodes if type(n).__name__ == "ArcPath"]
+            self.assertEqual(len(arcs), 6)
+            for arc in arcs:
+                _x0, y0, _x1, _y1 = arc.getBounds()
+                self.assertGreater(y0, 200.0)
+
+        # Write representative PDFs to Tests/Graphics/ matching other tests in this module.
+        gdd, _ = self._build_origin_wrapping_diagram(sigil="ARROW")
+        gdd.draw(
+            format="linear",
+            pagesize=(15 * cm, 5 * cm),
+            fragments=1,
+            start=0,
+            end=400,
+            tracklines=False,
+        )
+        gdd.write(os.path.join("Graphics", "GD_origin_wrapping.pdf"), "pdf")
+        gdd.draw(
+            format="circular",
+            pagesize=(15 * cm, 15 * cm),
+            start=0,
+            end=400,
+            tracklines=False,
+            circle_core=0.5,
+        )
+        gdd.write(os.path.join("Graphics", "GD_origin_wrapping_c.pdf"), "pdf")
+
+    def test_origin_wrapping_partial_window(self):
+        """Draw only the visible half when a partial window includes one side of the origin."""
+        gdd, _ = self._build_origin_wrapping_diagram(sigil="ARROW")
+        for start, end in ((0, 200), (200, 400)):
+            for fmt, shape_type in (("linear", "Polygon"), ("circular", "ArcPath")):
+                gdd.draw(
+                    format=fmt,
+                    pagesize=(400, 200),
+                    fragments=1,
+                    start=start,
+                    end=end,
+                    tracklines=False,
+                    circle_core=0.5,
+                )
+                nodes = self._collect_nodes(gdd.drawing)
+                shapes = [n for n in nodes if type(n).__name__ == shape_type]
+                self.assertEqual(len(shapes), 3)
 
 
 if __name__ == "__main__":
