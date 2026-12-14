@@ -277,6 +277,23 @@ class MMCIF2dictTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Missing closing semicolon"):
             mmcif_dict = MMCIF2Dict(stream)
 
+    def test_malformed_files(self):
+        test_cases = (
+            ("empty file", "", "Empty file"),
+            ("missing data header", "not_data\n", "directive"),
+            ("unclosed single quote", "data_test\n_key 'value\n", "quote open"),
+            ("unclosed double quote", 'data_test\n_key "value\n', "quote open"),
+            (
+                "unclosed multiline block",
+                "data_test\n_key\n;value\n",
+                "Missing closing semicolon",
+            ),
+        )
+        for description, text, message in test_cases:
+            with self.subTest(description=description):
+                with self.assertRaisesRegex(ValueError, message):
+                    MMCIF2Dict(io.StringIO(text))
+
     def test_inline_comments(self):
         """Comments may begin outside of column 1 if preceded by whitespace."""
         mmcif_dict = MMCIF2Dict(
