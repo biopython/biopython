@@ -297,6 +297,138 @@ Z  0.0
             for c2 in matrix.alphabet:
                 self.assertAlmostEqual(matrix[c1, c2], loaded[c1, c2])
 
+    def test_dict_explicit_tuple_alphabet_pairwise(self):
+        """Test dict initialization with explicit tuple alphabet in PairwiseAligner."""
+        from Bio.Align import PairwiseAligner
+
+        word_1 = ["b", "a", "n", "a", "n", "a", "s"]
+        word_2 = ["b", "a", "h", "a", "m", "a", "s"]
+        alphabet = tuple(sorted(set(word_1 + word_2)))
+        distances = {
+            (c1, c2): (2.0 if c1 == c2 else -1.0) for c1 in alphabet for c2 in alphabet
+        }
+
+        # Default behavior without alphabet remains a string alphabet
+        default_matrix = substitution_matrices.Array(data=distances)
+        self.assertEqual(default_matrix.alphabet, "abhmns")
+        aligner_str = PairwiseAligner()
+        aligner_str.substitution_matrix = default_matrix
+        self.assertAlmostEqual(aligner_str.score("bananas", "bahamas"), 8.0)
+
+        # Explicit tuple alphabet allows aligning lists of single-char strings
+        tuple_matrix = substitution_matrices.Array(alphabet=alphabet, data=distances)
+        self.assertEqual(tuple_matrix.alphabet, alphabet)
+        self.assertIsInstance(tuple_matrix.alphabet, tuple)
+        for (c1, c2), value in distances.items():
+            self.assertAlmostEqual(tuple_matrix[c1, c2], value)
+
+        aligner = PairwiseAligner()
+        aligner.substitution_matrix = tuple_matrix
+        self.assertAlmostEqual(aligner.score(word_1, word_2), 8.0)
+        alignments = aligner.align(word_1, word_2)
+        self.assertAlmostEqual(alignments.score, 8.0)
+        alignment = alignments[0]
+        self.assertEqual(alignment[0], word_1)
+        self.assertEqual(alignment[1], word_2)
+        counts = alignment.counts(aligner)
+        self.assertEqual(counts.identities, 5)
+        self.assertEqual(counts.mismatches, 2)
+        self.assertAlmostEqual(counts.score, 8.0)
+
+    def test_dict_explicit_alphabet_variants(self):
+        """Test dict initialization with explicit string and tuple alphabets."""
+        from Bio.Align import PairwiseAligner
+
+        # Explicit string alphabet preserves order and fills omitted entries with 0.0
+        sparse_2d = {("A", "A"): 2.0, ("T", "C"): -1.5}
+        matrix = substitution_matrices.Array(alphabet="TCGA", data=sparse_2d)
+        self.assertEqual(matrix.alphabet, "TCGA")
+        self.assertEqual(matrix.shape, (4, 4))
+        self.assertAlmostEqual(matrix["A", "A"], 2.0)
+        self.assertAlmostEqual(matrix["T", "C"], -1.5)
+        self.assertAlmostEqual(matrix["G", "G"], 0.0)
+        self.assertAlmostEqual(matrix["C", "T"], 0.0)
+
+        # Explicit tuple alphabet of multi-character strings
+        codons = ("ATG", "TAA", "TGA")
+        codon_matrix = substitution_matrices.Array(
+            alphabet=codons,
+            data={("ATG", "ATG"): 5.0, ("TAA", "TGA"): 1.0},
+        )
+        self.assertEqual(codon_matrix.alphabet, codons)
+        self.assertAlmostEqual(codon_matrix["ATG", "ATG"], 5.0)
+        self.assertAlmostEqual(codon_matrix["TAA", "TGA"], 1.0)
+        self.assertAlmostEqual(codon_matrix["TGA", "ATG"], 0.0)
+
+        # Explicit tuple alphabet of non-string hashable items
+        int_matrix = substitution_matrices.Array(
+            alphabet=(10, 20, 30),
+            data={(10, 10): 2.0, (20, 20): 2.0, (30, 30): 2.0, (20, 30): -1.0},
+        )
+        self.assertEqual(int_matrix.alphabet, (10, 20, 30))
+        self.assertAlmostEqual(int_matrix[0, 0], 2.0)
+        self.assertAlmostEqual(int_matrix[1, 2], -1.0)
+        aligner = PairwiseAligner()
+        aligner.substitution_matrix = int_matrix
+        self.assertAlmostEqual(aligner.score([10, 20, 30], [10, 30]), 3.0)
+
+        # Explicit alphabet with 1-D dictionary (string and 1-tuple keys)
+        vec_str = substitution_matrices.Array(alphabet="CAG", data={"A": 3.0, "G": 1.0})
+        self.assertEqual(vec_str.alphabet, "CAG")
+        self.assertEqual(vec_str.shape, (3,))
+        self.assertAlmostEqual(vec_str["C"], 0.0)
+        self.assertAlmostEqual(vec_str["A"], 3.0)
+        self.assertAlmostEqual(vec_str["G"], 1.0)
+
+        vec_tup = substitution_matrices.Array(
+            alphabet=("a", "b", "c"), data={("a",): 2.5, ("c",): -1.0}
+        )
+        self.assertEqual(vec_tup.alphabet, ("a", "b", "c"))
+        self.assertAlmostEqual(vec_tup["a"], 2.5)
+        self.assertAlmostEqual(vec_tup["b"], 0.0)
+        self.assertAlmostEqual(vec_tup["c"], -1.0)
+
+    def test_dict_1d_without_alphabet(self):
+        """Test 1-D dict initialization without an explicit alphabet."""
+        cases = [
+            ({"B": 2.5, "A": 1.5}, "AB", ("A", 1.5), ("B", 2.5)),
+            ({("B",): 2.5, ("A",): 1.5}, "AB", ("A", 1.5), ("B", 2.5)),
+            ({"BB": 2.0, "AA": 1.0}, ("AA", "BB"), ("AA", 1.0), ("BB", 2.0)),
+            ({("BB",): 2.0, ("AA",): 1.0}, ("AA", "BB"), ("AA", 1.0), ("BB", 2.0)),
+        ]
+        for data, expected_alphabet, (k1, v1), (k2, v2) in cases:
+            with self.subTest(data=data):
+                vec = substitution_matrices.Array(data=data)
+                self.assertEqual(vec.alphabet, expected_alphabet)
+                self.assertEqual(vec.shape, (2,))
+                self.assertAlmostEqual(vec[k1], v1)
+                self.assertAlmostEqual(vec[k2], v2)
+
+    def test_dict_validation_errors(self):
+        """Test error handling for invalid alphabet and dict combinations."""
+        cases = [
+            (["A", "B"], {("A", "B"): 1.0}, "string or a tuple"),
+            ("AA", {("A", "A"): 1.0}, "contains 'A' more than once"),
+            (("a", "a"), {("a", "a"): 1.0}, "contains 'a' more than once"),
+            (("a", "b"), {("a", "c"): 1.0}, "key 'c' not in alphabet"),
+            ("AB", {"C": 1.0}, "key 'C' not in alphabet"),
+            ("AB", {"AB": 1.0}, "key 'AB' not in alphabet"),
+            ("AB", {("C",): 1.0}, "key 'C' not in alphabet"),
+            ("AB", {"A": 1.0, ("A", "B"): 2.0}, "inconsistent dimensions"),
+            (None, {"A": 1.0, ("A", "B"): 2.0}, "inconsistent dimensions"),
+            ("AB", {("A", "B", "A"): 1.0}, r"1- or 2- dimensional \(found 3"),
+            (None, {("A", "B", "A"): 1.0}, r"1- or 2- dimensional \(found 3"),
+            ("AB", {}, "empty dictionary"),
+            (None, {}, "empty dictionary"),
+            (None, {1: 2.0}, "expected string or tuple"),
+        ]
+        for alphabet, data, pattern in cases:
+            with self.subTest(alphabet=alphabet, data=data):
+                with self.assertRaisesRegex(ValueError, pattern):
+                    substitution_matrices.Array(alphabet=alphabet, data=data)
+        with self.assertRaisesRegex(ValueError, "dims must be None if data is a dict"):
+            substitution_matrices.Array(alphabet="AB", dims=2, data={("A", "B"): 1.0})
+
 
 class TestScoringMatrices(unittest.TestCase):
     @classmethod

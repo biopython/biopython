@@ -22,47 +22,80 @@ class Array(_arraycore.Array):
     def __new__(cls, alphabet=None, dims=None, data=None, dtype=float):
         """Create a new Array instance."""
         if isinstance(data, dict):
-            if alphabet is not None:
-                raise ValueError("alphabet must be None if data is a dict")
             if dims is not None:
                 raise ValueError("dims must be None if data is a dict")
-            alphabet = []
-            single_letters = True
-            for key in data:
-                if isinstance(key, str):
-                    if dims is None:
-                        dims = 1
-                    elif dims != 1:
-                        raise ValueError("inconsistent dimensions in data")
-                    alphabet.append(key)
-                elif isinstance(key, tuple):
-                    if dims is None:
-                        dims = len(key)
-                    elif dims != len(key):
-                        raise ValueError("inconsistent dimensions in data")
-                    if dims == 1:
-                        if not isinstance(key, str):
-                            raise ValueError("expected string")
-                        if len(key) > 1:
+            if alphabet is None:
+                letters = []
+                single_letters = True
+                for key in data:
+                    if isinstance(key, str):
+                        if dims is None:
+                            dims = 1
+                        elif dims != 1:
+                            raise ValueError("inconsistent dimensions in data")
+                        if len(key) != 1:
                             single_letters = False
-                        alphabet.append(key)
-                    elif dims == 2:
-                        for letter in key:
+                        letters.append(key)
+                    elif isinstance(key, tuple):
+                        if dims is None:
+                            dims = len(key)
+                        elif dims != len(key):
+                            raise ValueError("inconsistent dimensions in data")
+                        if dims == 1:
+                            (letter,) = key
                             if not isinstance(letter, str):
                                 raise ValueError("expected string")
-                            if len(letter) > 1:
+                            if len(letter) != 1:
                                 single_letters = False
-                            alphabet.append(letter)
+                            letters.append(letter)
+                        elif dims == 2:
+                            for letter in key:
+                                if not isinstance(letter, str):
+                                    raise ValueError("expected string")
+                                if len(letter) != 1:
+                                    single_letters = False
+                                letters.append(letter)
+                        else:
+                            raise ValueError(
+                                "data array should be 1- or 2- dimensional "
+                                "(found %d dimensions) in key" % dims
+                            )
                     else:
-                        raise ValueError(
-                            "data array should be 1- or 2- dimensional "
-                            "(found %d dimensions) in key" % dims
-                        )
-            alphabet = sorted(set(alphabet))
-            if single_letters:
-                alphabet = "".join(alphabet)
+                        raise ValueError("expected string or tuple")
+                letters = sorted(set(letters))
+                if single_letters:
+                    alphabet = "".join(letters)
+                else:
+                    alphabet = tuple(letters)
             else:
-                alphabet = tuple(alphabet)
+                if not isinstance(alphabet, (str, tuple)):
+                    raise ValueError("alphabet should be a string or a tuple")
+                alphabet_set = set()
+                for letter in alphabet:
+                    if letter in alphabet_set:
+                        raise ValueError(f"alphabet contains '{letter}' more than once")
+                    alphabet_set.add(letter)
+                for key in data:
+                    if key in alphabet_set:
+                        key_dims = 1
+                    elif isinstance(key, tuple):
+                        key_dims = len(key)
+                        if key_dims not in (1, 2):
+                            raise ValueError(
+                                "data array should be 1- or 2- dimensional "
+                                "(found %d dimensions) in key" % key_dims
+                            )
+                        for letter in key:
+                            if letter not in alphabet_set:
+                                raise ValueError(
+                                    f"data contains key {letter!r} not in alphabet"
+                                )
+                    else:
+                        raise ValueError(f"data contains key {key!r} not in alphabet")
+                    if dims is None:
+                        dims = key_dims
+                    elif dims != key_dims:
+                        raise ValueError("inconsistent dimensions in data")
             n = len(alphabet)
             if dims == 1:
                 shape = (n,)
@@ -71,15 +104,18 @@ class Array(_arraycore.Array):
             else:  # dims is None
                 raise ValueError("data is an empty dictionary")
             obj = super().__new__(cls, shape, dtype)
+            obj[:] = 0.0
+            index = {letter: i for i, letter in enumerate(alphabet)}
             if dims == 1:
-                for i, key in enumerate(alphabet):
-                    obj[i] = data.get(letter, 0.0)
+                for key, value in data.items():
+                    if key in index:
+                        obj[index[key]] = value
+                    else:
+                        (letter,) = key
+                        obj[index[letter]] = value
             elif dims == 2:
-                for i1, letter1 in enumerate(alphabet):
-                    for i2, letter2 in enumerate(alphabet):
-                        key = (letter1, letter2)
-                        value = data.get(key, 0.0)
-                        obj[i1, i2] = value
+                for (letter1, letter2), value in data.items():
+                    obj[index[letter1], index[letter2]] = value
         else:
             if alphabet is None:
                 alphabet = string.ascii_uppercase
