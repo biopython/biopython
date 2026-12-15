@@ -133,7 +133,9 @@ class ResidueDepth_tests(unittest.TestCase):
                 handle.write("# header\n")
             return subprocess.CompletedProcess(cmd, 0)
 
-        with mock.patch("Bio.PDB.ResidueDepth.subprocess.run", side_effect=fake_run) as m:
+        with mock.patch(
+            "Bio.PDB.ResidueDepth.subprocess.run", side_effect=fake_run
+        ) as m:
             surface = get_surface(structure[0], MSMS="custom_msms")
             self.assertEqual(m.call_args[0][0][0], "custom_msms")
             self.assertEqual(surface.shape, (1, 3))
