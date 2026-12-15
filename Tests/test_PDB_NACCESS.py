@@ -74,7 +74,9 @@ class NACCESS_test(unittest.TestCase):
         """Verify run_naccess and NACCESS wrappers default temp directory to None."""
         p = PDBParser()
         model = p.get_structure("1A8O", "PDB/1A8O.pdb")[0]
-        with mock.patch("Bio.PDB.NACCESS.tempfile.mkdtemp", side_effect=RuntimeError("stop")) as m:
+        with mock.patch(
+            "Bio.PDB.NACCESS.tempfile.mkdtemp", side_effect=RuntimeError("stop")
+        ) as m:
             with self.assertRaises(RuntimeError):
                 run_naccess(model, "PDB/1A8O.pdb")
             m.assert_called_once_with(dir=None)
