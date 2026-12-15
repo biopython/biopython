@@ -20,10 +20,6 @@ calculate(const char sequence[], Py_ssize_t m, double* matrix, Py_ssize_t n,
     double score;
     int ok;
     float* p = scores;
-#ifndef NAN
-    float NAN = 0.0;
-    NAN /= NAN;
-#endif
 
     for (i = 0; i < n; i++)
     {
@@ -55,7 +51,7 @@ calculate(const char sequence[], Py_ssize_t m, double* matrix, Py_ssize_t n,
             }
         }
         if (ok) *p = (float)score;
-        else *p = NAN;
+        else *p = Py_NAN;
         p++;
     }
 }
