@@ -67,7 +67,7 @@ static PyObject * cnexus_scanfile(PyObject *Py_UNUSED(self), PyObject *args)
                 if (commlevel<0) /* error: unmatched ] */
                 {
                     PyMem_RawFree(scanned_start);
-                    return Py_BuildValue("s","]");
+                    return PyUnicode_FromString("]");
                 }
                 continue;
             }
@@ -92,12 +92,11 @@ static PyObject * cnexus_scanfile(PyObject *Py_UNUSED(self), PyObject *args)
     {
         /* error: unmatched [ */
         PyMem_RawFree(scanned_start);
-        return Py_BuildValue("s","[");
+        return PyUnicode_FromString("[");
     }
     else
     {
-        *scanned=0; /* end of string */
-        cleaninput= Py_BuildValue("s",scanned_start);
+        cleaninput = PyUnicode_FromStringAndSize(scanned_start, scanned-scanned_start);
         PyMem_RawFree(scanned_start);
         return cleaninput;
     }

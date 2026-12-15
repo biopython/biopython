@@ -1597,6 +1597,27 @@ end;
         with self.assertRaises(ValueError):
             NexusWriter(handle).write_file([a, a])
 
+VALID_NEXUS = """\
+#NEXUS
+[!Used to test error handling]
+"""
+            
+class TestErrorHandling(unittest.TestCase):
+    def test_valid(self):
+        f = StringIO(VALID_NEXUS)
+        nexus = Nexus.Nexus()
+        nexus.read(f)
+    def test_missing_open_square_bracket(self):
+        f = StringIO(VALID_NEXUS.replace("[", ""))
+        nexus = Nexus.Nexus()
+        with self.assertRaisesRegex(Nexus.NexusError, r"Unmatched \]"):
+            nexus.read(f)
+    def test_missing_close_square_bracket(self):
+        f = StringIO(VALID_NEXUS.replace("]", ""))
+        nexus = Nexus.Nexus()
+        with self.assertRaisesRegex(Nexus.NexusError, r"Unmatched \["):
+            nexus.read(f)
+
 
 if __name__ == "__main__":
     runner = unittest.TextTestRunner(verbosity=2)
