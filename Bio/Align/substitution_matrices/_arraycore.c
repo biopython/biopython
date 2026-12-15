@@ -43,10 +43,10 @@ Array_finalize(PyObject *self, PyObject *obj)
 static PyMethodDef Array_methods[] = {
     {"__array_finalize__", (PyCFunction)Array_finalize, METH_O,
      "Called by NumPy to finalize new views or copies"},
-    {NULL}  /* Sentinel */
+   {NULL, NULL, 0, NULL}  /* Sentinel */
 };
 
-static PyObject *Array_get_alphabet(PyObject *self, void *closure) {
+static PyObject *Array_get_alphabet(PyObject *self, void *Py_UNUSED(closure)) {
     PyTypeObject* basetype = Array_Type.tp_base;
     Fields* fields = (Fields*)((intptr_t)self + basetype->tp_basicsize);
     PyObject* alphabet = fields->alphabet;
@@ -55,7 +55,7 @@ static PyObject *Array_get_alphabet(PyObject *self, void *closure) {
     return alphabet;
 }
 
-static int Array_set_alphabet(PyObject *self, PyObject *arg, void *closure) {
+static int Array_set_alphabet(PyObject *self, PyObject *arg, void *Py_UNUSED(closure)) {
     Py_buffer view;
     const Py_ssize_t length = PySequence_Size(arg);
     PyTypeObject* basetype = Array_Type.tp_base;
@@ -156,8 +156,11 @@ static int Array_set_alphabet(PyObject *self, PyObject *arg, void *closure) {
 }
 
 static PyGetSetDef Array_getset[] = {
-    {"alphabet", (getter)Array_get_alphabet, (setter)Array_set_alphabet, "alphabet", NULL},
-    {NULL}
+    {"alphabet",
+     .get = Array_get_alphabet,
+     .set = Array_set_alphabet,
+     .doc = "alphabet"},
+    {NULL, NULL, NULL, NULL, NULL}  /* Sentinel */
 };
 
 static PyTypeObject Array_Type = {
@@ -179,13 +182,10 @@ static struct PyModuleDef module = {
 PyMODINIT_FUNC
 PyInit__arraycore(void)
 {
-    int result;
     PyObject *basemodule;
     PyObject *baseclass;
-    PyTypeObject* basetype;
-
-    PyObject *mod = PyModule_Create(&module);
-    if (!mod) return NULL;
+    PyObject *mod;
+    PyTypeObject *basetype;
 
     // Import the module containing the base class
     basemodule = PyImport_ImportModule("numpy");
@@ -195,39 +195,65 @@ PyInit__arraycore(void)
     // Get the base class
     baseclass = PyObject_GetAttrString(basemodule, "ndarray");
     Py_DECREF(basemodule);
-    if (!baseclass || !PyType_Check(baseclass)) {
-        Py_XDECREF(basemodule);
+    if (!baseclass) {
+        PyErr_SetString(PyExc_RuntimeError, "Failed to get numpy.ndarray");
+        return NULL;
+    }
+    if (!PyType_Check(baseclass)) {
+        Py_DECREF(baseclass);
         PyErr_SetString(PyExc_RuntimeError, "Failed to get numpy.ndarray");
         return NULL;
     }
 
     basetype = (PyTypeObject *)baseclass;
     if (!(basetype->tp_flags & Py_TPFLAGS_BASETYPE)) {
+        Py_DECREF(baseclass);
         PyErr_SetString(PyExc_RuntimeError,
                         "numpy ndarray class is not subclassable");
         return NULL;
     }
     if (basetype->tp_itemsize != 0) {
+        Py_DECREF(baseclass);
         PyErr_Format(PyExc_RuntimeError,
                      "expected numpy arrays to have tp_itemsize 0 (found %zd)",
                      basetype->tp_itemsize);
         return NULL;
     }
     if (!basetype->tp_new) {
+        Py_DECREF(baseclass);
         PyErr_SetString(PyExc_RuntimeError,
                         "numpy ndarray class does not have tp_new");
+        return NULL;
+    }
+    if (Array_Type.tp_dict != NULL &&
+        !(Array_Type.tp_flags & Py_TPFLAGS_READY)) {
+        Py_DECREF(baseclass);
+        PyErr_SetString(PyExc_RuntimeError,
+                        "Array type initialization previously failed");
         return NULL;
     }
 
     Array_Type.tp_basicsize = basetype->tp_basicsize + sizeof(Fields);
     Array_Type.tp_base = (PyTypeObject *)baseclass;
 
-    if (PyType_Ready(&Array_Type) < 0)
+    mod = PyModule_Create(&module);
+    if (!mod) {
+        Array_Type.tp_base = NULL;
+        Py_DECREF(baseclass);
         return NULL;
+    }
 
-    result = PyModule_AddObjectRef(mod, "Array", (PyObject*)&Array_Type);
-    Py_DECREF(&Array_Type);
-    if (result == -1) {
+    if (PyType_Ready(&Array_Type) < 0) {
+        if (Array_Type.tp_bases == NULL) {
+            Array_Type.tp_base = NULL;
+        }
+        Py_DECREF(baseclass);
+        Py_DECREF(mod);
+        return NULL;
+    }
+    Py_DECREF(baseclass);
+
+    if (PyModule_AddObjectRef(mod, "Array", (PyObject *)&Array_Type) < 0) {
         Py_DECREF(mod);
         return NULL;
     }

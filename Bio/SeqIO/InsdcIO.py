@@ -31,7 +31,8 @@ http://www.ebi.ac.uk/imgt/hla/docs/manual.html
 """
 
 import warnings
-from datetime import datetime, date as datetime_date
+from datetime import date as datetime_date
+from datetime import datetime
 from string import ascii_letters
 from string import digits
 
@@ -831,7 +832,11 @@ class GenBankWriter(_InsdcWriter):
 
         assert len(units) == 2
         assert len(division) == 3
-        line = "LOCUS       %s %s    %s %s %s %s\n" % (
+
+        if not mol_type.startswith(("ss-", "ds-", "ms-")):
+            mol_type = f"   {mol_type}"
+
+        line = "LOCUS       %s %s %s    %s %s %s\n" % (
             name_length,
             units,
             mol_type.ljust(7),
@@ -852,6 +857,7 @@ class GenBankWriter(_InsdcWriter):
                 splitline[3].strip() == "aa"
                 or "DNA" in splitline[4].strip().upper()
                 or "RNA" in splitline[4].strip().upper()
+                or "NA" == splitline[4].strip().upper()
             ):
                 raise ValueError(
                     "LOCUS line does not contain valid "
@@ -888,6 +894,7 @@ class GenBankWriter(_InsdcWriter):
                 line[47:54].strip() == ""
                 or "DNA" in line[47:54].strip().upper()
                 or "RNA" in line[47:54].strip().upper()
+                or "NA" == line[47:54].strip().upper()
             ):
                 raise ValueError(
                     "LOCUS line does not contain valid "
@@ -979,7 +986,7 @@ class GenBankWriter(_InsdcWriter):
             padding = 0
             for key, data in comment.items():
                 for subkey, subdata in data.items():
-                    padding = len(subkey) if len(subkey) > padding else padding
+                    padding = max(padding, len(subkey))
             # Construct output
             for key, data in comment.items():
                 lines.append(f"##{key}{self.STRUCTURED_COMMENT_START}")

@@ -10,7 +10,8 @@ import pickle
 import unittest
 from io import BytesIO
 from textwrap import dedent
-from unittest.mock import call, Mock
+from unittest.mock import call
+from unittest.mock import Mock
 
 from Bio import Entrez
 from Bio import StreamModeError
@@ -8873,14 +8874,12 @@ class UrlSecurityCheckTest(unittest.TestCase):
     """Test for DTD and XSL URL validation."""
 
     def test_continued_url_security_checking(self):
-        content = dedent(
-            """\
+        content = dedent("""\
                 <?xml version="1.0" encoding="UTF-8"?>
                 <!DOCTYPE BlastOutput PUBLIC "-//NCBI//NCBI BlastOutput/EN" "https://www.ncbi.nlm.nih.gov/dtd/NCBI_BlastOutput.dtd">
                 <IPGReportSet xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://host.invalid/404.dtd" />
                 <!--                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ -->
-            """
-        ).encode("utf-8")
+            """).encode("utf-8")
 
         handler = Entrez.Parser.DataHandler(
             validate=True, escape=False, ignore_errors=False

@@ -80,7 +80,7 @@ class Yn00(Paml):
                             raise AttributeError(
                                 f"Malformed line in control file:\n{line!r}"
                             )
-                        (option, value) = uncommented.split("=")
+                        option, value = uncommented.split("=")
                         option = option.strip()
                         value = value.strip()
                         if option == "seqfile":
@@ -140,7 +140,7 @@ def read(results_file):
         if "(A) Nei-Gojobori (1986) method" in line:
             ng86_start = line_num + 1
         elif "(B) Yang & Nielsen (2000) method" in line:
-            (results, sequences) = _parse_yn00.parse_ng86(
+            results, sequences = _parse_yn00.parse_ng86(
                 lines[ng86_start:line_num], results
             )
             yn00_start = line_num + 1

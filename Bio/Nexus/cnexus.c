@@ -17,7 +17,7 @@
 #include <Python.h>
 #include <string.h>
 
-static PyObject * cnexus_scanfile(PyObject *self, PyObject *args)
+static PyObject * cnexus_scanfile(PyObject *Py_UNUSED(self), PyObject *args)
 {
     PyObject *cleaninput;
     const char *input;
@@ -106,19 +106,14 @@ static PyObject * cnexus_scanfile(PyObject *self, PyObject *args)
 static PyMethodDef cNexusMethods[] =
 {
     {"scanfile",cnexus_scanfile,METH_VARARGS,"Scan file and deal with comments and quotes."},
-    {NULL, NULL, 0, NULL}
+    {NULL, NULL, 0, NULL}  /* Sentinel */
 };
 
 static struct PyModuleDef moduledef = {
-        PyModuleDef_HEAD_INIT,
-        "cnexus",
-        NULL,
-        -1,
-        cNexusMethods,
-        NULL,
-        NULL,
-        NULL,
-        NULL
+  PyModuleDef_HEAD_INIT,
+  .m_name = "cnexus",
+  .m_size = -1,
+  .m_methods = cNexusMethods,
 };
 
 PyObject *

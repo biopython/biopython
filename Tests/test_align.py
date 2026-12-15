@@ -21,19 +21,16 @@ import unittest
 import warnings
 from io import StringIO
 
+import numpy as np
+
 from Bio import Align
 from Bio import AlignIO
-
-# biopython
-from Bio import BiopythonDeprecationWarning
 from Bio import motifs
-from Bio.Align import AlignInfo
 from Bio.Align import Alignment
 from Bio.Align import MultipleSeqAlignment
 from Bio.Align import PairwiseAligner
 from Bio.Seq import Seq
 from Bio.SeqRecord import SeqRecord
-import numpy as np
 
 
 class TestBasics(unittest.TestCase):
@@ -348,22 +345,22 @@ gi|671626|emb|CAA85685.1|           -
         self.assertEqual(len(dictionary), 4)
         self.assertEqual(dictionary.shape, (4, 4))
         self.assertEqual(len(dictionary.keys()), 16)
-        self.assertAlmostEqual(dictionary[("A", "A")], 1395)
-        self.assertAlmostEqual(dictionary[("A", "C")], 3)
-        self.assertAlmostEqual(dictionary[("A", "G")], 13)
-        self.assertAlmostEqual(dictionary[("A", "T")], 6)
-        self.assertAlmostEqual(dictionary[("C", "A")], 3)
-        self.assertAlmostEqual(dictionary[("C", "C")], 271)
-        self.assertAlmostEqual(dictionary[("C", "G")], 0)
-        self.assertAlmostEqual(dictionary[("C", "T")], 16)
-        self.assertAlmostEqual(dictionary[("G", "A")], 5)
-        self.assertAlmostEqual(dictionary[("G", "C")], 0)
-        self.assertAlmostEqual(dictionary[("G", "G")], 480)
-        self.assertAlmostEqual(dictionary[("G", "T")], 0)
-        self.assertAlmostEqual(dictionary[("T", "A")], 6)
-        self.assertAlmostEqual(dictionary[("T", "C")], 12)
-        self.assertAlmostEqual(dictionary[("T", "G")], 0)
-        self.assertAlmostEqual(dictionary[("T", "T")], 874)
+        self.assertAlmostEqual(dictionary["A", "A"], 1395)
+        self.assertAlmostEqual(dictionary["A", "C"], 3)
+        self.assertAlmostEqual(dictionary["A", "G"], 13)
+        self.assertAlmostEqual(dictionary["A", "T"], 6)
+        self.assertAlmostEqual(dictionary["C", "A"], 3)
+        self.assertAlmostEqual(dictionary["C", "C"], 271)
+        self.assertAlmostEqual(dictionary["C", "G"], 0)
+        self.assertAlmostEqual(dictionary["C", "T"], 16)
+        self.assertAlmostEqual(dictionary["G", "A"], 5)
+        self.assertAlmostEqual(dictionary["G", "C"], 0)
+        self.assertAlmostEqual(dictionary["G", "G"], 480)
+        self.assertAlmostEqual(dictionary["G", "T"], 0)
+        self.assertAlmostEqual(dictionary["T", "A"], 6)
+        self.assertAlmostEqual(dictionary["T", "C"], 12)
+        self.assertAlmostEqual(dictionary["T", "G"], 0)
+        self.assertAlmostEqual(dictionary["T", "T"], 874)
 
         motif = motifs.Motif("ACGT", alignment)
         counts = motif.counts
@@ -395,11 +392,6 @@ G:   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00 
 T:   7.00   0.00   7.00   0.00   0.00   0.00   7.00   6.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   7.00   0.00   0.00   0.00   0.00   0.00   7.00   0.00   0.00   0.00   7.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   7.00   0.00   7.00   0.00   7.00   0.00   4.00   0.00   3.00   0.00   1.00   0.00   1.00   0.00   1.00   0.00   0.00   7.00   0.00   7.00   0.00   7.00   7.00   7.00   0.00   1.00   0.00   0.00   7.00   7.00   4.00   0.00   0.00   7.00   7.00   0.00   7.00   0.00   7.00   0.00   5.00   0.00   0.00   0.00   0.00   0.00   7.00   0.00   7.00   0.00   0.00   0.00   0.00   0.00   7.00   0.00   7.00   0.00   7.00   0.00   0.00   7.00   0.00   0.00   0.00   7.00   7.00   0.00   0.00   0.00   7.00   0.00   0.00   0.00   7.00   0.00   7.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   7.00   0.00   6.00   0.00   7.00   7.00   0.00   0.00   7.00   7.00   7.00   0.00   0.00   7.00   0.00   7.00   0.00   0.00   0.00   0.00   0.00   0.00
 """,
         )
-
-        with self.assertWarns(BiopythonDeprecationWarning):
-            align_info = AlignInfo.SummaryInfo(msa)
-        self.assertEqual(align_info.get_column(1), "AAAAAAA")
-        self.assertEqual(align_info.get_column(7), "TTTATTT")
 
         alignment = msa.alignment
         motif = motifs.Motif("ACGT", alignment)
@@ -577,7 +569,6 @@ T:   7.00   0.00   7.00   0.00   0.00   0.00   7.00   6.00   0.00   0.00   0.00 
         self.assertAlmostEqual(relative_entropy[155], 2.0)
         # create a new-style Alignment object
         del seq_record
-        del align_info
         del dictionary
         del value
         alignment = msa.alignment
@@ -658,22 +649,22 @@ T:   7.00   0.00   7.00   0.00   0.00   0.00   7.00   6.00   0.00   0.00   0.00 
         substitutions = alignment.substitutions
         self.assertEqual(len(substitutions), 4)
         self.assertEqual(substitutions.shape, (4, 4))
-        self.assertAlmostEqual(substitutions[("A", "A")], 1395)
-        self.assertAlmostEqual(substitutions[("A", "C")], 3)
-        self.assertAlmostEqual(substitutions[("A", "G")], 13)
-        self.assertAlmostEqual(substitutions[("A", "T")], 6)
-        self.assertAlmostEqual(substitutions[("C", "A")], 3)
-        self.assertAlmostEqual(substitutions[("C", "C")], 271)
-        self.assertAlmostEqual(substitutions[("C", "G")], 0)
-        self.assertAlmostEqual(substitutions[("C", "T")], 16)
-        self.assertAlmostEqual(substitutions[("G", "A")], 5)
-        self.assertAlmostEqual(substitutions[("G", "C")], 0)
-        self.assertAlmostEqual(substitutions[("G", "G")], 480)
-        self.assertAlmostEqual(substitutions[("G", "T")], 0)
-        self.assertAlmostEqual(substitutions[("T", "A")], 6)
-        self.assertAlmostEqual(substitutions[("T", "C")], 12)
-        self.assertAlmostEqual(substitutions[("T", "G")], 0)
-        self.assertAlmostEqual(substitutions[("T", "T")], 874)
+        self.assertAlmostEqual(substitutions["A", "A"], 1395)
+        self.assertAlmostEqual(substitutions["A", "C"], 3)
+        self.assertAlmostEqual(substitutions["A", "G"], 13)
+        self.assertAlmostEqual(substitutions["A", "T"], 6)
+        self.assertAlmostEqual(substitutions["C", "A"], 3)
+        self.assertAlmostEqual(substitutions["C", "C"], 271)
+        self.assertAlmostEqual(substitutions["C", "G"], 0)
+        self.assertAlmostEqual(substitutions["C", "T"], 16)
+        self.assertAlmostEqual(substitutions["G", "A"], 5)
+        self.assertAlmostEqual(substitutions["G", "C"], 0)
+        self.assertAlmostEqual(substitutions["G", "G"], 480)
+        self.assertAlmostEqual(substitutions["G", "T"], 0)
+        self.assertAlmostEqual(substitutions["T", "A"], 6)
+        self.assertAlmostEqual(substitutions["T", "C"], 12)
+        self.assertAlmostEqual(substitutions["T", "G"], 0)
+        self.assertAlmostEqual(substitutions["T", "T"], 874)
         motif = motifs.Motif(alphabet="ACGT", alignment=alignment)
         self.assertEqual(
             motif.consensus,
@@ -918,7 +909,6 @@ EAS54_6_R         0 GTTGCTTCTGGCGTGGGTGGGGGGG 25
 
 
 class TestFromAlignmentsWithSameReference(unittest.TestCase):
-
     def test_pwas_built_with_strings(self):
         """Test that from_alignments_with_same_reference creates the correct Alignment when PWA inputs were built with strings"""
         aligner = PairwiseAligner()

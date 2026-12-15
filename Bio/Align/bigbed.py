@@ -131,6 +131,7 @@ class AutoSQLTable(list):
         return cls.from_bytes(data.encode() + b"\0")
 
     def __str__(self):
+        """Return the AutoSQLTable as a formatted string."""
         type_width = max(len(str(field.as_type)) for field in self)
         name_width = max(len(field.name) for field in self) + 1
         lines = []
@@ -151,9 +152,11 @@ class AutoSQLTable(list):
         return "".join(lines)
 
     def __bytes__(self):
+        """Return the AutoSQLTable as null-terminated UTF-8 bytes."""
         return str(self).encode() + b"\0"
 
     def __getitem__(self, i):
+        """Return a Field for an index, or an AutoSQLTable for a slice."""
         if isinstance(i, slice):
             fields = super().__getitem__(i)
             return AutoSQLTable(self.name, self.comment, fields)
@@ -645,8 +648,7 @@ class AlignmentWriter(interfaces.AlignmentWriter):
             if itemIx == itemsPerSlot:
                 blockStartOffset = output.tell()
                 size = buffer.tell()
-                if size > maxBlockSize:
-                    maxBlockSize = size
+                maxBlockSize = max(maxBlockSize, size)
                 data = buffer.getvalue()
                 output.write(data)
                 buffer.seek(0)
@@ -1037,6 +1039,7 @@ class AlignmentIterator(interfaces.AlignmentIterator):
         return alignment
 
     def __len__(self):
+        """Return the number of alignments in the bigBed file."""
         return self._length
 
     def search(self, chromosome=None, start=None, end=None):
@@ -1242,8 +1245,7 @@ class _ExtraIndex:
     def updateMaxFieldSize(self, alignment):
         value = self.get_value(alignment)
         size = len(value)
-        if size > self.maxFieldSize:
-            self.maxFieldSize = size
+        self.maxFieldSize = max(self.maxFieldSize, size)
 
     def addKeysFromRow(self, alignment, recordIx):
         value = self.get_value(alignment)
@@ -1410,10 +1412,8 @@ class _Summary:
 
     def update(self, size, val):
         self.validCount += size
-        if val < self.minVal:
-            self.minVal = val
-        if val > self.maxVal:
-            self.maxVal = val
+        self.minVal = min(self.minVal, val)
+        self.maxVal = max(self.maxVal, val)
         self.sumData += val * size
         self.sumSquares += val * val * size
 

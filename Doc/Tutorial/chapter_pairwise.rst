@@ -5,7 +5,7 @@ Pairwise sequence alignment
 
 Pairwise sequence alignment is the process of aligning two sequences to
 each other by optimizing the similarity score between them. The
-``Bio.Align`` module contains the ``PairwiseAligner`` class for global
+``Bio.Align`` module provides a pairwise sequence aligner for global
 and local alignments using the Needleman-Wunsch, Smith-Waterman, Gotoh
 (three-state), and Waterman-Smith-Beyer global and local pairwise
 alignment algorithms, and the Fast Optimal Global Alignment Algorithm (FOGSAA),
@@ -13,13 +13,202 @@ with numerous options to change the alignment parameters. We refer to Durbin
 *et al.* [Durbin1998]_ for in-depth information on sequence alignment
 algorithms.
 
+.. _`sec:pairwise-quick`:
+
+The quick and easy approach to pairwise sequence alignment
+----------------------------------------------------------
+
+In general, pairwise sequence alignments in Biopython are done by first
+creating a ``PairwiseAligner`` object, and then performing the alignment by
+calling the appropriate methods of the ``PairwiseAligner`` you created
+(see :ref:`sec:pairwise-basic`) . This is by far the fastest if you want to
+perform many alignments. However, if you want to align a few sequences right
+here, right now, then you can use the convenience functions ``global_align``
+and ``local_align`` for global and local alignments, respectively:
+
+.. code:: pycon
+
+   >>> from Bio.Align import global_align, local_align
+
+Or, if you want to minimize the amount of typing needed, use an alias:
+
+.. doctest
+
+.. code:: pycon
+
+   >>> from Bio.Align import global_align as ga, local_align as la
+
+These functions create a ``PairwiseAligner`` object on the fly, using the
+provided arguments to set the alignment parameters, and then aligns the two sequences
+using this aligner.
+
+Suppose you want to do a global pairwise alignment between the two hemoglobin sequences (HBA_HUMAN, HBB_HUMAN) stored in alpha.faa and beta.faa (in the `examples` directory in the Biopython distribution):
+
+.. cont-doctest
+
+.. code:: pycon
+
+    >>> from Bio import SeqIO
+    >>> seq1 = SeqIO.read("alpha.faa", "fasta")
+    >>> seq2 = SeqIO.read("beta.faa", "fasta")
+    >>> alignments = ga(seq1, seq2)
+
+The ``global_align`` and ``local_align`` function take the two sequences to be aligned as input.
+By default, the pairwise aligner uses a match score of +1, a mismatch score of 0, and a gap score of -1.
+
+The variable ``alignments`` is an iterator over alignments (at least one) which have the same optimal score for the given parameters. In our example, there are 120 different alignments with the score 56.0. While ``alignments`` is an iterator, you can also use indexing to pull out one alignment:
+
+.. cont-doctest
+
+.. code:: pycon
+
+    >>> len(alignments)
+    120
+    >>> print(alignments[0])
+    HBA_HUMAN         0 MV-LSPADKTNVKAAWGKVGAHAGEYGAEALERMFLSFPTTKTYFPHF-DLSHGSAQ---
+                      0 ||-|.|..|..|.|.||||...--|.|.|||.|.....|.|...|..|-|||...|.---
+    HBB_HUMAN         0 MVHLTPEEKSAVTALWGKVNVD--EVGGEALGRLLVVYPWTQRFFESFGDLSTPDAVMGN
+    <BLANKLINE>
+    HBA_HUMAN        55 --VKGHGKKVADALTNAVAHVDDMPNALSALSDLHAHKLRVDPVNFKLLSHCLLVTLAAH
+                     60 --||.|||||..|.....||.|........||.||..||.|||.||.||...|...||.|
+    HBB_HUMAN        58 PKVKAHGKKVLGAFSDGLAHLDNLKGTFATLSELHCDKLHVDPENFRLLGNVLVCVLAHH
+    <BLANKLINE>
+    HBA_HUMAN       113 LPAEFTPAVHASLDKFLASVSTVLTSKYR 142
+                    120 ...||||.|.|...|..|.|...|..||. 149
+    HBB_HUMAN       118 FGKEFTPPVQAAYQKVVAGVANALAHKYH 147
+    <BLANKLINE>
+    >>> print(alignments.score)
+    56.0
+
+Additionally, these functions accept a keyword argument ``strand``, which you
+may use to align to the reverse strand by using ``strand='-'``. Any other
+arguments will be passed to the ``PairwiseAligner`` constructor to set the
+alignment parameters. Any strings as non-keyword arguments are interpreted as
+either the strand (if ``'+'`` or ``'-'``), or otherwise as the scoring scheme
+(see :ref:`sec:pairwise-predefined-scoring`). For example, you may want to align
+these two sequences using the BLASTP scoring parameters:
+
+.. cont-doctest
+
+.. code:: pycon
+
+    >>> alignments = ga(seq1, seq2, "blastp")
+    >>> print(alignments[0])
+    HBA_HUMAN         0 MV-LSPADKTNVKAAWGKVGAHAGEYGAEALERMFLSFPTTKTYFPHF------DLSHGS
+                      0 ||-|.|..|..|.|.||||--...|.|.|||.|.....|.|...|..|------|...|.
+    HBB_HUMAN         0 MVHLTPEEKSAVTALWGKV--NVDEVGGEALGRLLVVYPWTQRFFESFGDLSTPDAVMGN
+    <BLANKLINE>
+    HBA_HUMAN        53 AQVKGHGKKVADALTNAVAHVDDMPNALSALSDLHAHKLRVDPVNFKLLSHCLLVTLAAH
+                     60 ..||.|||||..|.....||.|........||.||..||.|||.||.||...|...||.|
+    HBB_HUMAN        58 PKVKAHGKKVLGAFSDGLAHLDNLKGTFATLSELHCDKLHVDPENFRLLGNVLVCVLAHH
+    <BLANKLINE>
+    HBA_HUMAN       113 LPAEFTPAVHASLDKFLASVSTVLTSKYR 142
+                    120 ...||||.|.|...|..|.|...|..||. 149
+    HBB_HUMAN       118 FGKEFTPPVQAAYQKVVAGVANALAHKYH 147
+    <BLANKLINE>
+    >>> print(alignments.score)
+    282.0
+
+
+Any keyword arguments to ``global_align`` or ``local_align`` are passed to the
+``PairwiseAligner`` constructor to set the alignment parameters. See tables
+:ref:`table:align-attributes` and :ref:`table:align-meta-attributes` for a list
+of aligner attributes and meta-attributes. In addition, you can use the
+following mnemonics:
+
+.. table:: Mnemonics to set pairwise alignment parameters
+   :name: table:align-mnemonics
+
+   +----------+----------------------------------------------------------------------+
+   | Mnemonic | Parameters it maps to                                                |
+   +==========+======================================================================+
+   |  ``m``   | ``match_score``, ``mismatch_score``                                  |
+   +----------+----------------------------------------------------------------------+
+   |  ``g``   | ``gap_score``                                                        |
+   +----------+----------------------------------------------------------------------+
+   |  ``i``   | ``insertion_score`` if one value;                                    |
+   |          | ``open_insertion_score``, ``extend_insertion_score`` if two values   |
+   +----------+----------------------------------------------------------------------+
+   |  ``d``   | ``deletion_score`` if one value;                                     |
+   |          | ``open_deletion_score``, ``extend_deletion_score`` if two values     |
+   +----------+----------------------------------------------------------------------+
+   |  ``o``   | ``open_gap_score`` if one value;                                     |
+   |          | ``open_insertion_score``, ``open_deletion_score`` if two values      |
+   +----------+----------------------------------------------------------------------+
+   |  ``x``   | ``extend_gap_score`` if one value;                                   |
+   |          | ``extend_insertion_score``, ``extend_deletion_score`` if two values  |
+   +----------+----------------------------------------------------------------------+
+   |  ``e``   | ``end_gap_score`` if one value;                                      |
+   |          | ``end_insertion_score``, ``end_deletion_score`` if two values        |
+   +----------+----------------------------------------------------------------------+
+   |  ``s``   | ``substitution_matrix``                                              |
+   +----------+----------------------------------------------------------------------+
+
+Better alignments are usually obtained by penalizing gaps: higher costs for opening a gap and lower costs for extending an existing gap. For amino acid sequences, match scores are usually encoded in matrices like PAM or BLOSUM. Thus, a more meaningful alignment for our example can be obtained by using the BLOSUM62 matrix, together with a gap open penalty of 10 and a gap extension penalty of 0.5:
+
+.. cont-doctest
+
+.. code:: pycon
+
+    >>> from Bio.Align import substitution_matrices
+    >>> blosum62 = substitution_matrices.load("BLOSUM62")
+    >>> alignments = ga(seq1, seq2, blosum62, o=-10, x=-0.5, s=blosum62)
+    >>> len(alignments)
+    2
+    >>> print(alignments[0])
+    HBA_HUMAN         0 MV-LSPADKTNVKAAWGKVGAHAGEYGAEALERMFLSFPTTKTYFPHF-DLS-----HGS
+                      0 ||-|.|..|..|.|.||||--...|.|.|||.|.....|.|...|..|-|||-----.|.
+    HBB_HUMAN         0 MVHLTPEEKSAVTALWGKV--NVDEVGGEALGRLLVVYPWTQRFFESFGDLSTPDAVMGN
+    <BLANKLINE>
+    HBA_HUMAN        53 AQVKGHGKKVADALTNAVAHVDDMPNALSALSDLHAHKLRVDPVNFKLLSHCLLVTLAAH
+                     60 ..||.|||||..|.....||.|........||.||..||.|||.||.||...|...||.|
+    HBB_HUMAN        58 PKVKAHGKKVLGAFSDGLAHLDNLKGTFATLSELHCDKLHVDPENFRLLGNVLVCVLAHH
+    <BLANKLINE>
+    HBA_HUMAN       113 LPAEFTPAVHASLDKFLASVSTVLTSKYR 142
+                    120 ...||||.|.|...|..|.|...|..||. 149
+    HBB_HUMAN       118 FGKEFTPPVQAAYQKVVAGVANALAHKYH 147
+    <BLANKLINE>
+    >>> print(alignments.score)
+    292.5
+
+Instead of passing a match/mismatch matrix, you can specify a match score and a mismatch score. The next example uses match/mismatch scores of 5/-4 and gap penalties (open/extend) of 2/0.5 for a local alignment:
+
+.. cont-doctest
+
+.. code:: pycon
+
+    >>> alignments = la("ATTAGGGGAACCCCT", "AGGGGAAAACCCC", m=(5, -4), o=-2, x=-0.5)
+    >>> print(alignments[0])
+    target            3 AGGGG--AACCCC 14
+                      0 |||||--|||||| 13
+    query             0 AGGGGAAAACCCC 13
+    <BLANKLINE>
+    >>> print(alignments.score)
+    52.5
+
+Add ``'-'`` as an argument if you want to align to the reverse strand:
+
+.. cont-doctest
+
+.. code:: pycon
+
+    >>> alignments = la("ATTAGGGGAACCCCT", "AGGGGAAAACCCC", "-", m=(5, -4), o=-2, x=-0.5)
+    >>> print(alignments[0])
+    target            4 GGGG----AACCCCT 15
+                      0 ||||------||||| 15
+    query            13 GGGGTTTT--CCCCT  0
+    <BLANKLINE>
+    >>> print(alignments.score)
+    39.0
+
+(Note that in this example, the algorithm inserted gaps in the target strand followed by gaps in the query strand, rather than accepting mismatches in this region.  This is due to the gap extension score being larger (less negative) than the mismatch score.)
+
 .. _`sec:pairwise-basic`:
 
-Basic usage
------------
+Pairwise sequence alignments using the pairwise aligner
+-------------------------------------------------------
 
-To generate pairwise alignments, first create a ``PairwiseAligner``
-object:
+If you want to perform many pairwise alignments, it is faster to create a ``PairwiseAligner`` object and use it to generate the alignments:
 
 .. doctest examples
 
@@ -46,6 +235,8 @@ or after the object is made:
 .. code:: pycon
 
    >>> aligner.match_score = 1.0
+
+You can also use the mnemonics listed in Table :ref:`table:align-mnemonics` to set the alignment parameters when constructing the aligner.
 
 Use the ``aligner.score`` method to calculate the alignment score
 between two sequences:
@@ -570,16 +761,22 @@ aligner allows fine-grained control over the gap scoring scheme by
 specifying the following twelve attributes of a ``PairwiseAligner``
 object:
 
-================================== ====================================
-**Opening scores**                 **Extending scores**
-================================== ====================================
-``open_left_deletion_score``       ``extend_left_deletion_score``
-``open_internal_deletion_score``   ``extend_internal_deletion_score``
-``open_right_deletion_score``      ``extend_right_deletion_score``
-``open_left_insertion_score``      ``extend_left_insertion_score``
-``open_internal_insertion_score``  ``extend_internal_insertion_score``
-``open_right_insertion_score``     ``extend_right_insertion_score``
-================================== ====================================
+.. table:: Attributes of the pairwise aligner objects.
+   :name: table:align-attributes
+
+   ================================== ====================================
+   **Opening scores**                 **Extending scores**
+   ================================== ====================================
+   ``open_left_deletion_score``       ``extend_left_deletion_score``
+   ``open_internal_deletion_score``   ``extend_internal_deletion_score``
+   ``open_right_deletion_score``      ``extend_right_deletion_score``
+   ``open_left_insertion_score``      ``extend_left_insertion_score``
+   ``open_internal_insertion_score``  ``extend_internal_insertion_score``
+   ``open_right_insertion_score``     ``extend_right_insertion_score``
+   ================================== ====================================
+
+
+This is a test: :ref:`table:align-attributes`.
 
 These attributes allow for different gap scores for internal gaps and on
 either end of the sequence, as shown in this example:
@@ -615,7 +812,7 @@ For convenience, ``PairwiseAligner`` objects have additional attributes
 that refer to a number of these values collectively, as shown
 (hierarchically) in Table :ref:`table:align-meta-attributes`.
 
-.. table:: Meta-attributes of the pairwise aligner objects.
+.. table:: Meta-attributes of the pairwise aligner objects
    :name: table:align-meta-attributes
 
    +--------------------------------+--------------------------------------+
@@ -2148,32 +2345,38 @@ the size of the substitution matrix:
 Codon alignments
 ----------------
 
-The ``CodonAligner`` class in the ``Bio.Align`` module implements a
-specialized aligner for aligning a nucleotide sequence to the amino acid
-sequence it encodes. Such alignments are non-trivial if frameshifts
-occur during translation.
+A codon alignment is an alignment of mRNA or protein-coding DNA sequences in
+which nucleotides are aligned on a codon-by-codon basis.
+Starting from the nucleotide sequences and their corresponding amino acid
+sequences, a codon alignment can be generated in three steps:
 
-Aligning a nucleotide sequence to an amino acid sequence
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1. Create a protein multiple sequence alignment by aligning the amino acid sequences using a multiple sequence aligner such as ClustalW.
+2. Perform a pairwise sequence alignment of each nucleotide sequence against its corresponding amino acid sequence; this is non-trivial if frameshifts occur during translation. The ``CodonAligner`` class provided in ``Bio.Align`` can be used to perform such alignments between a nucleotide sequence and an amino acid sequence.
+3. Use the pairwise sequence alignments to convert the protein multiple sequence alignment to a nucleotide multiple sequence alignment.
 
-To align a nucleotide sequence to an amino acid sequence, first create a
-``CodonAligner`` object:
+These steps are explained in detail in the sections below. The ``Bio.Align`` module also provides a ``codon_align`` convenience function to perform codon alignments more easily (see :ref:`sec:codon_align`).
+
+.. _`sec:codon-aligner`:
+
+The ``CodonAligner`` object
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Similar to a ``PairwiseAligner`` object (see :ref:`sec:pairwise-aligner`), a ``CodonAligner`` object stores the alignment parameters used to align an amino acid sequence to a nucleotide sequence. In most cases, the default values for the alignment parameters will work fine, and you can simply create a ``CodonAligner`` as follows:
 
 .. doctest
 
 .. code:: pycon
 
    >>> from Bio import Align
-   >>> aligner = Align.CodonAligner()
+   >>> codon_aligner = Align.CodonAligner()
 
-The ``CodonAligner`` object ``aligner`` stores the alignment parameters
-to be used for the alignments:
+Print the ``CodonAligner`` object to see the alignment parameters:
 
 .. cont-doctest
 
 .. code:: pycon
 
-   >>> print(aligner)
+   >>> print(codon_aligner)
    Codon aligner with parameters
      wildcard: 'X'
      match_score: 1.0
@@ -2192,13 +2395,9 @@ specified by the ``frameshift_minus_two_score``,
 ``frameshift_plus_two_score`` parameters are added to the alignment
 score whenever a -2, -1, +1, or +2 frame shift, respectively, occurs in
 the alignment. By default, the frame shift scores are set to -3.0.
-Similar to the ``PairwiseAligner`` class
-(Table :ref:`table:align-meta-attributes`), the ``CodonAligner``
-class defines additional attributes that refer to a number of these
-values collectively, as shown in
-Table :ref:`table:codonalign-meta-attributes`.
+The ``CodonAligner`` class defines additional attributes that refer to a number of these values collectively, as shown in Table :ref:`table:codonalign-meta-attributes`.
 
-.. table:: Meta-attributes of CodonAligner objects.
+.. table:: Meta-attributes of CodonAligner objects
    :name: table:codonalign-meta-attributes
 
    +----------------------------+---------------------------------+
@@ -2222,8 +2421,143 @@ Table :ref:`table:codonalign-meta-attributes`.
    |                            | ``frameshift_plus_two_score``   |
    +----------------------------+---------------------------------+
 
-Now let’s consider two nucleotide sequences and the amino acid sequences
-they encode:
+These parameters can be used as keyword arguments when creating the ``CodonAligner`` object; you can also use the following mnemonics shown in table :ref:`table:align-mnemonics`. The parameter values can also be set afterwards as attributes to the ``CodonAligner`` object.
+
+.. table:: Mnemonics to set codon alignment parameters
+   :name: table:codonalign-mnemonics
+
+   +----------+----------------------------------------------------------------------+
+   | Mnemonic | Parameters it maps to                                                |
+   +==========+======================================================================+
+   |  ``m``   | ``match_score``, ``mismatch_score``                                  |
+   +----------+----------------------------------------------------------------------+
+   |  ``f``   | ``frameshift_score``                                                 |
+   +----------+----------------------------------------------------------------------+
+   |  ``n``   | ``frameshift_minus_score``                                           |
+   +----------+----------------------------------------------------------------------+
+   |  ``p``   | ``frameshift_plus_score``                                            |
+   +----------+----------------------------------------------------------------------+
+   |  ``o``   | ``frameshift_one_score``                                             |
+   +----------+----------------------------------------------------------------------+
+   |  ``t``   | ``frameshift_two_score``                                             |
+   +----------+----------------------------------------------------------------------+
+
+
+Using a ``CodonAligner`` to align a nucleotide sequence to an amino acid sequence
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+As an example, let's consider this section of the coding sequence of the Gag and Gag-Pol proteina of HIV-1:
+
+.. cont-doctest
+
+.. code:: pycon
+
+   >>> from Bio.Seq import Seq
+   >>> rna = Seq("CAGGCUAAUUUUUUAGGGAAGAUCUGGCCU")
+
+This region contains a slippery site UUUUUUA, at which programmed ribosomal frameshifting occurs in 5-10% of cases. Without frameshifting, this region is translated as QANFLGKIWP, with a stop codon encountered 231 nucleotides further downstream (not shown here), producing the Gag protein.
+
+.. cont-doctest
+
+.. code:: pycon
+
+   >>> gag = Seq("QANFLGKIWP")
+
+With the -1 frameshift after the leucine, the sequence is translated as QANFLREDLA and the Gag stop codon is bypassed, giving rise to the Gag-Pol polyprotein.
+
+.. cont-doctest
+
+.. code:: pycon
+
+   >>> gagpol = Seq("QANFLREDLA")
+
+Using the codon aligner created above, we find for the Gag protein sequence:
+
+.. cont-doctest
+
+.. code:: pycon
+
+   >>> alignments = codon_aligner.align(gag, rna)
+   >>> len(alignments)
+   1
+   >>> alignment = alignments[0]
+   >>> print(alignment)
+   target            0 Q  A  N  F  L  G  K  I  W  P   10
+   query             0 CAGGCUAAUUUUUUAGGGAAGAUCUGGCCU 30
+   <BLANKLINE>
+
+The first and second row show the aligned amino acid sequence and the nucleotide sequence, respectively.
+
+The alignment score is stored as an attribute on the ``alignments`` iterator, as
+well as on the ``alignment`` object:
+
+.. cont-doctest
+
+.. code:: pycon
+
+   >>> alignments.score
+   10.0
+   >>> alignment.score
+   10.0
+
+which is equal to the number of alignment amino acids (10) multiplied by the match score (1.0).
+
+For the Gag-Pol polyprotein, we find a -1 frameshift event:
+
+.. cont-doctest
+
+.. code:: pycon
+
+   >>> alignments = codon_aligner.align(gagpol, rna)
+   >>> len(alignments)
+   1
+   >>> alignment = alignments[0]
+   >>> print(alignment)
+   target            0 Q  A  N  F  L   5
+   query             0 CAGGCUAAUUUUUUA 15
+   <BLANKLINE>
+   target            5 R  E  D  L  A   10
+   query            14 AGGGAAGAUCUGGCC 29
+   <BLANKLINE>
+
+showing that nucleotide index shifts back from 15 to 14 after incorporation of the leucine.
+The alignment coordinates will tell you where exactly the frameshift occurs:
+
+.. cont-doctest
+
+.. code:: pycon
+
+   >>> alignment.coordinates
+   array([[ 0,  5,  5, 10],
+          [ 0, 15, 14, 29]])
+
+The alignment score for the Gag-Pol alignment is
+
+.. cont-doctest
+
+.. code:: pycon
+
+   >>> alignments.score
+   7.0
+   >>> alignment.score
+   7.0
+
+which is equal to the number of alignment amino acids (10) multiplied by the match score (1.0), minus the penalty for a -1 frameshift (-3.0).
+
+By extracting rows of the alignment, you can obtain the aligned amino acid sequence and nucleotide sequence:
+
+.. cont-doctest
+
+.. code:: pycon
+
+   >>> alignment[0]
+   'QANFLREDLA'
+   >>> alignment[1]
+   'CAGGCUAAUUUUUUAAGGGAAGAUCUGGCC'
+   >>> len(alignment[1])
+   30
+
+As an example of a positive frameshift, here we align the amino acid sequence around Leu-25 of PrfB (peptide chain release factor RF2) of *Escherichia coli* against the corresponding genome sequence.
 
 .. cont-doctest
 
@@ -2231,189 +2565,149 @@ they encode:
 
    >>> from Bio.Seq import Seq
    >>> from Bio.SeqRecord import SeqRecord
-   >>> nuc1 = Seq("TCAGGGACTGCGAGAACCAAGCTACTGCTGCTGCTGGCTGCGCTCTGCGCCGCAGGTGGGGCGCTGGAG")
-   >>> rna1 = SeqRecord(nuc1, id="rna1")
-   >>> nuc2 = Seq("TCAGGGACTTCGAGAACCAAGCGCTCCTGCTGCTGGCTGCGCTCGGCGCCGCAGGTGGAGCACTGGAG")
-   >>> rna2 = SeqRecord(nuc2, id="rna2")
-   >>> aa1 = Seq("SGTARTKLLLLLAALCAAGGALE")
-   >>> aa2 = Seq("SGTSRTKRLLLLAALGAAGGALE")
-   >>> pro1 = SeqRecord(aa1, id="pro1")
-   >>> pro2 = SeqRecord(aa2, id="pro2")
+   >>> nuc_ecoli = Seq("TCCGACGTTCTTAGGGGGTATCTTTGACTACGACGCCAAGAAAGAGCGT")
+   >>> nuc_ecoli = SeqRecord(
+   ...     Seq("TCCGACGTTCTTAGGGGGTATCTTTGACTACGACGCCAAGAAAGAGCGT"), id="Ecoli DNA"
+   ... )
+   >>> pro_ecoli = SeqRecord(Seq("SDVLRGYLDYDAKKER"), id="Ecoli pro")
 
-While the two protein sequences both consist of 23 amino acids, the
-first nucleotide sequence consists of :math:`3 \times 23 = 69`
-nucleotides while the second nucleotide sequence tonsists of only 68
-nucleotides:
+The protein sequence consists of 16 amino acids, so we would expect
+:math:`3 \times 16 = 48` nucleotides in the genome sequence encoding this
+protein. However, the genome sequence consists of 49 nucleotides:
 
 .. cont-doctest
 
 .. code:: pycon
 
-   >>> len(pro1)
-   23
-   >>> len(pro2)
-   23
-   >>> len(rna1)
-   69
-   >>> len(rna2)
-   68
+   >>> len(pro_ecoli)
+   16
+   >>> len(nuc_ecoli)
+   49
 
-This is due to a -1 frame shift event during translation of the second
-nucleotide sequence. Use ``CodonAligner.align`` to align ``rna1`` to
-``pro1``, and ``rna2`` to ``pro2``, returning an iterator of
-``Alignment`` objects:
+This is due to a +1 translational frame shift occurring after Leu-25.
+We use the same ``CodonAligner`` object to align the protein sequence to the nucleotide sequence:
 
 .. cont-doctest
 
 .. code:: pycon
 
-   >>> alignments1 = aligner.align(pro1, rna1)
-   >>> len(alignments1)
+   >>> alignments_ecoli = codon_aligner.align(pro_ecoli, nuc_ecoli)
+   >>> len(alignments_ecoli)
    1
-   >>> alignment1 = next(alignments1)
-   >>> print(alignment1)
-   pro1              0 S  G  T  A  R  T  K  L  L  L  L  L  A  A  L  C  A  A  G  G  
-   rna1              0 TCAGGGACTGCGAGAACCAAGCTACTGCTGCTGCTGGCTGCGCTCTGCGCCGCAGGTGGG
+   >>> alignment_ecoli = alignments_ecoli[0]
+   >>> print(alignment_ecoli)
+   Ecoli pro         0 S  D  V  L  R  G  Y  L  -D  Y  D  A  K  K  E  R   16
+   Ecoli DNA         0 TCCGACGTTCTTAGGGGGTATCTTTGACTACGACGCCAAGAAAGAGCGT 49
    <BLANKLINE>
-   pro1             20 A  L  E   23
-   rna1             60 GCGCTGGAG 69
-   <BLANKLINE>
-   >>> alignment1.coordinates
-   array([[ 0, 23],
-          [ 0, 69]])
-   >>> alignment1[0]
-   'SGTARTKLLLLLAALCAAGGALE'
-   >>> alignment1[1]
-   'TCAGGGACTGCGAGAACCAAGCTACTGCTGCTGCTGGCTGCGCTCTGCGCCGCAGGTGGGGCGCTGGAG'
-   >>> alignments2 = aligner.align(pro2, rna2)
-   >>> len(alignments2)
-   1
-   >>> alignment2 = next(alignments2)
-   >>> print(alignment2)
-   pro2              0 S  G  T  S  R  T  K  R   8
-   rna2              0 TCAGGGACTTCGAGAACCAAGCGC 24
-   <BLANKLINE>
-   pro2              8 L  L  L  L  A  A  L  G  A  A  G  G  A  L  E   23
-   rna2             23 CTCCTGCTGCTGGCTGCGCTCGGCGCCGCAGGTGGAGCACTGGAG 68
-   <BLANKLINE>
-   >>> alignment2[0]
-   'SGTSRTKRLLLLAALGAAGGALE'
-   >>> alignment2[1]
-   'TCAGGGACTTCGAGAACCAAGCGCCTCCTGCTGCTGGCTGCGCTCGGCGCCGCAGGTGGAGCACTGGAG'
-   >>> alignment2.coordinates
-   array([[ 0,  8,  8, 23],
-          [ 0, 24, 23, 68]])
 
-While ``alignment1`` is a continuous alignment of the 69 nucleotides to
-the 23 amino acids, in ``alignment2`` we find a -1 frame shift after 24
-nucleotides. As ``alignment2[1]`` contains the nucleotide sequence after
-applying the -1 frame shift, it is one nucleotide longer than ``nuc2``
-and can be translated directly, resulting in the amino acid sequence
-``aa2``:
+showing the +1 frameshift after 24 nucleotides upon incorporation of the leucine.
+The alignment coordinates will tell you where exactly the frameshift occurs:
 
 .. cont-doctest
 
 .. code:: pycon
 
-   >>> from Bio.Seq import translate
-   >>> len(nuc2)
-   68
-   >>> len(alignment2[1])
-   69
-   >>> translate(alignment2[1])
-   'SGTSRTKRLLLLAALGAAGGALE'
-   >>> _ == aa2
-   True
+   >>> alignment_ecoli.coordinates
+   array([[ 0,  8,  8, 16],
+          [ 0, 24, 25, 49]])
 
-The alignment score is stored as an attribute on the ``alignments1`` and
-``alignments2`` iterators, and on the individual alignments
-``alignment1`` and ``alignment2``:
+As before, the alignment score is stored as an attribute on the ``alignments`` iterator, as
+well as on the ``alignment`` object:
 
 .. cont-doctest
 
 .. code:: pycon
 
-   >>> alignments1.score
-   23.0
-   >>> alignment1.score
-   23.0
-   >>> alignments2.score
-   20.0
-   >>> alignment2.score
-   20.0
+   >>> alignments_ecoli.score
+   13.0
+   >>> alignment_ecoli.score
+   13.0
 
-where the score of the ``rna1``-``pro1`` alignment is equal to the
-number of aligned amino acids, and the score of the ``rna2``-``pro2``
-alignment is 3 less due to the penalty for the frame shift. To calculate
-the alignment score without calculating the alignment itself, the
+This is equal to the number of aligned amino acids (16) multiplied by the match score (1.0),
+minus the penalty for a +1 frameshift (-3.0).
+
+To calculate the alignment score without calculating the alignment itself, the
 ``score`` method can be used:
 
 .. cont-doctest
 
 .. code:: pycon
 
-   >>> score = aligner.score(pro1, rna1)
+   >>> score = codon_aligner.score(pro_ecoli, nuc_ecoli)
    >>> print(score)
-   23.0
-   >>> score = aligner.score(pro2, rna2)
-   >>> print(score)
-   20.0
+   13.0
+
+As before, you can obtain the aligned amino acid sequence and nucleotide sequence by
+extracting rows from the alignment. Note that the A nucleotide read twice due to the
+-1 frameshift is included in the aligned nucleotide sequence:
+
+.. cont-doctest
+
+.. code:: pycon
+
+
+   >>> alignment[0]
+   'QANFLREDLA'
+   >>> alignment[1]
+   'CAGGCUAAUUUUUUAAGGGAAGAUCUGGCC'
+   >>> len(alignment[1])
+   30
+
+The orthologous sequence in *Shigella dysenteriae* does not undergo a frame shift:
+
+.. cont-doctest
+
+.. code:: pycon
+
+   >>> nuc_shigella = SeqRecord(
+   ...     Seq("TCCGACGTTCTTAGGGGTATCTTTGACTACGACGCCAAGAAAGAGCGT"), id="Shigella"
+   ... )
+   >>> pro_shigella = SeqRecord(Seq("SDVLRGIFDYDAKKER"), id="Shigella")
+   >>> alignments_shigella = codon_aligner.align(pro_shigella, nuc_shigella)
+   >>> len(alignments_shigella)
+   1
+   >>> alignment_shigella = alignments_shigella[0]
+   >>> print(alignment_shigella)
+   Shigella          0 S  D  V  L  R  G  I  F  D  Y  D  A  K  K  E  R   16
+   Shigella          0 TCCGACGTTCTTAGGGGTATCTTTGACTACGACGCCAAGAAAGAGCGT 48
+   <BLANKLINE>
+
+The alignment score is now equal to the number of aligned amino acids (16),
+multiplied by the match score (+1.0):
+
+.. cont-doctest
+
+.. code:: pycon
+
+   >>> alignments_shigella.score
+   16.0
 
 .. _`sec:msa_codons`:
 
 Generating a multiple sequence alignment of codon sequences
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Suppose we have a third related amino acid sequence and its associated
-nucleotide sequence:
+We will generate a multiple sequence alignment of codon sequences
+for the *Escherichia coli* and *Shigella dysenteriae* nucleotide sequences
+for the PrfB sequence region.
+
+First, we use the pairwise sequence aligner (see Section :ref:`sec:pairwise-aligner`)
+to align the protein sequences to each other:
 
 .. cont-doctest
 
 .. code:: pycon
 
-   >>> aa3 = Seq("MGTALLLLLAALCAAGGALE")
-   >>> pro3 = SeqRecord(aa3, id="pro3")
-   >>> nuc3 = Seq("ATGGGAACCGCGCTGCTTTTGCTACTGGCCGCGCTCTGCGCCGCAGGTGGGGCCCTGGAG")
-   >>> rna3 = SeqRecord(nuc3, id="rna3")
-   >>> nuc3.translate() == aa3
-   True
-
-As above, we use the ``CodonAligner`` to align the nucleotide sequence
-to the amino acid sequence:
-
-.. cont-doctest
-
-.. code:: pycon
-
-   >>> alignments3 = aligner.align(pro3, rna3)
-   >>> len(alignments3)
+   >>> from Bio.Align import PairwiseAligner
+   >>> protein_aligner = PairwiseAligner("blastp")
+   >>> protein_alignments = protein_aligner.align(pro_ecoli, pro_shigella)
+   >>> len(alignments)
    1
-   >>> alignment3 = next(alignments3)
-   >>> print(alignment3)
-   pro3              0 M  G  T  A  L  L  L  L  L  A  A  L  C  A  A  G  G  A  L  E  
-   rna3              0 ATGGGAACCGCGCTGCTTTTGCTACTGGCCGCGCTCTGCGCCGCAGGTGGGGCCCTGGAG
-   <BLANKLINE>
-   pro3             20 
-   rna3             60 
-   <BLANKLINE>
-
-The three amino acid sequences can be aligned to each other, for example
-using ClustalW. Here, we create the alignment by hand:
-
-.. cont-doctest
-
-.. code:: pycon
-
-   >>> import numpy as np
-   >>> from Bio.Align import Alignment
-   >>> sequences = [pro1, pro2, pro3]
-   >>> protein_alignment = Alignment(
-   ...     sequences, coordinates=np.array([[0, 4, 7, 23], [0, 4, 7, 23], [0, 4, 4, 20]])
-   ... )
+   >>> protein_alignment = protein_alignments[0]
    >>> print(protein_alignment)
-   pro1              0 SGTARTKLLLLLAALCAAGGALE 23
-   pro2              0 SGTSRTKRLLLLAALGAAGGALE 23
-   pro3              0 MGTA---LLLLLAALCAAGGALE 20
+   Ecoli pro         0 SDVLRGYLDYDAKKER 16
+                     0 ||||||..|||||||| 16
+   Shigella          0 SDVLRGIFDYDAKKER 16
    <BLANKLINE>
 
 Now we can use the ``mapall`` method on the protein alignment, with the
@@ -2424,16 +2718,119 @@ corresponding codon alignment:
 
 .. code:: pycon
 
-   >>> codon_alignment = protein_alignment.mapall([alignment1, alignment2, alignment3])
+   >>> codon_alignment = protein_alignment.mapall([alignment_ecoli, alignment_shigella])
    >>> print(codon_alignment)
-   rna1              0 TCAGGGACTGCGAGAACCAAGCTA 24
-   rna2              0 TCAGGGACTTCGAGAACCAAGCGC 24
-   rna3              0 ATGGGAACCGCG---------CTG 15
+   Ecoli DNA         0 TCCGACGTTCTTAGGGGGTATCTTTGACTACGACGCCAAGAAAGAGCGT 49
+                     0 |||||||||||||||||.....||-|||||||||||||||||||||||| 49
+   Shigella          0 TCCGACGTTCTTAGGGGTATCTTT-GACTACGACGCCAAGAAAGAGCGT 48
    <BLANKLINE>
-   rna1             24 CTGCTGCTGCTGGCTGCGCTCTGCGCCGCAGGTGGGGCGCTGGAG 69
-   rna2             23 CTCCTGCTGCTGGCTGCGCTCGGCGCCGCAGGTGGAGCACTGGAG 68
-   rna3             15 CTTTTGCTACTGGCCGCGCTCTGCGCCGCAGGTGGGGCCCTGGAG 60
+
+Note that a direct alignment between these two nucleotide sequences gives
+
+.. cont-doctest
+
+.. code:: pycon
+
+   >>> nucleotide_aligner = Align.PairwiseAligner("blastn")
+   >>> nucleotide_alignments = nucleotide_aligner.align(nuc_ecoli, nuc_shigella)
+   >>> len(nucleotide_alignments)
+   5
+   >>> for nucleotide_alignment in nucleotide_alignments:
+   ...     print(nucleotide_alignment)
+   ...
+   Ecoli DNA         0 TCCGACGTTCTTAGGGGGTATCTTTGACTACGACGCCAAGAAAGAGCGT 49
+                     0 |||||||||||||-||||||||||||||||||||||||||||||||||| 49
+   Shigella          0 TCCGACGTTCTTA-GGGGTATCTTTGACTACGACGCCAAGAAAGAGCGT 48
    <BLANKLINE>
+   Ecoli DNA         0 TCCGACGTTCTTAGGGGGTATCTTTGACTACGACGCCAAGAAAGAGCGT 49
+                     0 ||||||||||||||-|||||||||||||||||||||||||||||||||| 49
+   Shigella          0 TCCGACGTTCTTAG-GGGTATCTTTGACTACGACGCCAAGAAAGAGCGT 48
+   <BLANKLINE>
+   Ecoli DNA         0 TCCGACGTTCTTAGGGGGTATCTTTGACTACGACGCCAAGAAAGAGCGT 49
+                     0 |||||||||||||||-||||||||||||||||||||||||||||||||| 49
+   Shigella          0 TCCGACGTTCTTAGG-GGTATCTTTGACTACGACGCCAAGAAAGAGCGT 48
+   <BLANKLINE>
+   Ecoli DNA         0 TCCGACGTTCTTAGGGGGTATCTTTGACTACGACGCCAAGAAAGAGCGT 49
+                     0 ||||||||||||||||-|||||||||||||||||||||||||||||||| 49
+   Shigella          0 TCCGACGTTCTTAGGG-GTATCTTTGACTACGACGCCAAGAAAGAGCGT 48
+   <BLANKLINE>
+   Ecoli DNA         0 TCCGACGTTCTTAGGGGGTATCTTTGACTACGACGCCAAGAAAGAGCGT 49
+                     0 |||||||||||||||||-||||||||||||||||||||||||||||||| 49
+   Shigella          0 TCCGACGTTCTTAGGGG-TATCTTTGACTACGACGCCAAGAAAGAGCGT 48
+   <BLANKLINE>
+
+placing the gap in an incorrect location.
+
+.. _`sec:codon_align`:
+
+Using the ``codon_align`` convenience function
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+If you want to perform many codon alignments, then creating a ``CodonAligner``
+object first and reusing it is fastest (see section
+:ref:`sec:codon-aligner` above).
+If you want to align just a few sequences, you may want to use the
+``codon_align`` convenience function instead. This function can be used in
+two ways:
+
+    1. With an amino acid sequence and a nucleotide sequence as the first and second rguments, respectively, this function creates a ``CodonAligner`` object, aligns the two sequences to each other, and returns an iterator over the alignments found.
+
+       For example, you can use ``codon_align`` as follows to align the amino acid sequence of the PrfB protein region in *Bacillus subtilis* against its corresponding genome sequence:
+
+       .. cont-doctest
+
+       .. code:: pycon
+
+          >>> from Bio.Align import codon_align
+          >>> nuc_bacillus = SeqRecord(
+          ...     Seq("TTAGCGGACTTTAGGGGGTCTCTTTGACCTCGAATCAAAGGAGGCCCGC"), id="Bacillus"
+          ... )
+          >>> pro_bacillus = SeqRecord(Seq("LADFRGSLDLESKEAR"), id="Bacillus")
+          >>> alignments_bacillus = codon_align(pro_bacillus, nuc_bacillus)
+          >>> len(alignments_bacillus)
+          1
+          >>> alignment_bacillus = alignments_bacillus[0]
+          >>> print(alignment_bacillus)
+          Bacillus          0 L  A  D  F  R  G  S  L  -D  L  E  S  K  E  A  R   16
+          Bacillus          0 TTAGCGGACTTTAGGGGGTCTCTTTGACCTCGAATCAAAGGAGGCCCGC 49
+          <BLANKLINE>
+
+       showing that a +1 frameshift occurs after the leucine.
+
+    2. With a protein alignment as the first argument and nucleotide sequences as the second argument, with each nucleotide sequence corresponding with one amino acid sequence in the protein alignment, it will generate a nucleotide alignment consistent with the protein alignment. First, a ``CodonAligner`` object is created. Using this aligner, each protein sequence is aligned to the corresponding nucleotide sequence.  Next, the ``mapall`` function (described above) is applied to generate the nucleotide alignment, based on the protein alignment and the alignment of each protein sequence to the corresponding nucleotide sequence.
+
+       This is an example for an amino acid alignment of the same protein region of PrfB in *Escherichia coli*, *Shigella dysenteriae*, and *Bacillus subtilis*.  First, we create the protein alignment by hand:
+
+       .. cont-doctest
+
+       .. code:: pycon
+
+          >>> from Bio.Align import Alignment
+          >>> protein_alignment = Alignment([pro_ecoli, pro_shigella, pro_bacillus])
+          >>> print(protein_alignment)
+          Ecoli pro         0 SDVLRGYLDYDAKKER 16
+          Shigella          0 SDVLRGIFDYDAKKER 16
+          Bacillus          0 LADFRGSLDLESKEAR 16
+          <BLANKLINE>
+
+       Next, we call ``codon_align`` with this protein alignment as the first argument, and the nucleotide sequences as the second argument;
+
+       .. cont-doctest
+
+       .. code:: pycon
+
+          >>> codon_alignment = codon_align(
+          ...     protein_alignment, [nuc_ecoli, nuc_shigella, nuc_bacillus]
+          ... )
+          >>> print(codon_alignment)
+          Ecoli DNA         0 TCCGACGTTCTTAGGGGGTATCTTTGACTACGACGCCAAGAAAGAGCGT 49
+          Shigella          0 TCCGACGTTCTTAGGGGTATCTTT-GACTACGACGCCAAGAAAGAGCGT 48
+          Bacillus          0 TTAGCGGACTTTAGGGGGTCTCTTTGACCTCGAATCAAAGGAGGCCCGC 49
+          <BLANKLINE>
+
+       showing that the +1 frameshift occurs in *Escherichia coli* and *Bacillus subtilis*, with a highly conserved nucleotide sequence in the frameshift region, but not in *Shigella dysenteriae*, although evolutionarily *Escherichia coli* and *Shigella dysenteriae* are much closer to each other than to *Bacillus subtilis*.
+
+The ``codon_align`` convenience function accepts optional keyword arguments, which are passed to the ``CodonAligner`` constructor as is (see :ref:`sec:codon-aligner`).
 
 Analyzing a codon alignment
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -2487,48 +2884,50 @@ slightly different estimates for dN and dS:
    >>> from Bio.Align import analysis
    >>> pairwise_codon_alignment = codon_alignment[:2]
    >>> print(pairwise_codon_alignment)
-   rna1              0 TCAGGGACTGCGAGAACCAAGCTA 24
-                     0 |||||||||.||||||||||||..
-   rna2              0 TCAGGGACTTCGAGAACCAAGCGC 24
-   <BLANKLINE>
-   rna1             24 CTGCTGCTGCTGGCTGCGCTCTGCGCCGCAGGTGGGGCGCTGGAG 69
-                    24 ||.||||||||||||||||||.|||||||||||||.||.|||||| 69
-   rna2             23 CTCCTGCTGCTGGCTGCGCTCGGCGCCGCAGGTGGAGCACTGGAG 68
+   Ecoli DNA         0 TCCGACGTTCTTAGGGGGTATCTTTGACTACGACGCCAAGAAAGAGCGT 49
+                     0 |||||||||||||||||.....||-|||||||||||||||||||||||| 49
+   Shigella          0 TCCGACGTTCTTAGGGGTATCTTT-GACTACGACGCCAAGAAAGAGCGT 48
    <BLANKLINE>
    >>> dN, dS = analysis.calculate_dn_ds(pairwise_codon_alignment, method="NG86")
    >>> print(dN, dS)  # doctest: +ELLIPSIS
-   0.067715... 0.201197...
+   0.083808... 0.228158...
    >>> dN, dS = analysis.calculate_dn_ds(pairwise_codon_alignment, method="LWL85")
    >>> print(dN, dS)  # doctest: +ELLIPSIS
-   0.068728... 0.207551...
+   0.084526... 0.182723...
 
 .. code:: pycon
 
    >>> dN, dS = analysis.calculate_dn_ds(pairwise_codon_alignment, method="YN00")
    >>> print(dN, dS)  # doctest: +ELLIPSIS
-   0.081468... 0.127706...
+   0.084526... 0.182723...
    >>> dN, dS = analysis.calculate_dn_ds(pairwise_codon_alignment, method="ML")
    >>> print(dN, dS)  # doctest: +ELLIPSIS
-   0.069475... 0.205754...
+   0.083040... 0.281696...
 
-For a multiple alignment of codon sequences, you can calculate a matrix
-of dN and dS values:
+You can also calculate a matrix of dN and dS values, which is useful if you have a
+multiple sequence alignment:
 
 .. cont-doctest
 
 .. code:: pycon
 
+   >>> print(codon_alignment)
+   Ecoli DNA         0 TCCGACGTTCTTAGGGGGTATCTTTGACTACGACGCCAAGAAAGAGCGT 49
+   Shigella          0 TCCGACGTTCTTAGGGGTATCTTT-GACTACGACGCCAAGAAAGAGCGT 48
+   Bacillus          0 TTAGCGGACTTTAGGGGGTCTCTTTGACCTCGAATCAAAGGAGGCCCGC 49
+   <BLANKLINE>
    >>> dN, dS = analysis.calculate_dn_ds_matrix(codon_alignment, method="NG86")
    >>> print(dN)
-   rna1    0.000000
-   rna2    0.067715    0.000000
-   rna3    0.060204    0.145469    0.000000
-       rna1    rna2    rna3
+   Ecoli DNA   0.000000
+   Shigella    0.083808    0.000000
+   Bacillus    0.446241    0.547136    0.000000
+       Ecoli DNA   Shigella    Bacillus
    >>> print(dS)
-   rna1    0.000000
-   rna2    0.201198    0.000000
-   rna3    0.664268    0.798957    0.000000
-       rna1    rna2    rna3
+   Ecoli DNA   0.000000
+   Shigella    0.228159    0.000000
+   Bacillus    0.847399    2.079442    0.000000
+       Ecoli DNA   Shigella    Bacillus
+
 
 The objects ``dN`` and ``dS`` returned by ``calculate_dn_ds_matrix`` are
 instances of the ``DistanceMatrix`` class in
@@ -2552,17 +2951,18 @@ From these two sequences, you can create a dN tree and a dS tree using
    >>> print(dn_tree)  # doctest: +ELLIPSIS
    Tree(rooted=True)
        Clade(branch_length=0, name='Inner2')
-           Clade(branch_length=0.053296..., name='rna2')
-           Clade(branch_length=0.023194..., name='Inner1')
-               Clade(branch_length=0.0301021..., name='rna3')
-               Clade(branch_length=0.0301021..., name='rna1')
+           Clade(branch_length=0.248344..., name='Bacillus')
+           Clade(branch_length=0.206440..., name='Inner1')
+               Clade(branch_length=0.041904..., name='Shigella')
+               Clade(branch_length=0.041904..., name='Ecoli DNA')
    >>> print(ds_tree)  # doctest: +ELLIPSIS
    Tree(rooted=True)
        Clade(branch_length=0, name='Inner2')
-           Clade(branch_length=0.365806..., name='rna3')
-           Clade(branch_length=0.265207..., name='Inner1')
-               Clade(branch_length=0.100598..., name='rna2')
-               Clade(branch_length=0.100598..., name='rna1')
+           Clade(branch_length=0.731710..., name='Bacillus')
+           Clade(branch_length=0.617630..., name='Inner1')
+               Clade(branch_length=0.114079..., name='Shigella')
+               Clade(branch_length=0.114079..., name='Ecoli DNA')
+
 
 Performing the McDonald-Kreitman test
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

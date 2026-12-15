@@ -608,7 +608,7 @@ class ResidueDepth(AbstractPropertyMap):
             # Get the key
             res_id = residue.get_id()
             chain_id = residue.get_parent().get_id()
-            depth_dict[(chain_id, res_id)] = (rd, ca_rd)
+            depth_dict[chain_id, res_id] = (rd, ca_rd)
             depth_list.append((residue, (rd, ca_rd)))
             depth_keys.append((chain_id, res_id))
             # Update xtra information

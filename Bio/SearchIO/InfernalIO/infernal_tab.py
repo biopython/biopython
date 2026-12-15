@@ -7,13 +7,13 @@
 
 """Bio.SearchIO parser for Infernal tabular output format."""
 
+from Bio.File import _open_for_random_access
 from Bio.SearchIO._index import SearchIndexer
 from Bio.SearchIO._model import HSP
 from Bio.SearchIO._model import HSPFragment
 from Bio.SearchIO._model import QueryResult
 
 from ._base import _BaseInfernalParser
-from Bio.File import _open_for_random_access
 
 __all__ = ("InfernalTabParser", "InfernalTabIndexer")
 
@@ -252,11 +252,9 @@ def _infer_tabular_format(handle, is_byte=False):
     elif fields == _TABULAR_FMT_3_HEADER_FIELDS:
         return 3
     else:
-        raise ValueError(
-            "Cannot determine the tabular format from the header. \
+        raise ValueError("Cannot determine the tabular format from the header. \
             The tabular file is likely incorrect or its format is unsupported. \
-            Tabular format 1, 2 and 3 are currently supported)."
-        )
+            Tabular format 1, 2 and 3 are currently supported).")
 
 
 class InfernalTabParser(_BaseInfernalParser):

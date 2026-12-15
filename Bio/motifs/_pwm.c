@@ -152,7 +152,7 @@ static char calculate__doc__[] =
 "them in the provided numpy array scores.\n";
 
 static PyObject*
-py_calculate(PyObject* self, PyObject* args, PyObject* keywords)
+py_calculate(PyObject* Py_UNUSED(self), PyObject* args, PyObject* keywords)
 {
     const char* sequence;
     static char* kwlist[] = {"sequence", "matrix", "scores", NULL};
@@ -194,19 +194,15 @@ static struct PyMethodDef methods[] = {
     METH_VARARGS | METH_KEYWORDS,
     PyDoc_STR(calculate__doc__),
    },
-   {NULL, NULL, 0, NULL} /* sentinel */
+   {NULL, NULL, 0, NULL}  /* Sentinel */
 };
 
 static struct PyModuleDef moduledef = {
     PyModuleDef_HEAD_INIT,
-    "_pwm",
-    PyDoc_STR("Fast calculations involving position-weight matrices"),
-    -1,
-    methods,
-    NULL,
-    NULL,
-    NULL,
-    NULL
+    .m_name = "_pwm",
+    .m_doc = PyDoc_STR("Fast calculations involving position-weight matrices"),
+    .m_size = -1,
+    .m_methods = methods,
 };
 
 PyObject*

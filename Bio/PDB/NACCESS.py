@@ -97,7 +97,7 @@ def process_rsa_data(rsa_data):
             resseq = int(line[9:13])
             icode = line[13]
             res_id = (" ", resseq, icode)
-            naccess_rel_dict[(chain_id, res_id)] = {
+            naccess_rel_dict[chain_id, res_id] = {
                 "res_name": res_name,
                 "all_atoms_abs": float(line[16:22]),
                 "all_atoms_rel": float(line[23:28]),
@@ -149,10 +149,10 @@ class NACCESS(AbstractResiduePropertyMap):
             for res in chain:
                 res_id = res.get_id()
                 if (chain_id, res_id) in naccess_dict:
-                    item = naccess_dict[(chain_id, res_id)]
+                    item = naccess_dict[chain_id, res_id]
                     res_name = item["res_name"]
                     assert res_name == res.get_resname()
-                    property_dict[(chain_id, res_id)] = item
+                    property_dict[chain_id, res_id] = item
                     property_keys.append((chain_id, res_id))
                     property_list.append((res, item))
                     res.xtra["EXP_NACCESS"] = item

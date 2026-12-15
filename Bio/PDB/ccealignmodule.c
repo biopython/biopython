@@ -649,7 +649,7 @@ findPath(
                 "length",
                 NULL,
             },
-            {NULL},
+            {NULL, NULL},  /* Sentinel */
         };
         PyStructSequence_Desc namedtupleDesc = (PyStructSequence_Desc) {
             "ccealign.CEAlignment",
@@ -739,7 +739,7 @@ Arguments:\n\
 
 static PyMethodDef CEAlignMethods[] = {
     {"run_cealign", PyCealign, METH_VARARGS, method_doc},
-    {NULL, NULL, 0, NULL}
+    {NULL, NULL, 0, NULL}  /* Sentinel */
 };
 
 PyDoc_STRVAR(module_doc,
@@ -750,14 +750,12 @@ Refer to its docstring for more documentation on usage and implementation.");
 
 PyObject *PyInit_ccealign(void)
 {
-    static struct PyModuleDef moduledef = {PyModuleDef_HEAD_INIT,
-                                           "ccealign",
-                                           module_doc,
-                                           -1,
-                                           CEAlignMethods,
-                                           NULL,
-                                           NULL,
-                                           NULL,
-                                           NULL};
+    static struct PyModuleDef moduledef = {
+      PyModuleDef_HEAD_INIT,
+      .m_name = "ccealign",
+      .m_doc = module_doc,
+      .m_size = -1,
+      .m_methods = CEAlignMethods,
+    };
     return PyModule_Create(&moduledef);
 }

@@ -1,4 +1,4 @@
-# Copyright 2006-2017,2020 by Peter Cock.  All rights reserved.
+# Copyright 2006-2017,2020,2026 by Peter Cock.  All rights reserved.
 #
 # This file is part of the Biopython distribution and governed by your
 # choice of the "Biopython License Agreement" or the "BSD 3-Clause License".
@@ -13,18 +13,17 @@
 You are expected to use this module via the Bio.SeqIO functions.
 """
 
+import warnings
+
+from Bio import BiopythonDeprecationWarning
 from Bio.Seq import Seq
 from Bio.SeqRecord import SeqRecord
-from Bio import BiopythonDeprecationWarning
-
 
 from .Interfaces import _clean
 from .Interfaces import _get_seq_string
 from .Interfaces import _TextIOSource
 from .Interfaces import SequenceIterator
 from .Interfaces import SequenceWriter
-
-import warnings
 
 
 def SimpleFastaParser(handle):
@@ -199,8 +198,7 @@ class FastaIterator(SequenceIterator):
             line = None
         else:
             if not line.startswith(">"):
-                raise ValueError(
-                    """\
+                raise ValueError("""\
 This FASTA file contains comments at the beginning of the file, which are not
 allowed by the 'fasta' parser.
 
@@ -218,8 +216,7 @@ as comment lines and are ignored.
 (3) Use the 'fasta-blast' format. This format regards any lines "starting with
 '!', '#', or ';' as comment lines. The 'fasta-blast' format may be safer than
 the 'fasta-pearson' format, as it explicitly indicates which lines are comments.
-"""
-                )
+""")
         self._line = line
 
     def __next__(self):
@@ -299,7 +296,7 @@ class FastaBlastIterator(SequenceIterator):
         source: _TextIOSource,
         alphabet: None = None,
     ) -> None:
-        """Iterate over Fasta records as SeqRecord objects.
+        r"""Iterate over Fasta records as SeqRecord objects.
 
         Arguments:
          - source - input stream opened in text mode, or a path to a file
@@ -311,33 +308,14 @@ class FastaBlastIterator(SequenceIterator):
         This iterator acts like calling Bio.SeqIO.parse(handle, "fasta-blast")
         with no custom handling of the title lines:
 
-        >>> with open("Fasta/dups.fasta") as handle:
-        ...     for record in FastaIterator(handle):
-        ...         print(record.id)
+        >>> import io
+        >>> text = "#Comment\n>alpha\n;first seq\nACT\n>beta\nGGG\n!The end\n"
+        >>> with io.StringIO(text) as handle:
+        ...     for record in FastaBlastIterator(handle):
+        ...         print(record.id, record.seq)
         ...
-        alpha
-        beta
-        gamma
-        alpha
-        delta
-
-        If you want to modify the records before writing, for example to change
-        the ID of each record, you can use a generator function as follows:
-
-        >>> def modify_records(records):
-        ...     for record in records:
-        ...         record.id = record.id.upper()
-        ...         yield record
-        ...
-        >>> with open('Fasta/dups.fasta') as handle:
-        ...     for record in modify_records(FastaIterator(handle)):
-        ...         print(record.id)
-        ...
-        ALPHA
-        BETA
-        GAMMA
-        ALPHA
-        DELTA
+        alpha ACT
+        beta GGG
 
         """
         if alphabet is not None:
@@ -373,7 +351,7 @@ class FastaBlastIterator(SequenceIterator):
             if line[0] in "#!;":
                 pass
             elif line[0] == ">":
-                self_line = line
+                self._line = line
                 break
             else:
                 lines.append(line.rstrip())
@@ -390,7 +368,7 @@ class FastaBlastIterator(SequenceIterator):
 
 
 class FastaPearsonIterator(SequenceIterator):
-    """Parser for Fasta files, allowing for comments as in the FASTA aligner."""
+    """Parser for Fasta files, allowing for comments as in Pearson's FASTA aligner."""
 
     modes = "t"
 
@@ -399,7 +377,7 @@ class FastaPearsonIterator(SequenceIterator):
         source: _TextIOSource,
         alphabet: None = None,
     ) -> None:
-        """Iterate over Fasta records as SeqRecord objects.
+        r"""Iterate over Fasta records as SeqRecord objects.
 
         Arguments:
          - source - input stream opened in text mode, or a path to a file
@@ -412,33 +390,14 @@ class FastaPearsonIterator(SequenceIterator):
         This iterator acts as calling Bio.SeqIO.parse(handle, "fasta-pearson")
         with no custom handling of the title lines:
 
-        >>> with open("Fasta/dups.fasta") as handle:
-        ...     for record in FastaIterator(handle):
-        ...         print(record.id)
+        >>> import io
+        >>> text = "Free text\n>alpha\n;first seq\nACTG\n>beta\nAATT\n;The end\n"
+        >>> with io.StringIO(text) as handle:
+        ...     for record in FastaPearsonIterator(handle):
+        ...         print(record.id, record.seq)
         ...
-        alpha
-        beta
-        gamma
-        alpha
-        delta
-
-        If you want to modify the records before writing, for example to change
-        the ID of each record, you can use a generator function as follows:
-
-        >>> def modify_records(records):
-        ...     for record in records:
-        ...         record.id = record.id.upper()
-        ...         yield record
-        ...
-        >>> with open('Fasta/dups.fasta') as handle:
-        ...     for record in modify_records(FastaIterator(handle)):
-        ...         print(record.id)
-        ...
-        ALPHA
-        BETA
-        GAMMA
-        ALPHA
-        DELTA
+        alpha ACTG
+        beta AATT
 
         """
         if alphabet is not None:
@@ -640,44 +599,6 @@ class FastaTwoLineWriter(FastaWriter):
         assert "\r" not in data
 
         return f">{title}\n{data}\n"
-
-
-def as_fasta(record):
-    """Turn a SeqRecord into a FASTA formatted string."""
-    warnings.warn(
-        """\
-FastaIO.as_fasta is deprecated.
-
-Instead of
-
-FastaIO.as_fasta(record)
-
-please use
-
-format(record, "fasta")
-""",
-        DeprecationWarning,
-    )
-    return FastaWriter.to_string(record)
-
-
-def as_fasta_2line(record):
-    """Turn a SeqRecord into a two-line FASTA formatted string."""
-    warnings.warn(
-        """\
-FastaIO.as_fasta_2line is deprecated.
-
-Instead of
-
-FastaIO.as_fasta_2line(record)
-
-please use
-
-format(record, "fasta-2line")
-""",
-        DeprecationWarning,
-    )
-    return FastaTwoLineWriter.to_string(record)
 
 
 if __name__ == "__main__":

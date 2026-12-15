@@ -117,7 +117,7 @@ PyDoc_STRVAR(
     "   of the Alignment object.");
 
 static PyObject*
-Parser_feed(Parser* self, PyObject* args, PyObject *kwds)
+Parser_feed(Parser* self, PyObject* args, PyObject *Py_UNUSED(kwds))
 {
     PyObject* line = NULL;
     PyObject* sequence;
@@ -140,8 +140,14 @@ Parser_feed(Parser* self, PyObject* args, PyObject *kwds)
 
     if (!PyArg_ParseTuple(args, "S|n:feed", &line, &offset)) return NULL;
 
-    buffer = PyBytes_AS_STRING(line) + offset;
+    if (offset < 0 || offset > PyBytes_GET_SIZE(line)) {
+        PyErr_Format(PyExc_ValueError,
+                     "offset %zd is out of range for bytes object of length %zd",
+                     offset, PyBytes_GET_SIZE(line));
+        return NULL;
+    }
 
+    buffer = PyBytes_AS_STRING(line) + offset;
     s = buffer;
     row = PyMem_Malloc(size*sizeof(Py_uintptr_t));
     if (!row) return NULL;
@@ -334,7 +340,7 @@ PyDoc_STRVAR(
 );
 
 static PyObject*
-Parser_get_shape(Parser* self, void* closure)
+Parser_get_shape(Parser* self, void* Py_UNUSED(closure))
 {
     Py_ssize_t i;
     Py_ssize_t index;
@@ -375,12 +381,11 @@ Parser_get_shape(Parser* self, void* closure)
 }
 
 static PyGetSetDef Parser_getset[] = {
-    {"shape", (getter)Parser_get_shape,
-     NULL,
-     Parser_shape__doc__,
-     NULL,
+    {"shape",
+     .get = (getter)Parser_get_shape,
+     .doc = Parser_shape__doc__,
     },
-    {NULL, NULL, 0, NULL}  /* Sentinel */
+    {NULL, NULL, NULL, NULL, NULL}  /* Sentinel */
 };
 
 static PyMethodDef Parser_methods[] = {

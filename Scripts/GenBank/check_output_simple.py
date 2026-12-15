@@ -15,6 +15,7 @@ Usage:
 ./check_output.py <GenBank file to parse>
 
 """
+
 # standard library
 
 import sys

@@ -24,7 +24,8 @@ from Bio import SeqFeature
 from Bio.Seq import Seq
 from Bio.SeqRecord import SeqRecord
 
-from .Interfaces import SequenceIterator, _BytesIOSource
+from .Interfaces import _BytesIOSource
+from .Interfaces import SequenceIterator
 
 NS = "{http://uniprot.org/uniprot}"
 REFERENCE_JOURNAL = "%(name)s %(volume)s:%(first)s-%(last)s(%(pub_date)s)"
@@ -516,7 +517,7 @@ class UniprotIterator(SequenceIterator):
         self._dbname = entry.attrib.get("dataset", "UnknownDataset")
         # add attribs to annotations
         for k, v in entry.attrib.items():
-            if k in ("version"):
+            if k in "version":
                 # original
                 # self.ParsedSeqRecord.annotations["entry_%s" % k] = int(v)
                 # To cope with swissProt plain text parser. this can cause errors

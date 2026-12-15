@@ -75,6 +75,7 @@ please open an issue on GitHub or mention it on the mailing list.
 - Brad Chapman <https://github.com/chapmanb>
 - Brandon Carter  <https://github.com/b-carter>
 - Brandon Invergo <https://github.com/brandoninvergo>
+- Brandon Mokrytzki <https://github.com/bmokrytz>
 - Brian Osborne <https://github.com/bosborne>
 - Bryan Brancotte <https://github.com/bryan-brancotte>
 - Bryan Lunt <https://github.com/bryan-lunt>
@@ -212,6 +213,7 @@ please open an issue on GitHub or mention it on the mailing list.
 - Kamil Slowikowski <k no dot slowikowski at gmail dot com>
 - Karthikeyan Singaravelan <https://github.com/tirkarthi>
 - Katharine Lindner <katel at domain worldpath.net>
+- Kaustav Paul <https://github.com/Kaustav5505g>
 - Kevin Jacobs <jacobs at bioinformed dot com>
 - Kevin Wu <https://github.com/kevinwuhoo>
 - Kian Ho <https://github.com/kianho>
@@ -269,6 +271,7 @@ please open an issue on GitHub or mention it on the mailing list.
 - Mike Poidinger <Michael.Poidinger at domain eBioinformatics.com>
 - Mikel Martinez Goikoetxea <https://github.com/Mikel-MG>
 - Milind Luthra <https://github.com/milindl>
+- Mohit Arvind Khakharia <https://github.com/Mohit-Ak>
 - morrme <https://github.com/morrme>
 - Mustafa Anil Tuncel <https://github.com/anilbey>
 - Nader Morshed <https://github.com/naderm>
@@ -276,8 +279,10 @@ please open an issue on GitHub or mention it on the mailing list.
 - Nathan J. Edwards <nje5 at edu domain georgetown>
 - Neil P. <https://github.com/npars>
 - Nick Negretti <https://github.com/nimne>
+- Nicola Trinca <https://github.com/trinik15>
 - Nicolas Fontrodona <https://github.com/NFontrodona>
 - Nigel Delaney <https://github.com/evolvedmicrobe>
+- Nikhil Dabas <https://github.com/ndabas>
 - Noam Kremen <https://github.com/noamkremen>
 - Oliver Wissett <https://github.com/OWissett>
 - Olivier Morelle <https://github.com/Oli4>
@@ -296,6 +301,7 @@ please open an issue on GitHub or mention it on the mailing list.
 - Philip Capel <https://github.com/pcapel>
 - Phillip Garland <pgarland at gmail>
 - Pol Estecha <https://github.com/poleshe>
+- Prakrith Vijey <https://github.com/prakrith>
 - Rachel Stern <https://github.com/RachelStern20>
 - Ralf Stephan <https://github.com/rwst>
 - Rasmus Fonseca <https://github.com/RasmusFonseca>
@@ -311,6 +317,7 @@ please open an issue on GitHub or mention it on the mailing list.
 - Rudolf Koopmann <https://github.com/koopmann>
 - Ryan Stecher <https://github.com/rystecher>
 - Sacha Laurent <https://github.com/Cashalow>
+- Saiyma Sarmin <https://github.com/ssarmin>
 - Saket Choudhary <https://github.com/saketkc>
 - Samuel Prince <https://github.com/drs>
 - Santeri Paajanen <https://github.com/paajasan>
@@ -333,6 +340,7 @@ please open an issue on GitHub or mention it on the mailing list.
 - Soroush Saffari <https://github.com/sorsaffari>
 - Sourav Singh <https://github.com/souravsingh>
 - Spencer Bliven <https://github.com/sbliven>
+- Stanley C. <https://github.com/stanbot8>
 - Stefans Mezulis <https://github.com/StefansM>
 - Steve Bond <https://github.com/biologyguy>
 - Steve Marshall <https://github.com/hungryhoser>
@@ -380,6 +388,7 @@ please open an issue on GitHub or mention it on the mailing list.
 - Yiming Qu <https://github.com/whatever60>
 - Yogesh Kulkarni <https://https://github.com/yogeshhk>
 - Yu Huang <krocea at domain yahoo.com.cn>
+- Yuxuan Luo <https://github.com/Oblivionis028>
 - Yves Bastide <ybastide at domain irisa.fr>
 - Zachary Sailer <https://github.com/Zsailer>
 - Zaid Ur-Rehman <https://github.com/zaidurrehman>
