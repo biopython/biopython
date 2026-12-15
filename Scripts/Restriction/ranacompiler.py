@@ -447,8 +447,8 @@ class DictionaryBuilder:
         #
         tdct = {}
         for klass in TypeCompiler().buildtype():
-            exec(klass.__name__ + "= klass")
-            exec("tdct['" + klass.__name__ + "'] = klass")
+            exec(klass.__name__ + "= klass")  # noqa: S102
+            exec("tdct['" + klass.__name__ + "'] = klass")  # noqa: S102
 
         #
         #   Now we build the enzymes from enzymedict
@@ -591,7 +591,7 @@ class DictionaryBuilder:
         #
         new = os.path.join(update_folder, "Restriction_Dictionary.py")
         try:
-            exec(compile(open(new).read(), new, "exec"))
+            exec(compile(open(new).read(), new, "exec"))  # noqa: S102
             print("\n\tThe new file seems ok. Proceeding with the installation.")
         except SyntaxError:
             sys.exit("ERROR: new dictionary file is corrupted. Aborting installation.")
