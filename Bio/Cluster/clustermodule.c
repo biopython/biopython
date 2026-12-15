@@ -680,18 +680,16 @@ PyNode_init(PyNode *self, PyObject *args, PyObject *kwds)
 static PyObject*
 PyNode_repr(PyNode* self)
 {
-    char string[64];
-
     /* Use PyOS_double_to_string to ensure that the locale does
      * not change the decimal point into a comma.
      */
     char* value = PyOS_double_to_string(self->node.distance, 'g', 6, 0, NULL);
     if (!value) return NULL;
 
-    sprintf(string, "(%d, %d): %s", self->node.left, self->node.right, value);
+    PyObject *str = PyUnicode_FromFormat("(%d, %d): %s",
+                                         self->node.left, self->node.right, value);
     PyMem_Free(value);
-
-    return PyUnicode_FromString(string);
+    return str;
 }
 
 PyDoc_STRVAR(PyNode_left__doc__,
@@ -906,7 +904,6 @@ PyTree_str(PyTree* self)
 {
     int i;
     const int n = self->n;
-    char string[128];
     char* distance;
     Node node;
     PyObject* line;
@@ -926,10 +923,11 @@ PyTree_str(PyTree* self)
         /* Use PyOS_double_to_string to ensure that the locale does
          * not change the decimal point into a comma.
          */
-        sprintf(string, "(%d, %d): %s", node.left, node.right, distance);
+        line = PyUnicode_FromFormat("(%d, %d): %s%s",
+                                    node.left, node.right, distance,
+                                    /* Use a newline for all but the last */
+                                    (i < n-1 ? "\n" : ""));
         PyMem_Free(distance);
-        if (i < n-1) strcat(string, "\n");
-        line = PyUnicode_FromString(string);
         if (!line) {
             Py_DECREF(output);
             return NULL;
