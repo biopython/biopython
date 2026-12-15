@@ -225,31 +225,27 @@ integer_unpack(PyObject *Py_UNUSED(self), PyObject *args)
     const char in_format = in_view.format[0];
     const char out_format = out_view.format[0];
 
-    int success;
     if (in_format == 'B') {
         if (!valid_uint32_format(out_format)) goto exit;
-        success = integer_unpack_u8(&in_view, &out_view);
+        if (!integer_unpack_u8(&in_view, &out_view)) goto exit;
     }
     else if (in_format == 'H') {
         if (!valid_uint32_format(out_format)) goto exit;
-        success = integer_unpack_u16(&in_view, &out_view);
+        if (!integer_unpack_u16(&in_view, &out_view)) goto exit;
     }
     else if (in_format == 'b') {
         if (!valid_int32_format(out_format)) goto exit;
-        success = integer_unpack_i8(&in_view, &out_view);
+        if (!integer_unpack_i8(&in_view, &out_view)) goto exit;
     }
     else if (in_format == 'h') {
         if (!valid_int32_format(out_format)) goto exit;
-        success = integer_unpack_i16(&in_view, &out_view);
+        if (!integer_unpack_i16(&in_view, &out_view)) goto exit;
     }
     else {
         PyErr_Format(PyExc_ValueError,
             "Unexpected input buffer format: %s",
             in_view.format);
         goto exit;
-    }
-    if (!success) {
-      goto exit;
     }
     result = Py_None;
     Py_INCREF(Py_None);
