@@ -456,7 +456,7 @@ exit:
     return object;
 }
 
-static struct PyMethodDef _twoBitIO_methods[] = {
+static struct PyMethodDef twoBitIO_methods[] = {
     {"convert",
      (PyCFunction)TwoBit_convert,
      METH_VARARGS | METH_KEYWORDS,
@@ -471,7 +471,7 @@ static struct PyModuleDef moduledef = {
     .m_name = "_twoBitIO",
     .m_doc = "Parser for DNA sequence data in 2bit format",
     .m_size = -1,
-    .m_methods = _twoBitIO_methods,
+    .m_methods = twoBitIO_methods,
 };
 
 PyObject *

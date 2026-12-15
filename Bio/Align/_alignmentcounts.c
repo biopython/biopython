@@ -1680,7 +1680,7 @@ static PyTypeObject AlignmentCounts_Type = {
 };
 
 
-PyDoc_STRVAR(_alignmentcounts__doc__,
+PyDoc_STRVAR(alignmentcounts__doc__,
              "C extension module implementing the AlignmentCounts class");
 
 /* Module definition */
@@ -1688,7 +1688,7 @@ PyDoc_STRVAR(_alignmentcounts__doc__,
 static struct PyModuleDef moduledef = {
     PyModuleDef_HEAD_INIT,
     .m_name = "_alignmentcounts",
-    .m_doc = _alignmentcounts__doc__,
+    .m_doc = alignmentcounts__doc__,
     .m_size = -1,
 };
 

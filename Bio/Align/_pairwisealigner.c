@@ -1726,7 +1726,7 @@ static PyTypeObject PathGenerator_Type = {
     .tp_methods = PathGenerator_methods,
 };
 
-static Algorithm _get_algorithm(Aligner* self)
+static Algorithm get_algorithm(Aligner* self)
 {
     Algorithm algorithm = self->algorithm;
     if (algorithm == Unknown) {
@@ -3907,11 +3907,11 @@ PyDoc_STRVAR(Aligner_algorithm__doc__,
              "alignment algorithm");
 
 static PyObject*
-Aligner_get_algorithm(Aligner* self, void* Py_UNUSED(closure))
+Alignerget_algorithm(Aligner* self, void* Py_UNUSED(closure))
 {
     const char* s = NULL;
     const Mode mode = self->mode;
-    const Algorithm algorithm = _get_algorithm(self);
+    const Algorithm algorithm = get_algorithm(self);
     switch (algorithm) {
         case NeedlemanWunschSmithWaterman:
             switch (mode) {
@@ -4177,7 +4177,7 @@ static PyGetSetDef Aligner_getset[] = {
      .set = (setter)Aligner_set_wildcard,
      .doc = Aligner_wildcard__doc__},
     {"algorithm",
-     .get = (getter)Aligner_get_algorithm,
+     .get = (getter)Alignerget_algorithm,
      .doc = Aligner_algorithm__doc__},
     {NULL, NULL, NULL, NULL, NULL}  /* Sentinel */
 };
@@ -5578,14 +5578,14 @@ exit: \
     for (i = 1; i <= nA; i++) { \
         M[i][0] = -DBL_MAX; \
         Iy[i][0] = -DBL_MAX; \
-        ok = _call_deletion_score_function(self, query_gap_start, i, nB, &score); \
+        ok = call_deletion_score_function(self, query_gap_start, i, nB, &score); \
         if (!ok) goto exit; \
         Ix[i][0] = score; \
     } \
     for (j = 1; j <= nB; j++) { \
         M[0][j] = -DBL_MAX; \
         Ix[0][j] = -DBL_MAX; \
-        ok = _call_insertion_score_function(self, 0, j, nA, &score); \
+        ok = call_insertion_score_function(self, 0, j, nA, &score); \
         if (!ok) goto exit; \
         Iy[0][j] = score; \
     } \
@@ -5597,14 +5597,14 @@ exit: \
             M[i][j] = score + (align_score); \
             score = -DBL_MAX; \
             for (k = 1; k <= i; k++) { \
-                ok = _call_deletion_score_function(self, query_gap_start, k, nB, &gapscore); \
+                ok = call_deletion_score_function(self, query_gap_start, k, nB, &gapscore); \
                 if (!ok) goto exit; \
                 SELECT_SCORE_WATERMAN_SMITH_BEYER(M[i-k][j], Iy[i-k][j]); \
             } \
             Ix[i][j] = score; \
             score = -DBL_MAX; \
             for (k = 1; k <= j; k++) { \
-                ok = _call_insertion_score_function(self, i, k, nA, &gapscore); \
+                ok = call_insertion_score_function(self, i, k, nA, &gapscore); \
                 if (!ok) goto exit; \
                 SELECT_SCORE_WATERMAN_SMITH_BEYER(M[i][j-k], Ix[i][j-k]); \
             } \
@@ -5649,7 +5649,7 @@ exit: \
             } \
             score = 0.0; \
             for (k = 1; k <= i; k++) { \
-                ok = _call_deletion_score_function(self, query_gap_start, k, nB, &gapscore); \
+                ok = call_deletion_score_function(self, query_gap_start, k, nB, &gapscore); \
                 SELECT_SCORE_WATERMAN_SMITH_BEYER(M[i-k][j], Iy[i-k][j]); \
                 if (!ok) goto exit; \
             } \
@@ -5657,7 +5657,7 @@ exit: \
             Ix[i][j] = score; \
             score = 0.0; \
             for (k = 1; k <= j; k++) { \
-                ok = _call_insertion_score_function(self, i, k, nA, &gapscore); \
+                ok = call_insertion_score_function(self, i, k, nA, &gapscore); \
                 if (!ok) goto exit; \
                 SELECT_SCORE_WATERMAN_SMITH_BEYER(M[i][j-k], Ix[i][j-k]); \
             } \
@@ -5749,14 +5749,14 @@ exit: \
     for (i = 1; i <= nA; i++) { \
         M_row[i][0] = -DBL_MAX; \
         Iy_row[i][0] = -DBL_MAX; \
-        ok = _call_deletion_score_function(self, query_gap_start, i, nB, &score); \
+        ok = call_deletion_score_function(self, query_gap_start, i, nB, &score); \
         if (!ok) goto exit; \
         Ix_row[i][0] = score; \
     } \
     for (j = 1; j <= nB; j++) { \
         M_row[0][j] = -DBL_MAX; \
         Ix_row[0][j] = -DBL_MAX; \
-        ok = _call_insertion_score_function(self, 0, j, nA, &score); \
+        ok = call_insertion_score_function(self, 0, j, nA, &score); \
         if (!ok) goto exit; \
         Iy_row[0][j] = score; \
     } \
@@ -5775,7 +5775,7 @@ exit: \
             ng = 0; \
             score = -DBL_MAX; \
             for (gap = 1; gap <= i; gap++) { \
-                ok = _call_deletion_score_function(self, query_gap_start, gap, nB, &gapscore); \
+                ok = call_deletion_score_function(self, query_gap_start, gap, nB, &gapscore); \
                 if (!ok) goto exit; \
                 SELECT_TRACE_WATERMAN_SMITH_BEYER_GAP(M_row[i-gap][j], \
                                                       Iy_row[i-gap][j]); \
@@ -5799,7 +5799,7 @@ exit: \
             ng = 0; \
             score = -DBL_MAX; \
             for (gap = 1; gap <= j; gap++) { \
-                ok = _call_insertion_score_function(self, i, gap, nA, &gapscore); \
+                ok = call_insertion_score_function(self, i, gap, nA, &gapscore); \
                 if (!ok) goto exit; \
                 SELECT_TRACE_WATERMAN_SMITH_BEYER_GAP(M_row[i][j-gap], \
                                                       Ix_row[i][j-gap]); \
@@ -5893,7 +5893,7 @@ exit: \
             gaps[i][j].IyIx = gapXY; \
             score = -DBL_MAX; \
             for (gap = 1; gap <= i; gap++) { \
-                ok = _call_deletion_score_function(self, query_gap_start, gap, nB, &gapscore); \
+                ok = call_deletion_score_function(self, query_gap_start, gap, nB, &gapscore); \
                 if (!ok) goto exit; \
                 SELECT_TRACE_WATERMAN_SMITH_BEYER_GAP(M_row[i-gap][j], \
                                                       Iy_row[i-gap][j]); \
@@ -5927,7 +5927,7 @@ exit: \
             score = -DBL_MAX; \
             gapM[0] = 0; \
             for (gap = 1; gap <= j; gap++) { \
-                ok = _call_insertion_score_function(self, i, gap, nA, &gapscore); \
+                ok = call_insertion_score_function(self, i, gap, nA, &gapscore); \
                 if (!ok) goto exit; \
                 SELECT_TRACE_WATERMAN_SMITH_BEYER_GAP(M_row[i][j-gap], \
                                                       Ix_row[i][j-gap]); \
@@ -6908,7 +6908,7 @@ Aligner_gotoh_local_align_matrix(Aligner* self,
 }
 
 static int
-_call_deletion_score_function(Aligner* aligner, int i, int j, int n, double* score)
+call_deletion_score_function(Aligner* aligner, int i, int j, int n, double* score)
 {
     double value;
     PyObject* result;
@@ -6939,7 +6939,7 @@ _call_deletion_score_function(Aligner* aligner, int i, int j, int n, double* sco
 }
 
 static int
-_call_insertion_score_function(Aligner* aligner, int i, int j, int n, double* score)
+call_insertion_score_function(Aligner* aligner, int i, int j, int n, double* score)
 {
     double value;
     PyObject* result;
@@ -7277,7 +7277,7 @@ Aligner_fogsaa_align_matrix(Aligner* self,
     FOGSAA_EXIT_ALIGN
 }
 
-static bool _check_indices(Py_buffer* view, Py_buffer* substitution_matrix) {
+static bool check_indices(Py_buffer* view, Py_buffer* substitution_matrix) {
     const Py_ssize_t m = substitution_matrix->shape[0];
     const int* indices = view->buf;
     const Py_ssize_t n = view->len / view->itemsize;
@@ -7300,7 +7300,7 @@ static bool _check_indices(Py_buffer* view, Py_buffer* substitution_matrix) {
     return true;
 }
 
-static bool _map_indices(Py_buffer* view, const int* mapping, Py_ssize_t m) {
+static bool map_indices(Py_buffer* view, const int* mapping, Py_ssize_t m) {
     Py_ssize_t i;
     const Py_ssize_t n = view->len / view->itemsize;
     int* const indices = view->buf;
@@ -7329,7 +7329,7 @@ static bool _map_indices(Py_buffer* view, const int* mapping, Py_ssize_t m) {
     return true;
 }
 
-static bool _prepare_indices(Py_buffer* substitution_matrix, Py_buffer* bA, Py_buffer* bB)
+static bool prepare_indices(Py_buffer* substitution_matrix, Py_buffer* bA, Py_buffer* bB)
 {
     if (PyObject_IsInstance(substitution_matrix->obj,
                             (PyObject*)Array_Type)) {
@@ -7340,13 +7340,13 @@ static bool _prepare_indices(Py_buffer* substitution_matrix, Py_buffer* bA, Py_b
         const int* mapping = buffer->buf;
         if (mapping) {
             const Py_ssize_t m = buffer->len / buffer->itemsize;
-            if (!_map_indices(bA, mapping, m)) return false;
-            if (!_map_indices(bB, mapping, m)) return false;
+            if (!map_indices(bA, mapping, m)) return false;
+            if (!map_indices(bB, mapping, m)) return false;
             return true;
         }
     }
-    if (!_check_indices(bA, substitution_matrix)) return false;
-    if (!_check_indices(bB, substitution_matrix)) return false;
+    if (!check_indices(bA, substitution_matrix)) return false;
+    if (!check_indices(bB, substitution_matrix)) return false;
     return true;
 }
 
@@ -7424,7 +7424,7 @@ Aligner_score(Aligner* self, PyObject* args, PyObject* keywords)
     Py_buffer bA = {0};
     Py_buffer bB = {0};
     const Mode mode = self->mode;
-    const Algorithm algorithm = _get_algorithm(self);
+    const Algorithm algorithm = get_algorithm(self);
     char strand = '+';
     PyObject* result = NULL;
     PyObject* substitution_matrix = self->substitution_matrix.obj;
@@ -7438,7 +7438,7 @@ Aligner_score(Aligner* self, PyObject* args, PyObject* keywords)
         return NULL;
 
     if (substitution_matrix) {
-        if (!_prepare_indices(&self->substitution_matrix, &bA, &bB)) goto exit;
+        if (!prepare_indices(&self->substitution_matrix, &bA, &bB)) goto exit;
     }
 
     nA = (int) (bA.len / bA.itemsize);
@@ -7543,7 +7543,7 @@ Aligner_align(Aligner* self, PyObject* args, PyObject* keywords)
     Py_buffer bA = {0};
     Py_buffer bB = {0};
     const Mode mode = self->mode;
-    const Algorithm algorithm = _get_algorithm(self);
+    const Algorithm algorithm = get_algorithm(self);
     char strand = '+';
     PyObject* result = NULL;
     PyObject* substitution_matrix = self->substitution_matrix.obj;
@@ -7557,7 +7557,7 @@ Aligner_align(Aligner* self, PyObject* args, PyObject* keywords)
         return NULL;
 
     if (substitution_matrix) {
-        if (!_prepare_indices(&self->substitution_matrix, &bA, &bB)) goto exit;
+        if (!prepare_indices(&self->substitution_matrix, &bA, &bB)) goto exit;
     }
 
     nA = (int) (bA.len / bA.itemsize);
