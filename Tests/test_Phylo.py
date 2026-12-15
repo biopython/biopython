@@ -179,7 +179,7 @@ class IOTests(unittest.TestCase):
     def test_convert_phyloxml_to_newick_branch_length_only(self):
         """Write phyloxml with bootstrap values to newick format using branch_length_only=True"""
         trees = Phylo.parse(EX_APAF, "phyloxml")
-        tmp_filename = tempfile.mktemp()
+        tmp_filename = tempfile.mktemp()  # noqa: S306
 
         try:
             Phylo.write(trees, tmp_filename, "newick", branch_length_only=True)
