@@ -149,7 +149,7 @@ Parser_feed(Parser* self, PyObject* args, PyObject *Py_UNUSED(kwds))
 
     buffer = PyBytes_AS_STRING(line) + offset;
     s = buffer;
-    row = PyMem_Malloc(size*sizeof(Py_uintptr_t));
+    row = PyMem_New(Py_uintptr_t, size);
     if (!row) return NULL;
     if (*s == '-') row[i++] = 0;
 
@@ -285,10 +285,10 @@ Parser_fill(Parser* self, PyObject* args)
     starts = PyMem_Calloc(n, sizeof(Py_ssize_t));
     if (!starts) goto exit;
 
-    gaps = PyMem_Malloc(n * sizeof(bool));
+    gaps = PyMem_New(bool, n);
     if (!gaps) goto exit;
 
-    data = PyMem_Malloc(n * sizeof(Py_ssize_t*));
+    data = PyMem_New(Py_ssize_t*, n);
     if (!data) goto exit;
 
     for (i = 0; i < n; i++) {
@@ -351,7 +351,7 @@ Parser_get_shape(Parser* self, void* Py_UNUSED(closure))
     Py_ssize_t k = 1;
 
     if (n > 0) {
-        data = PyMem_Malloc(n * sizeof(Py_uintptr_t*));
+        data = PyMem_New(Py_uintptr_t*, n);
         if (!data) return NULL;
         memcpy(data, self->data, n*sizeof(Py_uintptr_t*));
         for (i = 0; i < n; i++) {

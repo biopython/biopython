@@ -430,7 +430,7 @@ TwoBit_convert(PyObject* Py_UNUSED(self), PyObject* args, PyObject* keywords)
             full_end = start + 1;
             current = start - end - 1; /* last position in sequence */
         }
-        full_sequence = PyMem_Malloc((full_end-full_start+1)*sizeof(char));
+        full_sequence = PyMem_New(char, (full_end-full_start+1));
         full_sequence[full_end-full_start] = '\0';
         if (!full_sequence) {
             Py_DECREF(object);

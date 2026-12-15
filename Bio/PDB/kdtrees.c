@@ -1023,7 +1023,7 @@ KDTree_new(PyTypeObject* type, PyObject* args, PyObject* Py_UNUSED(kwds))
     }
     n = view.shape[0];
 
-    data_point_list = PyMem_Malloc(n*sizeof(DataPoint));
+    data_point_list = PyMem_New(DataPoint, n);
     if (data_point_list == NULL) {
         /* KDTree_dealloc will deallocate data already stored in KDTree */
         PyBuffer_Release(&view);
