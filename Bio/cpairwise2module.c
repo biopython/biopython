@@ -16,8 +16,8 @@
 #include "Python.h"
 
 
-#define _PRECISION 1000
-#define rint(x) (int)((x)*_PRECISION+0.5)
+#define PRECISION 1000
+#define rint(x) (int)((x)*PRECISION+0.5)
 
 /* Functions in this module. */
 
@@ -34,12 +34,12 @@ static double calc_affine_penalty(int length, double open, double extend,
     return penalty;
 }
 
-static double _get_match_score(PyObject *py_sequenceA, PyObject *py_sequenceB,
-                               PyObject *py_match_fn, int i, int j,
-                               char *sequenceA, char *sequenceB,
-                               int use_sequence_cstring,
-                               double match, double mismatch,
-                               int use_match_mismatch_scores)
+static double get_match_score(PyObject *py_sequenceA, PyObject *py_sequenceB,
+                              PyObject *py_match_fn, int i, int j,
+                              char *sequenceA, char *sequenceB,
+                              int use_sequence_cstring,
+                              double match, double mismatch,
+                              int use_match_mismatch_scores)
 {
     PyObject *py_A=NULL, *py_B=NULL;
     PyObject *py_arglist=NULL, *py_result=NULL;
@@ -51,17 +51,17 @@ static double _get_match_score(PyObject *py_sequenceA, PyObject *py_sequenceB,
     }
     /* Calculate the match score. */
     if(!(py_A = PySequence_GetItem(py_sequenceA, i)))
-        goto _get_match_score_cleanup;
+        goto get_match_score_cleanup;
     if(!(py_B = PySequence_GetItem(py_sequenceB, j)))
-        goto _get_match_score_cleanup;
+        goto get_match_score_cleanup;
     if(!(py_arglist = Py_BuildValue("(OO)", py_A, py_B)))
-        goto _get_match_score_cleanup;
+        goto get_match_score_cleanup;
 
     if(!(py_result = PyObject_CallObject(py_match_fn, py_arglist)))
-        goto _get_match_score_cleanup;
+        goto get_match_score_cleanup;
     score = PyFloat_AsDouble(py_result);
 
- _get_match_score_cleanup:
+ get_match_score_cleanup:
     if(py_A) {
         Py_DECREF(py_A);
     }
@@ -78,7 +78,7 @@ static double _get_match_score(PyObject *py_sequenceA, PyObject *py_sequenceB,
 }
 
 #if PY_MAJOR_VERSION >= 3
-static PyObject* _create_bytes_object(PyObject* o)
+static PyObject* create_bytes_object(PyObject* o)
 {
     PyObject* b;
     if (PyBytes_Check(o)) {
@@ -153,8 +153,8 @@ static PyObject *cpairwise2__make_score_matrix_fast(PyObject *Py_UNUSED(self),
         use_sequence_cstring = 1;
     }
 #else
-    py_bytesA = _create_bytes_object(py_sequenceA);
-    py_bytesB = _create_bytes_object(py_sequenceB);
+    py_bytesA = create_bytes_object(py_sequenceA);
+    py_bytesB = create_bytes_object(py_sequenceB);
     if (py_bytesA && py_bytesB) {
         sequenceA = PyBytes_AS_STRING(py_bytesA);
         sequenceB = PyBytes_AS_STRING(py_bytesB);
@@ -209,7 +209,7 @@ static PyObject *cpairwise2__make_score_matrix_fast(PyObject *Py_UNUSED(self),
     score_matrix = malloc((lenA+1)*(lenB+1)*sizeof(*score_matrix));
     if(!score_matrix) {
         PyErr_SetString(PyExc_MemoryError, "Out of memory");
-        goto _cleanup_make_score_matrix_fast;
+        goto cleanup_make_score_matrix_fast;
     }
     for(i=0; i<(lenB+1); i++)
         score_matrix[i] = 0;
@@ -220,7 +220,7 @@ static PyObject *cpairwise2__make_score_matrix_fast(PyObject *Py_UNUSED(self),
         trace_matrix = malloc((lenA+1)*(lenB+1)*sizeof(*trace_matrix));
         if(!trace_matrix) {
             PyErr_SetString(PyExc_MemoryError, "Out of memory");
-            goto _cleanup_make_score_matrix_fast;
+            goto cleanup_make_score_matrix_fast;
         }
         for(i=0; i<(lenB+1); i++)
             trace_matrix[i] = 0;
@@ -267,14 +267,14 @@ static PyObject *cpairwise2__make_score_matrix_fast(PyObject *Py_UNUSED(self),
             unsigned char row_trace_score, col_trace_score, trace_score;
 
             /* Calculate the best score. */
-            match_score = _get_match_score(py_sequenceA, py_sequenceB,
-                                           py_match_fn, row-1, col-1,
-                                           sequenceA, sequenceB,
-                                           use_sequence_cstring,
-                                           match, mismatch,
-                                           use_match_mismatch_scores);
+            match_score = get_match_score(py_sequenceA, py_sequenceB,
+                                          py_match_fn, row-1, col-1,
+                                          sequenceA, sequenceB,
+                                          use_sequence_cstring,
+                                          match, mismatch,
+                                          use_match_mismatch_scores);
             if(match_score==-1.0 && PyErr_Occurred())
-                goto _cleanup_make_score_matrix_fast;
+                goto cleanup_make_score_matrix_fast;
             nogap_score = score_matrix[(row-1)*(lenB+1)+col-1] + match_score;
 
             if (!penalize_end_gaps_A && row==lenA) {
@@ -342,17 +342,17 @@ static PyObject *cpairwise2__make_score_matrix_fast(PyObject *Py_UNUSED(self),
     /* Save the score and traceback matrices into real python objects. */
     if(!score_only) {
             if(!(py_score_matrix = PyList_New(lenA+1)))
-                    goto _cleanup_make_score_matrix_fast;
+                    goto cleanup_make_score_matrix_fast;
             if(!(py_trace_matrix = PyList_New(lenA+1)))
-                    goto _cleanup_make_score_matrix_fast;
+                    goto cleanup_make_score_matrix_fast;
 
             for(row=0; row<=lenA; row++) {
                     PyObject *py_score_row, *py_trace_row;
                     if(!(py_score_row = PyList_New(lenB+1)))
-                            goto _cleanup_make_score_matrix_fast;
+                            goto cleanup_make_score_matrix_fast;
                     PyList_SET_ITEM(py_score_matrix, row, py_score_row);
                     if(!(py_trace_row = PyList_New(lenB+1)))
-                            goto _cleanup_make_score_matrix_fast;
+                            goto cleanup_make_score_matrix_fast;
                     PyList_SET_ITEM(py_trace_matrix, row, py_trace_row);
 
                     for(col=0; col<=lenB; col++) {
@@ -361,7 +361,7 @@ static PyObject *cpairwise2__make_score_matrix_fast(PyObject *Py_UNUSED(self),
 
                             /* Set py_score_matrix[row][col] to the score. */
                             if(!(py_score = PyFloat_FromDouble(score_matrix[offset])))
-                                    goto _cleanup_make_score_matrix_fast;
+                                    goto cleanup_make_score_matrix_fast;
                             PyList_SET_ITEM(py_score_row, col, py_score);
 
                             /* Set py_trace_matrix[row][col] to a list of indexes.  On
@@ -369,13 +369,13 @@ static PyObject *cpairwise2__make_score_matrix_fast(PyObject *Py_UNUSED(self),
                                matrix should be [None]. */
                             if(!row || !col) {
                                     if(!(py_trace = Py_BuildValue("B", 1)))
-                                            goto _cleanup_make_score_matrix_fast;
+                                            goto cleanup_make_score_matrix_fast;
                                     Py_INCREF(Py_None);
                                     PyList_SET_ITEM(py_trace_row, col, Py_None);
                             }
                             else {
                                     if(!(py_trace = Py_BuildValue("B", trace_matrix[offset])))
-                                            goto _cleanup_make_score_matrix_fast;
+                                            goto cleanup_make_score_matrix_fast;
                                     PyList_SET_ITEM(py_trace_row, col, py_trace);
 
                             }
@@ -388,7 +388,7 @@ static PyObject *cpairwise2__make_score_matrix_fast(PyObject *Py_UNUSED(self),
     }
     py_retval = Py_BuildValue("(OOd)", py_score_matrix, py_trace_matrix, best_score);
 
- _cleanup_make_score_matrix_fast:
+ cleanup_make_score_matrix_fast:
     if(score_matrix)
         free(score_matrix);
     if(trace_matrix)
@@ -414,7 +414,7 @@ static PyObject *cpairwise2_rint(PyObject *Py_UNUSED(self), PyObject *args,
                                  PyObject *keywds)
 {
     double x;
-    int precision = _PRECISION;
+    int precision = PRECISION;
     int rint_x;
 
     static char *kwlist[] = {"x", "precision", NULL};
