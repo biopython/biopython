@@ -461,7 +461,8 @@ class MafIndex:
         self._con.execute("CREATE INDEX IF NOT EXISTS end_index ON offset_data(end);")
 
         self._con.execute(
-            f"UPDATE meta_data SET value = '{insert_count}' WHERE key = 'record_count'"
+            "UPDATE meta_data SET value=? WHERE key='record_count'",
+            (str(insert_count),),
         )
 
         self._con.commit()
@@ -624,11 +625,11 @@ class MafIndex:
             # See https://github.com/biopython/biopython/pull/1086#issuecomment-285069073
 
             result = con.execute(
-                "SELECT DISTINCT start, end, offset FROM offset_data "
-                "WHERE bin IN (%s) "
-                "AND (end BETWEEN %s AND %s OR %s BETWEEN start AND end) "
+                "SELECT DISTINCT start, end, offset FROM offset_data "  # noqa: S608
+                f"WHERE bin IN ({possible_bins}) "
+                "AND (end BETWEEN %i AND %i OR %i BETWEEN start AND end) "
                 "ORDER BY start, end, offset ASC;"
-                % (possible_bins, exonstart, exonend - 1, exonend - 1)
+                % (exonstart, exonend - 1, exonend - 1)
             )
 
             rows = result.fetchall()
