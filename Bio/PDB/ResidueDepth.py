@@ -532,7 +532,7 @@ def get_surface(model, MSMS="msms"):
     msms_tmp = tempfile.NamedTemporaryFile(delete=False).name
     MSMS = MSMS + " -probe_radius 1.5 -if %s -of %s > " + msms_tmp
     make_surface = MSMS % (xyz_tmp, surface_tmp)
-    subprocess.call(make_surface, shell=True)
+    subprocess.call(make_surface, shell=True)  # noqa: S602
     face_file = surface_tmp + ".face"
     surface_file = surface_tmp + ".vert"
     if not os.path.isfile(surface_file):
