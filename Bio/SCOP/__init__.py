@@ -396,7 +396,8 @@ class Scop:
 
         cur = self.db_handle.cursor()
         cur.execute(
-            "SELECT " + type + " from cla WHERE " + node.type + "=%s", (node.sunid)
+            "SELECT " + type + " from cla WHERE " + node.type + "=%s",  # noqa: S608
+            (node.sunid),
         )
         result = cur.fetchone()
         if result is not None:
@@ -426,8 +427,9 @@ class Scop:
 
         if type != "px":
             cur.execute(
-                "SELECT DISTINCT des.sunid,des.type,des.sccs,description FROM "
-                "cla,des WHERE cla." + node.type + "=%s AND cla." + type + "=des.sunid",
+                "SELECT DISTINCT des.sunid,des.type,des.sccs,description "  # noqa: S608
+                "FROM cla,des "
+                "WHERE cla." + node.type + "=%s AND cla." + type + "=des.sunid",
                 (node.sunid),
             )
             data = cur.fetchall()
@@ -492,7 +494,7 @@ class Scop:
 
         for p in self._sunidDict.values():
             for c in p.children:
-                cur.execute(f"INSERT INTO hie VALUES ({p.sunid},{c.sunid})")
+                cur.execute("INSERT INTO hie VALUES (?,?)", (p.sunid, c.sunid))
 
     def write_cla_sql(self, handle):
         """Write CLA data to SQL database."""
@@ -839,7 +841,7 @@ class Astral:
         database (which can be created with writeToSQL(...).
         """
         cur = self.db_handle.cursor()
-        cur.execute("SELECT sid FROM astral WHERE " + column + "=1")
+        cur.execute("SELECT sid FROM astral WHERE " + column + "=1")  # noqa: S608
         data = cur.fetchall()
         data = [self.scop.getDomainBySid(x[0]) for x in data]
 
@@ -899,13 +901,18 @@ class Astral:
             cur.execute("ALTER TABLE astral ADD (id" + str(i) + " TINYINT)")
 
             for d in self.domainsClusteredById(i):
-                cur.execute("UPDATE astral SET id" + str(i) + "=1  WHERE sid=%s", d.sid)
+                cur.execute(
+                    "UPDATE astral SET id" + str(i) + "=1  WHERE sid=%s",  # noqa: S608
+                    d.sid,
+                )
 
         for ev in astralEvs:
             cur.execute("ALTER TABLE astral ADD (" + astralEv_to_sql[ev] + " TINYINT)")
 
             for d in self.domainsClusteredByEv(ev):
                 cur.execute(
-                    "UPDATE astral SET " + astralEv_to_sql[ev] + "=1  WHERE sid=%s",
+                    "UPDATE astral SET "  # noqa: S608
+                    + astralEv_to_sql[ev]
+                    + "=1  WHERE sid=%s",
                     d.sid,
                 )

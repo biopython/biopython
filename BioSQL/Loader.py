@@ -540,7 +540,8 @@ class DatabaseLoader:
         # Is this in the database already?  Check the taxon table...
         rows = self.adaptor.execute_and_fetchall(
             "SELECT taxon_id, left_value, right_value FROM taxon"
-            " WHERE ncbi_taxon_id=%s" % ncbi_taxon_id
+            " WHERE ncbi_taxon_id=%s",
+            (ncbi_taxon_id,),
         )
         if rows:
             # we could verify that the Scientific Name etc in the database
