@@ -550,7 +550,8 @@ Aligner_set_frameshift_plus_two_score(Aligner* self, PyObject* value, void* Py_U
     return 0;
 }
 
-static char Aligner_frameshift_plus_two_score__doc__[] = "score for a +2 frame shift";
+PyDoc_STRVAR(Aligner_frameshift_plus_two_score__doc__,
+             "score for a +2 frame shift");
 
 
 static PyObject*
@@ -574,7 +575,8 @@ Aligner_set_frameshift_minus_score(Aligner* self, PyObject* value, void* Py_UNUS
     return 0;
 }
 
-static char Aligner_frameshift_minus_score__doc__[] = "score for a negative frame shift";
+PyDoc_STRVAR(Aligner_frameshift_minus_score__doc__,
+             "score for a negative frame shift");
 
 
 static PyObject*
@@ -598,7 +600,8 @@ Aligner_set_frameshift_plus_score(Aligner* self, PyObject* value, void* Py_UNUSE
     return 0;
 }
 
-static char Aligner_frameshift_plus_score__doc__[] = "score for a positive frame shift";
+PyDoc_STRVAR(Aligner_frameshift_plus_score__doc__,
+             "score for a positive frame shift");
 
 
 static PyObject*
@@ -622,7 +625,8 @@ Aligner_set_frameshift_two_score(Aligner* self, PyObject* value, void* Py_UNUSED
     return 0;
 }
 
-static char Aligner_frameshift_two_score__doc__[] = "score for a -2 or +2 frame shift";
+PyDoc_STRVAR(Aligner_frameshift_two_score__doc__,
+             "score for a -2 or +2 frame shift");
 
 
 static PyObject*
@@ -646,7 +650,8 @@ Aligner_set_frameshift_one_score(Aligner* self, PyObject* value, void* Py_UNUSED
     return 0;
 }
 
-static char Aligner_frameshift_one_score__doc__[] = "score for a -1 or +1 frame shift";
+PyDoc_STRVAR(Aligner_frameshift_one_score__doc__,
+             "score for a -1 or +1 frame shift");
 
 
 static PyObject*
@@ -674,7 +679,8 @@ Aligner_set_frameshift_score(Aligner* self, PyObject* value, void* Py_UNUSED(clo
     return 0;
 }
 
-static char Aligner_frameshift_score__doc__[] = "frame shift score";
+PyDoc_STRVAR(Aligner_frameshift_score__doc__,
+             "frame shift score");
 
 
 static PyGetSetDef Aligner_getset[] = {
