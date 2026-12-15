@@ -28,6 +28,7 @@ Parameters         Holds information from the parameters.
 
 You are now encouraged to use the `Bio.BLAST.parse` function instead.
 """
+
 # XXX finish printable BLAST output
 
 import sys

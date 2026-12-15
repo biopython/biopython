@@ -124,7 +124,7 @@ integer_unpack_i16(Py_buffer *in_view, Py_buffer *out_view)
 }
 
 static PyObject *
-integer_unpack(PyObject *self, PyObject *args)
+integer_unpack(PyObject *Py_UNUSED(self), PyObject *args)
 {
     PyObject *in = NULL;
     PyObject *out = NULL;
@@ -182,15 +182,14 @@ exit:
 
 static PyMethodDef IntegerUnpackMethods[] = {
     {"integer_unpack", integer_unpack, METH_VARARGS, NULL},
-    {NULL, NULL, 0, NULL}
+    {NULL, NULL, 0, NULL}  /* Sentinel */
 };
 
 static struct PyModuleDef moduledef = {
     PyModuleDef_HEAD_INIT,
-    "_bcif_helper",
-    NULL,
-    -1,
-    IntegerUnpackMethods
+    .m_name = "_bcif_helper",
+    .m_size = -1,
+    .m_methods = IntegerUnpackMethods,
 };
 
 PyMODINIT_FUNC

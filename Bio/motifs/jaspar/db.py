@@ -127,7 +127,7 @@ class JASPAR5:
 
         """
         # separate stable ID and version number
-        (base_id, version) = jaspar.split_jaspar_id(id)
+        base_id, version = jaspar.split_jaspar_id(id)
         if not version:
             # if ID contains no version portion, fetch the latest version
             version = self._fetch_latest_version(base_id)
@@ -537,7 +537,7 @@ class JASPAR5:
             if all_versions:
                 for id in matrix_id:
                     # ignore version here, this is a stupidity filter
-                    (base_id, version) = jaspar.split_jaspar_id(id)
+                    base_id, version = jaspar.split_jaspar_id(id)
                     cur.execute("select ID from MATRIX where BASE_ID = %s", (base_id,))
 
                     rows = cur.fetchall()
@@ -546,7 +546,7 @@ class JASPAR5:
             else:
                 # only the latest version, or the requested version
                 for id in matrix_id:
-                    (base_id, version) = jaspar.split_jaspar_id(id)
+                    base_id, version = jaspar.split_jaspar_id(id)
 
                     if not version:
                         version = self._fetch_latest_version(base_id)

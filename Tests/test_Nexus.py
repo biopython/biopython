@@ -1316,21 +1316,20 @@ Root:  16
 
 class TestSelf(unittest.TestCase):
     def test_repeated_names_no_taxa(self):
-        handle = StringIO(
-            """#NEXUS
-        [TITLE: NoName]
-        begin data;
-        dimensions ntax=4 nchar=50;
-        format interleave datatype=protein   gap=- symbols="FSTNKEYVQMCLAWPHDRIG";
-        matrix
-        CYS1_DICDI          -----MKVIL LFVLAVFTVF VSS------- --------RG IPPEEQ----
-        ALEU_HORVU          MAHARVLLLA LAVLATAAVA VASSSSFADS NPIRPVTDRA ASTLESAVLG
-        CATH_HUMAN          ------MWAT LPLLCAGAWL LGV------- -PVCGAAELS VNSLEK----
-        CYS1_DICDI          -----MKVIL LFVLAVFTVF VSS------- --------RG IPPEEQ---X
-        ;
-        end;
-        """
-        )
+        handle = StringIO("""\
+#NEXUS
+[TITLE: NoName]
+begin data;
+dimensions ntax=4 nchar=50;
+format interleave datatype=protein   gap=- symbols="FSTNKEYVQMCLAWPHDRIG";
+matrix
+CYS1_DICDI          -----MKVIL LFVLAVFTVF VSS------- --------RG IPPEEQ----
+ALEU_HORVU          MAHARVLLLA LAVLATAAVA VASSSSFADS NPIRPVTDRA ASTLESAVLG
+CATH_HUMAN          ------MWAT LPLLCAGAWL LGV------- -PVCGAAELS VNSLEK----
+CYS1_DICDI          -----MKVIL LFVLAVFTVF VSS------- --------RG IPPEEQ---X
+;
+end;
+""")
         alignments = AlignmentIterator(handle)
         alignment = next(alignments)
         self.assertEqual(alignment.shape, (4, 50))
@@ -1362,21 +1361,20 @@ CYS1_DICD         0 -----MKVILLFVLAVFTVFVSS---------------RGIPPEEQ---X 27
         self.assertRaises(StopIteration, next, alignments)
 
     def test_repeated_names_no_taxa_msa(self):
-        handle = StringIO(
-            """#NEXUS
-        [TITLE: NoName]
-        begin data;
-        dimensions ntax=4 nchar=50;
-        format interleave datatype=protein   gap=- symbols="FSTNKEYVQMCLAWPHDRIG";
-        matrix
-        CYS1_DICDI          -----MKVIL LFVLAVFTVF VSS------- --------RG IPPEEQ----
-        ALEU_HORVU          MAHARVLLLA LAVLATAAVA VASSSSFADS NPIRPVTDRA ASTLESAVLG
-        CATH_HUMAN          ------MWAT LPLLCAGAWL LGV------- -PVCGAAELS VNSLEK----
-        CYS1_DICDI          -----MKVIL LFVLAVFTVF VSS------- --------RG IPPEEQ---X
-        ;
-        end;
-        """
-        )
+        handle = StringIO("""\
+#NEXUS
+[TITLE: NoName]
+begin data;
+dimensions ntax=4 nchar=50;
+format interleave datatype=protein   gap=- symbols="FSTNKEYVQMCLAWPHDRIG";
+matrix
+CYS1_DICDI          -----MKVIL LFVLAVFTVF VSS------- --------RG IPPEEQ----
+ALEU_HORVU          MAHARVLLLA LAVLATAAVA VASSSSFADS NPIRPVTDRA ASTLESAVLG
+CATH_HUMAN          ------MWAT LPLLCAGAWL LGV------- -PVCGAAELS VNSLEK----
+CYS1_DICDI          -----MKVIL LFVLAVFTVF VSS------- --------RG IPPEEQ---X
+;
+end;
+""")
         alignments = NexusIterator(handle)
         alignment = next(alignments)
         self.assertEqual(len(alignment), 4)
@@ -1418,8 +1416,8 @@ MAHARVLLLALAVLATAAVAVASSSSFADSNPIRPVTDRAASTLESAVLG ALEU_HORVU
         self.assertRaises(StopIteration, next, alignments)
 
     def test_repeated_names_with_taxa(self):
-        handle = StringIO(
-            """#NEXUS
+        handle = StringIO("""\
+        #NEXUS
         [TITLE: NoName]
         begin taxa
         CYS1_DICDI
@@ -1437,8 +1435,7 @@ MAHARVLLLALAVLATAAVAVASSSSFADSNPIRPVTDRAASTLESAVLG ALEU_HORVU
         CYS1_DICDI          -----MKVIL LFVLAVFTVF VSS------- --------RG IPPEEQ---X
         ;
         end;
-        """
-        )
+        """)
         alignments = AlignmentIterator(handle)
         alignment = next(alignments)
         self.assertEqual(len(alignment), 4)
@@ -1470,27 +1467,26 @@ CYS1_DICD         0 -----MKVILLFVLAVFTVFVSS---------------RGIPPEEQ---X 27
         self.assertRaises(StopIteration, next, alignments)
 
     def test_repeated_names_with_taxa_msa(self):
-        handle = StringIO(
-            """#NEXUS
-        [TITLE: NoName]
-        begin taxa
-        CYS1_DICDI
-        ALEU_HORVU
-        CATH_HUMAN
-        CYS1_DICDI;
-        end;
-        begin data;
-        dimensions ntax=4 nchar=50;
-        format interleave datatype=protein   gap=- symbols="FSTNKEYVQMCLAWPHDRIG";
-        matrix
-        CYS1_DICDI          -----MKVIL LFVLAVFTVF VSS------- --------RG IPPEEQ----
-        ALEU_HORVU          MAHARVLLLA LAVLATAAVA VASSSSFADS NPIRPVTDRA ASTLESAVLG
-        CATH_HUMAN          ------MWAT LPLLCAGAWL LGV------- -PVCGAAELS VNSLEK----
-        CYS1_DICDI          -----MKVIL LFVLAVFTVF VSS------- --------RG IPPEEQ---X
-        ;
-        end;
-        """
-        )
+        handle = StringIO("""\
+#NEXUS
+[TITLE: NoName]
+begin taxa
+CYS1_DICDI
+ALEU_HORVU
+CATH_HUMAN
+CYS1_DICDI;
+end;
+begin data;
+dimensions ntax=4 nchar=50;
+format interleave datatype=protein   gap=- symbols="FSTNKEYVQMCLAWPHDRIG";
+matrix
+CYS1_DICDI          -----MKVIL LFVLAVFTVF VSS------- --------RG IPPEEQ----
+ALEU_HORVU          MAHARVLLLA LAVLATAAVA VASSSSFADS NPIRPVTDRA ASTLESAVLG
+CATH_HUMAN          ------MWAT LPLLCAGAWL LGV------- -PVCGAAELS VNSLEK----
+CYS1_DICDI          -----MKVIL LFVLAVFTVF VSS------- --------RG IPPEEQ---X
+;
+end;
+""")
         alignments = NexusIterator(handle)
         alignment = next(alignments)
         self.assertEqual(len(alignment), 4)

@@ -949,7 +949,7 @@ class MultipleSeqAlignment:
                         continue
                     if residue2 == "-":
                         continue
-                    m[(residue1, residue2)] += weight1 * weight2
+                    m[residue1, residue2] += weight1 * weight2
 
         m += m.transpose()
         m /= 2.0

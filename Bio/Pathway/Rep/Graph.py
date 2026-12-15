@@ -36,7 +36,7 @@ class Graph:
         s = "<Graph: "
         for key in sorted(self._adjacency_list):
             values = sorted(
-                (x, self._edge_map[(key, x)]) for x in list(self._adjacency_list[key])
+                (x, self._edge_map[key, x]) for x in list(self._adjacency_list[key])
             )
             s += f"({key!r}: {','.join(repr(v) for v in values)})"
         return s + ">"
@@ -75,15 +75,14 @@ class Graph:
         if label not in self._label_map:
             self._label_map[label] = set()
         self._label_map[label].add((source, to))
-        self._edge_map[(source, to)] = label
+        self._edge_map[source, to] = label
 
     def child_edges(self, parent):
         """Return a list of (child, label) pairs for parent."""
         if parent not in self._adjacency_list:
             raise ValueError("Unknown <parent> node: " + str(parent))
         return [
-            (x, self._edge_map[(parent, x)])
-            for x in sorted(self._adjacency_list[parent])
+            (x, self._edge_map[parent, x]) for x in sorted(self._adjacency_list[parent])
         ]
 
     def children(self, parent):
@@ -112,7 +111,7 @@ class Graph:
         for parent, children in self._adjacency_list.items():
             for x in children:
                 if x == child:
-                    parents.append((parent, self._edge_map[(parent, child)]))
+                    parents.append((parent, self._edge_map[parent, child]))
         return sorted(parents)
 
     def parents(self, child):

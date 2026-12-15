@@ -6,6 +6,7 @@
 # package.
 
 """Bio.SearchIO parser for BLAST+ XML output formats."""
+
 # for more info: http://www.ncbi.nlm.nih.gov/dtd/NCBI_BlastOutput.mod.dtd
 
 import re

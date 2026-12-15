@@ -376,7 +376,7 @@ exit:
 static char TwoBit_convert__doc__[] = "convert twoBit data to the DNA sequence, apply blocks of N's (representing unknown sequences) and masked (lower case) blocks, and return the sequence as a bytes object";
 
 static PyObject*
-TwoBit_convert(PyObject* self, PyObject* args, PyObject* keywords)
+TwoBit_convert(PyObject* Py_UNUSED(self), PyObject* args, PyObject* keywords)
 {
     const unsigned char *data;
     Py_ssize_t start;
@@ -459,20 +459,16 @@ static struct PyMethodDef _twoBitIO_methods[] = {
      METH_VARARGS | METH_KEYWORDS,
      TwoBit_convert__doc__
     },
-    {NULL, NULL, 0, NULL} /* sentinel */
+    {NULL, NULL, 0, NULL}  /* Sentinel */
 };
 
 
 static struct PyModuleDef moduledef = {
     PyModuleDef_HEAD_INIT,
-    "_twoBitIO",
-    "Parser for DNA sequence data in 2bit format",
-    -1,
-    _twoBitIO_methods,
-    NULL,
-    NULL,
-    NULL,
-    NULL
+    .m_name = "_twoBitIO",
+    .m_doc = "Parser for DNA sequence data in 2bit format",
+    .m_size = -1,
+    .m_methods = _twoBitIO_methods,
 };
 
 PyObject *

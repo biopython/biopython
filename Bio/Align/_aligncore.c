@@ -117,7 +117,7 @@ PyDoc_STRVAR(
     "   of the Alignment object.");
 
 static PyObject*
-Parser_feed(Parser* self, PyObject* args, PyObject *kwds)
+Parser_feed(Parser* self, PyObject* args, PyObject *Py_UNUSED(kwds))
 {
     PyObject* line = NULL;
     PyObject* sequence;
@@ -340,7 +340,7 @@ PyDoc_STRVAR(
 );
 
 static PyObject*
-Parser_get_shape(Parser* self, void* closure)
+Parser_get_shape(Parser* self, void* Py_UNUSED(closure))
 {
     Py_ssize_t i;
     Py_ssize_t index;
@@ -381,12 +381,11 @@ Parser_get_shape(Parser* self, void* closure)
 }
 
 static PyGetSetDef Parser_getset[] = {
-    {"shape", (getter)Parser_get_shape,
-     NULL,
-     Parser_shape__doc__,
-     NULL,
+    {"shape",
+     .get = (getter)Parser_get_shape,
+     .doc = Parser_shape__doc__,
     },
-    {NULL, NULL, 0, NULL}  /* Sentinel */
+    {NULL, NULL, NULL, NULL, NULL}  /* Sentinel */
 };
 
 static PyMethodDef Parser_methods[] = {

@@ -93,7 +93,7 @@ class _AbstractHSExposure(AbstractPropertyMap):
                 res_id = r2.get_id()
                 chain_id = r2.get_parent().get_id()
                 # Fill the 3 data structures
-                hse_map[(chain_id, res_id)] = (hse_u, hse_d, angle)
+                hse_map[chain_id, res_id] = (hse_u, hse_d, angle)
                 hse_list.append((r2, (hse_u, hse_d, angle)))
                 hse_keys.append((chain_id, res_id))
                 # Add to xtra
@@ -319,7 +319,7 @@ class ExposureCN(AbstractPropertyMap):
                 res_id = r1.get_id()
                 chain_id = r1.get_parent().get_id()
                 # Fill the 3 data structures
-                fs_map[(chain_id, res_id)] = fs
+                fs_map[chain_id, res_id] = fs
                 fs_list.append((r1, fs))
                 fs_keys.append((chain_id, res_id))
                 # Add to xtra

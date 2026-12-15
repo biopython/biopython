@@ -1112,7 +1112,12 @@ class TestsConverter(SeqIOConverterTestBaseClass, QualityIOTestBaseClass):
                     continue
                 if (
                     in_format
-                    in ["fastq", "fastq-sanger", "fastq-solexa", "fastq-illumina"]
+                    in [
+                        "fastq",
+                        "fastq-sanger",
+                        "fastq-solexa",
+                        "fastq-illumina",
+                    ]
                     and out_format in ["fasta", "tab"]
                     and filename.startswith("Quality/error_qual_")
                 ):
