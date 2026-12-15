@@ -179,7 +179,7 @@ PathGenerator_needlemanwunsch_length(PathGenerator* self)
     Py_ssize_t count = MEMORY_ERROR;
     Py_ssize_t temp;
     Py_ssize_t* counts;
-    counts = PyMem_Malloc((nB+1)*sizeof(Py_ssize_t));
+    counts = PyMem_New(Py_ssize_t, (nB+1));
     if (!counts) goto exit;
     counts[0] = 1;
     for (j = 1; j <= nB; j++) {
@@ -223,7 +223,7 @@ PathGenerator_smithwaterman_length(PathGenerator* self)
     Py_ssize_t total = 0;
     Py_ssize_t temp;
     Py_ssize_t* counts;
-    counts = PyMem_Malloc((nB+1)*sizeof(Py_ssize_t));
+    counts = PyMem_New(Py_ssize_t, (nB+1));
     if (!counts) goto exit;
     counts[0] = 1;
     for (j = 1; j <= nB; j++) counts[j] = 1;
@@ -266,11 +266,11 @@ PathGenerator_gotoh_global_length(PathGenerator* self)
     Py_ssize_t* M_counts = NULL;
     Py_ssize_t* Ix_counts = NULL;
     Py_ssize_t* Iy_counts = NULL;
-    M_counts = PyMem_Malloc((nB+1)*sizeof(Py_ssize_t));
+    M_counts = PyMem_New(Py_ssize_t, (nB+1));
     if (!M_counts) goto exit;
-    Ix_counts = PyMem_Malloc((nB+1)*sizeof(Py_ssize_t));
+    Ix_counts = PyMem_New(Py_ssize_t, (nB+1));
     if (!Ix_counts) goto exit;
-    Iy_counts = PyMem_Malloc((nB+1)*sizeof(Py_ssize_t));
+    Iy_counts = PyMem_New(Py_ssize_t, (nB+1));
     if (!Iy_counts) goto exit;
     M_counts[0] = 1;
     Ix_counts[0] = 0;
@@ -341,11 +341,11 @@ PathGenerator_gotoh_local_length(PathGenerator* self)
     Py_ssize_t* M_counts = NULL;
     Py_ssize_t* Ix_counts = NULL;
     Py_ssize_t* Iy_counts = NULL;
-    M_counts = PyMem_Malloc((nB+1)*sizeof(Py_ssize_t));
+    M_counts = PyMem_New(Py_ssize_t, (nB+1));
     if (!M_counts) goto exit;
-    Ix_counts = PyMem_Malloc((nB+1)*sizeof(Py_ssize_t));
+    Ix_counts = PyMem_New(Py_ssize_t, (nB+1));
     if (!Ix_counts) goto exit;
-    Iy_counts = PyMem_Malloc((nB+1)*sizeof(Py_ssize_t));
+    Iy_counts = PyMem_New(Py_ssize_t, (nB+1));
     if (!Iy_counts) goto exit;
     M_counts[0] = 1;
     Ix_counts[0] = 0;
@@ -413,18 +413,18 @@ PathGenerator_waterman_smith_beyer_global_length(PathGenerator* self)
     Py_ssize_t** M_count = NULL;
     Py_ssize_t** Ix_count = NULL;
     Py_ssize_t** Iy_count = NULL;
-    M_count = PyMem_Malloc((nA+1)*sizeof(Py_ssize_t*));
+    M_count = PyMem_New(Py_ssize_t*, (nA+1));
     if (!M_count) goto exit;
-    Ix_count = PyMem_Malloc((nA+1)*sizeof(Py_ssize_t*));
+    Ix_count = PyMem_New(Py_ssize_t*, (nA+1));
     if (!Ix_count) goto exit;
-    Iy_count = PyMem_Malloc((nA+1)*sizeof(Py_ssize_t*));
+    Iy_count = PyMem_New(Py_ssize_t*, (nA+1));
     if (!Iy_count) goto exit;
     for (i = 0; i <= nA; i++) {
-        M_count[i] = PyMem_Malloc((nB+1)*sizeof(Py_ssize_t));
+        M_count[i] = PyMem_New(Py_ssize_t, (nB+1));
         if (!M_count[i]) goto exit;
-        Ix_count[i] = PyMem_Malloc((nB+1)*sizeof(Py_ssize_t));
+        Ix_count[i] = PyMem_New(Py_ssize_t, (nB+1));
         if (!Ix_count[i]) goto exit;
-        Iy_count[i] = PyMem_Malloc((nB+1)*sizeof(Py_ssize_t));
+        Iy_count[i] = PyMem_New(Py_ssize_t, (nB+1));
         if (!Iy_count[i]) goto exit;
     }
     for (i = 0; i <= nA; i++) {
@@ -524,18 +524,18 @@ PathGenerator_waterman_smith_beyer_local_length(PathGenerator* self)
     Py_ssize_t** M_count = NULL;
     Py_ssize_t** Ix_count = NULL;
     Py_ssize_t** Iy_count = NULL;
-    M_count = PyMem_Malloc((nA+1)*sizeof(Py_ssize_t*));
+    M_count = PyMem_New(Py_ssize_t*, (nA+1));
     if (!M_count) goto exit;
-    Ix_count = PyMem_Malloc((nA+1)*sizeof(Py_ssize_t*));
+    Ix_count = PyMem_New(Py_ssize_t*, (nA+1));
     if (!Ix_count) goto exit;
-    Iy_count = PyMem_Malloc((nA+1)*sizeof(Py_ssize_t*));
+    Iy_count = PyMem_New(Py_ssize_t*, (nA+1));
     if (!Iy_count) goto exit;
     for (i = 0; i <= nA; i++) {
-        M_count[i] = PyMem_Malloc((nB+1)*sizeof(Py_ssize_t));
+        M_count[i] = PyMem_New(Py_ssize_t, (nB+1));
         if (!M_count[i]) goto exit;
-        Ix_count[i] = PyMem_Malloc((nB+1)*sizeof(Py_ssize_t));
+        Ix_count[i] = PyMem_New(Py_ssize_t, (nB+1));
         if (!Ix_count[i]) goto exit;
-        Iy_count[i] = PyMem_Malloc((nB+1)*sizeof(Py_ssize_t));
+        Iy_count[i] = PyMem_New(Py_ssize_t, (nB+1));
         if (!Iy_count[i]) goto exit;
     }
     for (i = 0; i <= nA; i++) {
@@ -4637,7 +4637,7 @@ static struct fogsaa_queue_node fogsaa_queue_pop(struct fogsaa_queue *queue) {
     } \
 \
     /* Needleman-Wunsch algorithm */ \
-    row = PyMem_Malloc((nB+1)*sizeof(double)); \
+    row = PyMem_New(double, (nB+1)); \
     if (!row) return PyErr_NoMemory(); \
 \
     /* The top row of the score matrix is a special case, \
@@ -4696,7 +4696,7 @@ static struct fogsaa_queue_node fogsaa_queue_pop(struct fogsaa_queue *queue) {
     double maximum = 0; \
 \
     /* Smith-Waterman algorithm */ \
-    row = PyMem_Malloc((nB+1)*sizeof(double)); \
+    row = PyMem_New(double, (nB+1)); \
     if (!row) return PyErr_NoMemory(); \
 \
     /* The top row of the score matrix is a special case, \
@@ -4773,7 +4773,7 @@ static struct fogsaa_queue_node fogsaa_queue_pop(struct fogsaa_queue *queue) {
     /* Needleman-Wunsch algorithm */ \
     paths = PathGenerator_create_NWSW(nA, nB, Global, strand); \
     if (!paths) return NULL; \
-    row = PyMem_Malloc((nB+1)*sizeof(double)); \
+    row = PyMem_New(double, (nB+1)); \
     if (!row) { \
         Py_DECREF(paths); \
         return PyErr_NoMemory(); \
@@ -4827,7 +4827,7 @@ static struct fogsaa_queue_node fogsaa_queue_pop(struct fogsaa_queue *queue) {
     /* Smith-Waterman algorithm */ \
     paths = PathGenerator_create_NWSW(nA, nB, Local, strand); \
     if (!paths) return NULL; \
-    row = PyMem_Malloc((nB+1)*sizeof(double)); \
+    row = PyMem_New(double, (nB+1)); \
     if (!row) { \
         Py_DECREF(paths); \
         return PyErr_NoMemory(); \
@@ -4942,11 +4942,11 @@ static struct fogsaa_queue_node fogsaa_queue_pop(struct fogsaa_queue *queue) {
     } \
 \
     /* Gotoh algorithm with three states */ \
-    M_row = PyMem_Malloc((nB+1)*sizeof(double)); \
+    M_row = PyMem_New(double, (nB+1)); \
     if (!M_row) goto exit; \
-    Ix_row = PyMem_Malloc((nB+1)*sizeof(double)); \
+    Ix_row = PyMem_New(double, (nB+1)); \
     if (!Ix_row) goto exit; \
-    Iy_row = PyMem_Malloc((nB+1)*sizeof(double)); \
+    Iy_row = PyMem_New(double, (nB+1)); \
     if (!Iy_row) goto exit; \
 \
     /* The top row of the score matrix is a special case, \
@@ -5079,11 +5079,11 @@ exit: \
     double maximum = 0.0; \
 \
     /* Gotoh algorithm with three states */ \
-    M_row = PyMem_Malloc((nB+1)*sizeof(double)); \
+    M_row = PyMem_New(double, (nB+1)); \
     if (!M_row) goto exit; \
-    Ix_row = PyMem_Malloc((nB+1)*sizeof(double)); \
+    Ix_row = PyMem_New(double, (nB+1)); \
     if (!Ix_row) goto exit; \
-    Iy_row = PyMem_Malloc((nB+1)*sizeof(double)); \
+    Iy_row = PyMem_New(double, (nB+1)); \
     if (!Iy_row) goto exit; \
  \
     /* The top row of the score matrix is a special case, \
@@ -5229,11 +5229,11 @@ exit: \
     /* Gotoh algorithm with three states */ \
     paths = PathGenerator_create_Gotoh(nA, nB, Global, strand); \
     if (!paths) return NULL; \
-    M_row = PyMem_Malloc((nB+1)*sizeof(double)); \
+    M_row = PyMem_New(double, (nB+1)); \
     if (!M_row) goto exit; \
-    Ix_row = PyMem_Malloc((nB+1)*sizeof(double)); \
+    Ix_row = PyMem_New(double, (nB+1)); \
     if (!Ix_row) goto exit; \
-    Iy_row = PyMem_Malloc((nB+1)*sizeof(double)); \
+    Iy_row = PyMem_New(double, (nB+1)); \
     if (!Iy_row) goto exit; \
     M = paths->M; \
     gaps = paths->gaps.gotoh; \
@@ -5379,11 +5379,11 @@ exit: \
     if (!paths) return NULL; \
     M = paths->M; \
     gaps = paths->gaps.gotoh; \
-    M_row = PyMem_Malloc((nB+1)*sizeof(double)); \
+    M_row = PyMem_New(double, (nB+1)); \
     if (!M_row) goto exit; \
-    Ix_row = PyMem_Malloc((nB+1)*sizeof(double)); \
+    Ix_row = PyMem_New(double, (nB+1)); \
     if (!Ix_row) goto exit; \
-    Iy_row = PyMem_Malloc((nB+1)*sizeof(double)); \
+    Iy_row = PyMem_New(double, (nB+1)); \
     if (!Iy_row) goto exit; \
     M_row[0] = 0; \
     Ix_row[0] = -DBL_MAX; \
@@ -5552,18 +5552,18 @@ exit: \
     PyObject* result = NULL; \
 \
     /* Waterman-Smith-Beyer algorithm */ \
-    M = PyMem_Malloc((nA+1)*sizeof(double*)); \
+    M = PyMem_New(double*, (nA+1)); \
     if (!M) goto exit; \
-    Ix = PyMem_Malloc((nA+1)*sizeof(double*)); \
+    Ix = PyMem_New(double*, (nA+1)); \
     if (!Ix) goto exit; \
-    Iy = PyMem_Malloc((nA+1)*sizeof(double*)); \
+    Iy = PyMem_New(double*, (nA+1)); \
     if (!Iy) goto exit; \
     for (i = 0; i <= nA; i++) { \
-        M[i] = PyMem_Malloc((nB+1)*sizeof(double)); \
+        M[i] = PyMem_New(double, (nB+1)); \
         if (!M[i]) goto exit; \
-        Ix[i] = PyMem_Malloc((nB+1)*sizeof(double)); \
+        Ix[i] = PyMem_New(double, (nB+1)); \
         if (!Ix[i]) goto exit; \
-        Iy[i] = PyMem_Malloc((nB+1)*sizeof(double)); \
+        Iy[i] = PyMem_New(double, (nB+1)); \
         if (!Iy[i]) goto exit; \
     } \
 
@@ -5726,18 +5726,18 @@ exit: \
     if (!paths) return NULL; \
     M = paths->M; \
     gaps = paths->gaps.waterman_smith_beyer; \
-    M_row = PyMem_Malloc((nA+1)*sizeof(double*)); \
+    M_row = PyMem_New(double*, (nA+1)); \
     if (!M_row) goto exit; \
-    Ix_row = PyMem_Malloc((nA+1)*sizeof(double*)); \
+    Ix_row = PyMem_New(double*, (nA+1)); \
     if (!Ix_row) goto exit; \
-    Iy_row = PyMem_Malloc((nA+1)*sizeof(double*)); \
+    Iy_row = PyMem_New(double*, (nA+1)); \
     if (!Iy_row) goto exit; \
     for (i = 0; i <= nA; i++) { \
-        M_row[i] = PyMem_Malloc((nB+1)*sizeof(double)); \
+        M_row[i] = PyMem_New(double, (nB+1)); \
         if (!M_row[i]) goto exit; \
-        Ix_row[i] = PyMem_Malloc((nB+1)*sizeof(double)); \
+        Ix_row[i] = PyMem_New(double, (nB+1)); \
         if (!Ix_row[i]) goto exit; \
-        Iy_row[i] = PyMem_Malloc((nB+1)*sizeof(double)); \
+        Iy_row[i] = PyMem_New(double, (nB+1)); \
         if (!Iy_row[i]) goto exit; \
     } \
 
@@ -5765,10 +5765,10 @@ exit: \
         for (j = 1; j <= nB; j++) { \
             kB = sB[j-1]; \
             SELECT_TRACE_WATERMAN_SMITH_BEYER_GLOBAL_ALIGN((align_score)); \
-            gapM = PyMem_Malloc((i+1)*sizeof(int)); \
+            gapM = PyMem_New(int, (i+1)); \
             if (!gapM) goto exit; \
             gaps[i][j].MIx = gapM; \
-            gapXY = PyMem_Malloc((i+1)*sizeof(int)); \
+            gapXY = PyMem_New(int, (i+1)); \
             if (!gapXY) goto exit; \
             gaps[i][j].IyIx = gapXY; \
             nm = 0; \
@@ -5789,10 +5789,10 @@ exit: \
             gapXY[ng] = 0; \
             gaps[i][j].IyIx = gapXY; \
             Ix_row[i][j] = score; \
-            gapM = PyMem_Malloc((j+1)*sizeof(int)); \
+            gapM = PyMem_New(int, (j+1)); \
             if (!gapM) goto exit; \
             gaps[i][j].MIy = gapM; \
-            gapXY = PyMem_Malloc((j+1)*sizeof(int)); \
+            gapXY = PyMem_New(int, (j+1)); \
             if (!gapXY) goto exit; \
             gaps[i][j].IxIy = gapXY; \
             nm = 0; \
@@ -5885,10 +5885,10 @@ exit: \
                 Iy_row[i][j] = score; \
                 continue; \
             } \
-            gapM = PyMem_Malloc((i+1)*sizeof(int)); \
+            gapM = PyMem_New(int, (i+1)); \
             if (!gapM) goto exit; \
             gaps[i][j].MIx = gapM; \
-            gapXY = PyMem_Malloc((i+1)*sizeof(int)); \
+            gapXY = PyMem_New(int, (i+1)); \
             if (!gapXY) goto exit; \
             gaps[i][j].IyIx = gapXY; \
             score = -DBL_MAX; \
@@ -5916,10 +5916,10 @@ exit: \
             if (!gapXY) goto exit; \
             gaps[i][j].IyIx = gapXY; \
             gapXY[ng] = 0; \
-            gapM = PyMem_Malloc((j+1)*sizeof(int)); \
+            gapM = PyMem_New(int, (j+1)); \
             if (!gapM) goto exit; \
             gaps[i][j].MIy = gapM; \
-            gapXY = PyMem_Malloc((j+1)*sizeof(int)); \
+            gapXY = PyMem_New(int, (j+1)); \
             if (!gapXY) goto exit; \
             gaps[i][j].IxIy = gapXY; \
             nm = 0; \
@@ -6478,7 +6478,7 @@ PathGenerator_create_NWSW(int nA, int nB, Mode mode, unsigned char strand)
     paths->length = 0;
     paths->strand = strand;
 
-    M = PyMem_Malloc((nA+1)*sizeof(Trace*));
+    M = PyMem_New(Trace*, (nA+1));
     paths->M = M;
     if (!M) goto exit;
     switch (mode) {
@@ -6489,7 +6489,7 @@ PathGenerator_create_NWSW(int nA, int nB, Mode mode, unsigned char strand)
             return NULL;
     }
     for (i = 0; i <= nA; i++) {
-        M[i] = PyMem_Malloc((nB+1)*sizeof(Trace));
+        M[i] = PyMem_New(Trace, (nB+1));
         if (!M[i]) goto exit;
         M[i][0].trace = trace;
     }
@@ -6537,19 +6537,19 @@ PathGenerator_create_Gotoh(int nA, int nB, Mode mode, unsigned char strand)
     paths->length = 0;
     paths->strand = strand;
 
-    M = PyMem_Malloc((nA+1)*sizeof(Trace*));
+    M = PyMem_New(Trace*, (nA+1));
     if (!M) goto exit;
     paths->M = M;
     for (i = 0; i <= nA; i++) {
-        M[i] = PyMem_Malloc((nB+1)*sizeof(Trace));
+        M[i] = PyMem_New(Trace, (nB+1));
         if (!M[i]) goto exit;
         M[i][0].trace = trace;
     }
-    gaps = PyMem_Malloc((nA+1)*sizeof(TraceGapsGotoh*));
+    gaps = PyMem_New(TraceGapsGotoh*, (nA+1));
     if (!gaps) goto exit;
     paths->gaps.gotoh = gaps;
     for (i = 0; i <= nA; i++) {
-        gaps[i] = PyMem_Malloc((nB+1)*sizeof(TraceGapsGotoh));
+        gaps[i] = PyMem_New(TraceGapsGotoh, (nB+1));
         if (!gaps[i]) goto exit;
     }
 
@@ -6611,19 +6611,19 @@ PathGenerator_create_WSB(int nA, int nB, Mode mode, unsigned char strand)
     paths->length = 0;
     paths->strand = strand;
 
-    M = PyMem_Malloc((nA+1)*sizeof(Trace*));
+    M = PyMem_New(Trace*, (nA+1));
     if (!M) goto exit;
     paths->M = M;
     for (i = 0; i <= nA; i++) {
-        M[i] = PyMem_Malloc((nB+1)*sizeof(Trace));
+        M[i] = PyMem_New(Trace, (nB+1));
         if (!M[i]) goto exit;
     }
-    gaps = PyMem_Malloc((nA+1)*sizeof(TraceGapsWatermanSmithBeyer*));
+    gaps = PyMem_New(TraceGapsWatermanSmithBeyer*, (nA+1));
     if (!gaps) goto exit;
     paths->gaps.waterman_smith_beyer = gaps;
     for (i = 0; i <= nA; i++) gaps[i] = NULL;
     for (i = 0; i <= nA; i++) {
-        gaps[i] = PyMem_Malloc((nB+1)*sizeof(TraceGapsWatermanSmithBeyer));
+        gaps[i] = PyMem_New(TraceGapsWatermanSmithBeyer, (nB+1));
         if (!gaps[i]) goto exit;
         for (j = 0; j <= nB; j++) {
             gaps[i][j].MIx = NULL;
@@ -6635,12 +6635,12 @@ PathGenerator_create_WSB(int nA, int nB, Mode mode, unsigned char strand)
         switch (mode) {
             case Global:
                 M[i][0].trace = 0;
-                trace = PyMem_Malloc(2*sizeof(int));
+                trace = PyMem_New(int, 2);
                 if (!trace) goto exit;
                 gaps[i][0].MIx = trace;
                 trace[0] = i;
                 trace[1] = 0;
-                trace = PyMem_Malloc(sizeof(int));
+                trace = PyMem_New(int, 1);
                 if (!trace) goto exit;
                 gaps[i][0].IyIx = trace;
                 trace[0] = 0;
@@ -6657,12 +6657,12 @@ PathGenerator_create_WSB(int nA, int nB, Mode mode, unsigned char strand)
         switch (mode) {
             case Global:
                 M[0][i].trace = 0;
-                trace = PyMem_Malloc(2*sizeof(int));
+                trace = PyMem_New(int, 2);
                 if (!trace) goto exit;
                 gaps[0][i].MIy = trace;
                 trace[0] = i;
                 trace[1] = 0;
-                trace = PyMem_Malloc(sizeof(int));
+                trace = PyMem_New(int, 1);
                 if (!trace) goto exit;
                 gaps[0][i].IxIy = trace;
                 trace[0] = 0;
@@ -6705,11 +6705,11 @@ PathGenerator_create_FOGSAA(int nA, int nB, unsigned char strand)
     paths->length = 0;
     paths->strand = strand;
 
-    M = PyMem_Malloc((nA+1)*sizeof(Trace*));
+    M = PyMem_New(Trace*, (nA+1));
     paths->M = M;
     if (!M) goto exit;
     for (i = 0; i <= nA; i++) {
-        M[i] = PyMem_Malloc((nB+1)*sizeof(Trace));
+        M[i] = PyMem_New(Trace, (nB+1));
         if (!M[i]) goto exit;
     }
     M[0][0].path = 0;
