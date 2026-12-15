@@ -31,7 +31,12 @@ from Bio.PDB.PDBIO import PDBIO
 
 
 def run_naccess(
-    model, pdb_file, probe_size=None, z_slice=None, naccess="naccess", temp_path="/tmp/"
+    model,
+    pdb_file,
+    probe_size=None,
+    z_slice=None,
+    naccess="naccess",
+    temp_path="/tmp/",  # noqa: S108
 ):
     """Run naccess for a pdb file."""
     # make temp directory;
@@ -133,7 +138,11 @@ class NACCESS(AbstractResiduePropertyMap):
     """Define NACCESS class for residue properties map."""
 
     def __init__(
-        self, model, pdb_file=None, naccess_binary="naccess", tmp_directory="/tmp"
+        self,
+        model,
+        pdb_file=None,
+        naccess_binary="naccess",
+        tmp_directory="/tmp",  # noqa: S108
     ):
         """Initialize the class."""
         res_data, atm_data = run_naccess(
@@ -167,7 +176,11 @@ class NACCESS_atomic(AbstractAtomPropertyMap):
     """Define NACCESS atomic class for atom properties map."""
 
     def __init__(
-        self, model, pdb_file=None, naccess_binary="naccess", tmp_directory="/tmp"
+        self,
+        model,
+        pdb_file=None,
+        naccess_binary="naccess",
+        tmp_directory="/tmp",  # noqa: S108
     ):
         """Initialize the class."""
         res_data, atm_data = run_naccess(
