@@ -128,6 +128,7 @@ integer_unpack(PyObject *Py_UNUSED(self), PyObject *args)
 {
     PyObject *in = NULL;
     PyObject *out = NULL;
+    PyObject *result = NULL;
 
     if (!PyArg_ParseTuple(args, "OO", &in, &out)) {
         return NULL;
@@ -171,13 +172,15 @@ integer_unpack(PyObject *Py_UNUSED(self), PyObject *args)
         PyErr_Format(PyExc_ValueError,
             "Unexpected buffer format: %s",
             in_view.format);
+        goto exit;
     }
+    result = Py_None;
+    Py_INCREF(Py_None);
 
 exit:
     PyBuffer_Release(&in_view);
     PyBuffer_Release(&out_view);
-    Py_INCREF(Py_None);
-    return Py_None;
+    return result;
 }
 
 static PyMethodDef IntegerUnpackMethods[] = {
