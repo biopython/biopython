@@ -30,9 +30,13 @@ except ImportError:
 
 
 from Bio.PDB import PDBParser
+from unittest import mock
+
 from Bio.PDB.NACCESS import NACCESS
+from Bio.PDB.NACCESS import NACCESS_atomic
 from Bio.PDB.NACCESS import process_asa_data
 from Bio.PDB.NACCESS import process_rsa_data
+from Bio.PDB.NACCESS import run_naccess
 
 
 class NACCESS_test(unittest.TestCase):
@@ -65,6 +69,21 @@ class NACCESS_test(unittest.TestCase):
         model = p.get_structure("1A8O", pdbfile)[0]
         naccess = NACCESS(model, pdbfile)
         self.assertEqual(len(naccess), 66)
+
+    def test_default_temp_directory_is_none(self):
+        """Verify run_naccess and NACCESS wrappers default temp directory to None."""
+        p = PDBParser()
+        model = p.get_structure("1A8O", "PDB/1A8O.pdb")[0]
+        with mock.patch("Bio.PDB.NACCESS.tempfile.mkdtemp", side_effect=RuntimeError("stop")) as m:
+            with self.assertRaises(RuntimeError):
+                run_naccess(model, "PDB/1A8O.pdb")
+            m.assert_called_once_with(dir=None)
+
+        with mock.patch("Bio.PDB.NACCESS.run_naccess", return_value=([], [])) as m:
+            NACCESS(model, "PDB/1A8O.pdb")
+            self.assertIsNone(m.call_args.kwargs["temp_path"])
+            NACCESS_atomic(model, "PDB/1A8O.pdb")
+            self.assertIsNone(m.call_args.kwargs["temp_path"])
 
 
 if __name__ == "__main__":
