@@ -34,7 +34,7 @@ static PyObject * cnexus_scanfile(PyObject *Py_UNUSED(self), PyObject *args)
     if (!(scanned=PyMem_RawMalloc(strlen(input)+1)))
         PyErr_NoMemory();
     scanned_start=scanned;
-    for(t=*input;(t=*input);input++)
+    while ((t=*input++) != '\0')
     {
         /* end of standard quote */
         if (!(commlevel || speciallevel) && t==quotelevel)
