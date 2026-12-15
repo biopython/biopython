@@ -179,14 +179,14 @@ class IOTests(unittest.TestCase):
     def test_convert_phyloxml_to_newick_branch_length_only(self):
         """Write phyloxml with bootstrap values to newick format using branch_length_only=True"""
         trees = Phylo.parse(EX_APAF, "phyloxml")
-        tmp_filename = tempfile.mktemp()
-
+        with tempfile.NamedTemporaryFile(mode="w", delete=False) as out_handle:
+            tmp_filename = out_handle.name
         try:
             Phylo.write(trees, tmp_filename, "newick", branch_length_only=True)
-            os.remove(tmp_filename)
-
         except TypeError:
             self.fail()
+        finally:
+            os.remove(tmp_filename)
 
     def test_int_labels(self):
         """Read newick formatted tree with numeric labels."""
