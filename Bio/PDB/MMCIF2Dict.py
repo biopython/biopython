@@ -128,6 +128,9 @@ class MMCIF2Dict(dict):
                     raise ValueError("Missing closing semicolon")
             if (
                 line.isascii()
+                # Skip the fast path for quotes/comments (handled by _splitline) and
+                # control/vertical whitespace that str.split() treats as whitespace
+                # unlike mmCIF whitespace (space, tab, \r, \n).
                 and "'" not in line
                 and '"' not in line
                 and "#" not in line
