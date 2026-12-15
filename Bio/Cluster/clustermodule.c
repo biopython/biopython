@@ -771,11 +771,11 @@ static PyGetSetDef PyNode_getset[] = {
     {NULL, NULL, NULL, NULL, NULL}  /* Sentinel */
 };
 
-static char PyNode_doc[] =
+PyDoc_STRVAR(PyNode_doc,
 "A Node object describes a single node in a hierarchical clustering tree.\n"
 "The integer attributes 'left' and 'right' represent the two members that\n"
 "make up this node; the floating point attribute 'distance' contains the\n"
-"distance between the two members of this node.\n";
+"distance between the two members of this node.\n");
 
 static PyTypeObject PyNodeType = {
     PyVarObject_HEAD_INIT(NULL, 0)
@@ -1071,7 +1071,7 @@ exit:
     return Py_None;
 }
 
-static char PyTree_sort__doc__[] =
+PyDoc_STRVAR(PyTree_sort__doc__,
 "mytree.sort(order) -> array\n"
 "\n"
 "Sort a hierarchical clustering tree by switching the left and right\n"
@@ -1080,7 +1080,7 @@ static char PyTree_sort__doc__[] =
 "\n"
 "Return the indices of the elements in the left-to-right order in the\n"
 "hierarchical clustering tree, such that the element with index indices[i]\n"
-"occurs at position i in the dendrogram.\n";
+"occurs at position i in the dendrogram.\n");
 
 static PyObject*
 PyTree_sort(PyTree* self, PyObject* args)
@@ -1125,13 +1125,13 @@ static PyMethodDef PyTree_methods[] = {
     {NULL, NULL, 0, NULL}  /* Sentinel */
 };
 
-static char PyTree_doc[] =
+PyDoc_STRVAR(PyTree_doc,
 "Tree objects store a hierarchical clustering solution.\n"
 "Individual nodes in the tree can be accessed with tree[i], where i is\n"
 "an integer. Whereas the tree itself is a read-only object, tree[:]\n"
 "returns a list of all the nodes, which can then be modified. To create\n"
 "a new Tree from this list, use Tree(list).\n"
-"See the description of the Node class for more information.";
+"See the description of the Node class for more information.");
 
 static PyTypeObject PyTreeType = {
     PyVarObject_HEAD_INIT(NULL, 0)

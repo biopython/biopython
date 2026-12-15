@@ -439,10 +439,9 @@ static PyMethodDef cpairwise2Methods[] = {
     {NULL, NULL, 0, NULL}  /* Sentinel */
 };
 
-static char cpairwise2__doc__[] =
-"Optimized C routines that complement pairwise2.py. These are called from within pairwise2.py.\n\
-\n\
-";
+PyDoc_STRVAR(cpairwise2__doc__,
+             "Optimized C routines that complement pairwise2.py. "
+             "These are called from within pairwise2.py.\n\n");
 
 #if PY_MAJOR_VERSION >= 3
 

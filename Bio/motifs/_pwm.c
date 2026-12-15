@@ -144,12 +144,12 @@ exit:
     return 0;
 }
 
-static char calculate__doc__[] =
+PyDoc_STRVAR(calculate__doc__,
 "    calculate(sequence, pwm, scores)\n"
 "\n"
 "This function calculates the position-weight matrix scores for all\n"
 "positions along the sequence for position-weight matrix pwm, and stores\n"
-"them in the provided numpy array scores.\n";
+"them in the provided numpy array scores.\n");
 
 static PyObject*
 py_calculate(PyObject* Py_UNUSED(self), PyObject* args, PyObject* keywords)

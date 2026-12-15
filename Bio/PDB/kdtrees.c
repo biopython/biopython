@@ -73,8 +73,8 @@ Point_repr(Point* self)
     return PyUnicode_FromFormat("%ld: %g", self->index, self->radius);
 }
 
-static char Point_index__doc__[] =
-"index";
+PyDoc_STRVAR(Point_index__doc__,
+             "index");
 
 static PyObject*
 Point_getindex(Point* self, void* Py_UNUSED(closure))
@@ -82,7 +82,8 @@ Point_getindex(Point* self, void* Py_UNUSED(closure))
     return PyLong_FromSsize_t(self->index);
 }
 
-static char Point_radius__doc__[] = "the radius";
+PyDoc_STRVAR(Point_radius__doc__,
+             "the radius");
 
 static PyObject*
 Point_getradius(Point* self, void* Py_UNUSED(closure))
@@ -101,8 +102,8 @@ static PyGetSetDef Point_getset[] = {
     {NULL, NULL, NULL, NULL, NULL}  /* Sentinel */
 };
 
-static char Point_doc[] =
-"A single point; attributes are index and radius.\n";
+PyDoc_STRVAR(Point_doc,
+             "A single point; attributes are index and radius.\n");
 
 static PyTypeObject PointType = {
     PyVarObject_HEAD_INIT(NULL, 0)
@@ -148,8 +149,8 @@ Neighbor_repr(Neighbor* self)
                                 self->index1, self->index2, self->radius);
 }
 
-static char Neighbor_index1__doc__[] =
-"index of the first neighbor";
+PyDoc_STRVAR(Neighbor_index1__doc__,
+             "index of the first neighbor");
 
 static PyObject*
 Neighbor_getindex1(Neighbor* self, void* Py_UNUSED(closure))
@@ -157,8 +158,8 @@ Neighbor_getindex1(Neighbor* self, void* Py_UNUSED(closure))
     return PyLong_FromSsize_t(self->index1);
 }
 
-static char Neighbor_index2__doc__[] =
-"index of the second neighbor";
+PyDoc_STRVAR(Neighbor_index2__doc__,
+             "index of the second neighbor");
 
 static PyObject*
 Neighbor_getindex2(Neighbor* self, void* Py_UNUSED(closure))
@@ -166,7 +167,8 @@ Neighbor_getindex2(Neighbor* self, void* Py_UNUSED(closure))
     return PyLong_FromSsize_t(self->index2);
 }
 
-static char Neighbor_radius__doc__[] = "the radius";
+PyDoc_STRVAR(Neighbor_radius__doc__,
+             "the radius");
 
 static PyObject*
 Neighbor_getradius(Neighbor* self, void* Py_UNUSED(closure))
@@ -188,8 +190,8 @@ static PyGetSetDef Neighbor_getset[] = {
     {NULL, NULL, NULL, NULL, NULL}  /* Sentinel */
 };
 
-static char Neighbor_doc[] =
-"A neighbor pair; attributes are index1, index2, and radius.\n";
+PyDoc_STRVAR(Neighbor_doc,
+             "A neighbor pair; attributes are index1, index2, and radius.\n");
 
 static PyTypeObject NeighborType = {
     PyVarObject_HEAD_INIT(NULL, 0)
