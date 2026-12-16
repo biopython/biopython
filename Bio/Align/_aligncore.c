@@ -296,7 +296,7 @@ Parser_fill(Parser* self, PyObject* args)
     gaps = PyMem_New(bool, n);
     if (!gaps) goto exit;
 
-    data = PyMem_New(Py_ssize_t*, n);
+    data = PyMem_New(Py_uintptr_t*, n);
     if (!data) goto exit;
 
     for (i = 0; i < n; i++) {
