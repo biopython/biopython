@@ -10,13 +10,18 @@ https://www.open-bio.org/category/obf-projects/biopython/
 
 The latest news is at the top of this file.
 
-(In progress, not yet released): Biopython 1.89
-===============================================
+16 December 2026: Biopython 1.89
+================================
 
 This release of Biopython supports Python 3.10, 3.11, 3.12, 3.13, 3.14 and
 3.15. It has also been tested on PyPy3.10 v7.3.19, as well as Python 3.11+ on
 Windows for ARM64. Python 3.10 is approaching end of life, our support for it
 is now deprecated.
+
+This includes several security fixes including preventing SQL injections (eg
+in our BioSQL duplicate check when using PostgreSQL with optional rules), and
+stricter parsing of the Binary CIF and 2bit (TwoBit) file formats. Thank you
+to Dan Bolser and others for their private reports.
 
 ``Bio.PDB.PDBIO`` now raises ``PDBIOException`` when writing a modern residue
 name longer than the legacy PDB format three character limit.
