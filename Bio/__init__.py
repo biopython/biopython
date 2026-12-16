@@ -12,7 +12,7 @@ of freely available Python tools for computational molecular biology.
 https://biopython.org
 """
 
-__version__ = "1.89"
+__version__ = "1.90.dev0"
 
 
 class MissingExternalDependencyError(Exception):
