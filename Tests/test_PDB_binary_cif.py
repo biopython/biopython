@@ -84,7 +84,7 @@ class TestIntegerUnpack(unittest.TestCase):
             ):
                 _bcif_helper.integer_unpack(in_arr, out_arr)
 
-    ## Helper functions for the overflow/underflow exceptions
+    # Helper functions for the overflow/underflow exceptions
 
     def too_much_space(self):
         re_text = "Too much space for the decoded packed integers"
