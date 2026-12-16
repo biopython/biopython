@@ -19,12 +19,17 @@ Reference:
 import collections
 import math
 from collections.abc import MutableMapping
+from operator import attrgetter
 
 import numpy as np
 
 from Bio.PDB.kdtrees import KDTree
 
 __all__ = ["ShrakeRupley"]
+
+_POPCOUNT_LUT = np.unpackbits(np.arange(256, dtype=np.uint8)[:, None], axis=1).sum(
+    axis=1, dtype=np.int64
+)
 
 _ENTITY_HIERARCHY = {
     "A": 0,
@@ -201,42 +206,70 @@ class ShrakeRupley:
         radii_dict = self.radii_dict
         radii = np.array([radii_dict[a.element] for a in atoms], dtype=np.float64)
         radii += self.probe_radius
+        radii_sq = radii * radii
         twice_maxradii = np.max(radii) * 2
 
-        # Calculate ASAs
-        asa_array = np.zeros((n_atoms, 1), dtype=np.int64)
-        ptset = set(range(self.n_points))
-        for i in range(n_atoms):
-            r_i = radii[i]
+        # Find all candidate overlapping atom pairs in a single KDTree pass
+        pairs = kdt.neighbor_search(twice_maxradii)
+        n_raw = len(pairs)
+        idx1 = np.fromiter(map(attrgetter("index1"), pairs), dtype=np.intp, count=n_raw)
+        idx2 = np.fromiter(map(attrgetter("index2"), pairs), dtype=np.intp, count=n_raw)
 
-            # Move sphere to atom
-            s_on_i = (np.array(self._sphere, copy=True) * r_i) + coords[i]
-            available_set = ptset.copy()
+        # Evaluate sphere-point occlusion in vectorized chunks with bit-packed masks.
+        # For an atom pair (i, j) with delta = coords[j] - coords[i] and unit sphere
+        # point p on atom i: ||r_i * p - delta||^2 <= r_j^2 is equivalent to
+        # p . delta >= (r_i^2 + ||delta||^2 - r_j^2) / (2 * r_i), and symmetrically
+        # for atom j: p . delta <= -(r_j^2 + ||delta||^2 - r_i^2) / (2 * r_j).
+        sphere_T = np.ascontiguousarray(self._sphere.T, dtype=np.float64)
+        n_pts = self.n_points
+        n_bytes = (n_pts + 7) // 8
+        n_u64 = (n_pts + 63) // 64
+        occluded_u64 = np.zeros((n_atoms, n_u64), dtype=np.uint64)
 
-            # KDtree for sphere points
-            kdt_sphere = KDTree(s_on_i, 10)
+        chunk = max(256, min(8192, (8192 * 100) // max(n_pts, 1)))
+        buf1 = np.zeros((chunk, n_u64 * 8), dtype=np.uint8)
+        buf2 = np.zeros((chunk, n_u64 * 8), dtype=np.uint8)
+        for start in range(0, n_raw, chunk):
+            end = min(start + chunk, n_raw)
+            c1 = idx1[start:end]
+            c2 = idx2[start:end]
+            delta = coords[c2] - coords[c1]
+            dist_sq = (delta * delta).sum(axis=1)
+            r1 = radii[c1]
+            r2 = radii[c2]
+            r_sum = r1 + r2
+            keep = dist_sq < r_sum * r_sum
+            if not np.all(keep):
+                c1 = c1[keep]
+                c2 = c2[keep]
+                delta = delta[keep]
+                dist_sq = dist_sq[keep]
+                r1 = r1[keep]
+                r2 = r2[keep]
+            m = len(c1)
+            if m == 0:
+                continue
+            r1_sq = r1 * r1
+            r2_sq = r2 * r2
+            dots = delta @ sphere_T
+            rhs1 = (r1_sq + dist_sq - r2_sq) * (0.5 / r1)
+            rhs2 = -(r2_sq + dist_sq - r1_sq) * (0.5 / r2)
+            b1 = buf1[:m]
+            b2 = buf2[:m]
+            b1[:, :n_bytes] = np.packbits(dots >= rhs1[:, None], axis=1)
+            b2[:, :n_bytes] = np.packbits(dots <= rhs2[:, None], axis=1)
+            np.bitwise_or.at(occluded_u64, c1, b1.view(np.uint64))
+            np.bitwise_or.at(occluded_u64, c2, b2.view(np.uint64))
 
-            # Iterate over neighbors of atom i
-            for jj in kdt.search(coords[i], twice_maxradii):
-                j = jj.index
-                if i == j:
-                    continue
-
-                if jj.radius < (r_i + radii[j]):
-                    # Remove overlapping points on sphere from available set
-                    available_set -= {
-                        pt.index for pt in kdt_sphere.search(coords[j], radii[j])
-                    }
-
-            asa_array[i] = len(available_set)  # update counts
+        asa_counts = n_pts - _POPCOUNT_LUT[occluded_u64.view(np.uint8)].sum(axis=1)
 
         # Convert accessible point count to surface area in A**2
-        f = radii * radii * (4 * np.pi / self.n_points)
-        asa_array = asa_array * f[:, np.newaxis]
+        f = radii_sq * (4 * np.pi / n_pts)
+        asa_array = asa_counts * f
 
         # Set atom .sasa
         for i, atom in enumerate(atoms):
-            atom.sasa = asa_array[i, 0]
+            atom.sasa = asa_array[i]
 
         # Aggregate values per entity level if necessary
         if level != "A":
