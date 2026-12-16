@@ -71,7 +71,7 @@ class TestIntegerUnpack(unittest.TestCase):
         for in_dtype in (np.int8, np.int16):
             in_arr = np.zeros(10, dtype=in_dtype)
             with self.assertRaisesRegex(
-                ValueError, "Expected int32 output buffer format, got: I"
+                ValueError, "Expected int32 output buffer format, got: [IL]"
             ):
                 _bcif_helper.integer_unpack(in_arr, out_arr)
 
@@ -80,7 +80,7 @@ class TestIntegerUnpack(unittest.TestCase):
         for in_dtype in (np.uint8, np.uint16):
             in_arr = np.zeros(10, dtype=in_dtype)
             with self.assertRaisesRegex(
-                ValueError, "Expected uint32 output buffer format, got: i"
+                ValueError, "Expected uint32 output buffer format, got: [il]"
             ):
                 _bcif_helper.integer_unpack(in_arr, out_arr)
 
