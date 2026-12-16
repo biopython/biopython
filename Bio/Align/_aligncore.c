@@ -382,6 +382,7 @@ Parser_get_shape(Parser* self, void* Py_UNUSED(closure))
 	        if (index == min_index) data[i]++;
             }
         }
+        PyMem_Free(data);
     }
 
     self->k = k;
