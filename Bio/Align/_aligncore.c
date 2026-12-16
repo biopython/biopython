@@ -24,6 +24,8 @@ typedef struct {
     Py_ssize_t n;  /* number of sequences in the alignment */
     Py_ssize_t m;  /* number of columns in the printed alignment */
     Py_ssize_t k;  /* number of columns of the coordinates array */
+                   /* (Computed and cached by parser.shape. Reset after each feed. */
+                   /*  Must exist before calling parser.fill() */
     char eol;      /* optional end-of-line character (set to '\n' by default) */
 } Parser;
 
@@ -76,9 +78,14 @@ array_converter(PyObject* argument, void* pointer)
                       view->shape[0], self->n);
     }
     else if (view->shape[1] != self->k) {
-        PyErr_Format(PyExc_RuntimeError,
-                     "buffer has incorrect number of columns %zd (expected %zd)",
-                      view->shape[1], self->k);
+        if (self->k == -1) {
+            PyErr_SetString(PyExc_RuntimeError,
+                            "Must get parser.shape before calling parser.fill()");
+        } else {
+          PyErr_Format(PyExc_RuntimeError,
+                       "buffer has incorrect number of columns %zd (expected %zd)",
+                       view->shape[1], self->k);
+        }
     }
     else if (view->itemsize != sizeof(Py_ssize_t)) {
         PyErr_Format(PyExc_RuntimeError,
@@ -160,6 +167,7 @@ Parser_feed(Parser* self, PyObject* args, PyObject *Py_UNUSED(kwds))
     }
     self->data = data;
     data[n] = row;
+    self->k = -1; /* Reset the cached value */
 
     while (*s != '\0' && *s != eol) {
         if (*s == '-') {
@@ -417,6 +425,8 @@ Parser_new(PyTypeObject *type, PyObject *args, PyObject *kwds)
     if (!self) return NULL;
     self->eol = eol;
     self->n = 0;
+    self->m = -1;
+    self->k = -1;
     return (PyObject *)self;
 }
 
