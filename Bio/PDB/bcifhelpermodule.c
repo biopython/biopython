@@ -175,7 +175,7 @@ integer_unpack_i16(Py_buffer *in_view, Py_buffer *out_view)
 }
 
 static int valid_uint32_format(char format) {
-  if (format == 'I') {
+  if (format == 'I' || format == 'L') {
     return 1;
   }
   PyErr_Format(PyExc_ValueError,
@@ -183,7 +183,7 @@ static int valid_uint32_format(char format) {
   return 0;
 }
 static int valid_int32_format(char format) {
-  if (format == 'i') {
+  if (format == 'i' || format == 'l' ) {
     return 1;
   }
   PyErr_Format(PyExc_ValueError,
