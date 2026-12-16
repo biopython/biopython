@@ -180,6 +180,7 @@ class Array(_arraycore.Array):
         return key in self.keys()
 
     def __array_prepare__(self, out_arr, context=None):
+        """NumPy mechanism for overriding Ufuncs."""
         # needed for numpy older than 1.13.0
         ufunc, inputs, i = context
         alphabet = self.alphabet
@@ -190,11 +191,13 @@ class Array(_arraycore.Array):
         return np.ndarray.__array_prepare__(self, out_arr, context)
 
     def __array_wrap__(self, out_arr, context=None):
+        """NumPy mechanism for overriding Ufuncs."""
         if len(out_arr) == 1:
             return out_arr[0]
         return np.ndarray.__array_wrap__(self, out_arr, context)
 
     def __array_ufunc__(self, ufunc, method, *inputs, **kwargs):
+        """NumPy mechanism for overriding Ufuncs (see NEP13)."""
         args = []
         alphabet = self.alphabet
         for arg in inputs:
