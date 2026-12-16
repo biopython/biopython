@@ -7,6 +7,7 @@
 
 import array
 import os
+import struct
 import sys
 import unittest
 
@@ -204,7 +205,6 @@ Pairwise sequence aligner with parameters
             str(cm.exception),
             "'PairwiseAligner' object has no attribute 'no_such_property'",
         )
-
 
 class TestPairwiseGlobal(unittest.TestCase):
     def test_needlemanwunsch_simple1(self):
@@ -16054,6 +16054,62 @@ AlignmentCounts object with
 
 
 class TestArgumentErrors(unittest.TestCase):
+    def _get_error_args(self, error_seq):
+        # Generate test cases with the error_seq as the first
+        # and then second arg
+        aligner = Align.PairwiseAligner()
+        yield aligner, error_seq, "ATCG"
+        yield aligner, "ATT", error_seq
+
+    def test_sequence_converter_not_a_sequence(self):
+        # We need something with a non-contiguous memory view to get past
+        # the Python-level checks and get to the C-level checks.
+        seq = np.array(list(b"GXAXAXCXTX"), np.int32)[::2]
+        for aligner, seq1, seq2 in self._get_error_args(seq):
+            with self.assertRaisesRegex(TypeError, "^argument is not a sequence$"):
+                aligner.score(seq1, seq2)
+
+    def test_sequence_converter_incorrect_rank(self):
+        seq = np.zeros((3, 2), np.int32)
+        for aligner, seq1, seq2 in self._get_error_args(seq):
+            with self.assertRaisesRegex(
+                ValueError, r"^sequence has incorrect rank \(2 expected 1\)$"
+            ):
+                aligner.score(seq1, seq2)
+
+    def test_sequence_converter_zero_length(self):
+        for aligner, seq1, seq2 in self._get_error_args(""):
+            with self.assertRaisesRegex(
+                ValueError, r"^sequence has zero length$"
+            ):
+                aligner.score(seq1, seq2)
+
+    def test_sequence_converter_incorrect_data_type(self):
+        seq = np.array(list(b"ATTGC"), np.uint32)
+        for aligner, seq1, seq2 in self._get_error_args(seq):
+            with self.assertRaisesRegex(
+                ValueError, r"^sequence has incorrect data type 'I'$"
+            ):
+                aligner.score(seq1, seq2)
+
+    # The underlying implementation allows the 'l' format but requires
+    # sizeof(long) == sizeof(int), which is true for an LLP64 platform
+    # like Windows, but not an LP64 like most Unix platforms.
+    @unittest.skipUnless(struct.calcsize("l") == 8, "this test requires a 64-bit long")
+    def test_sequence_converter_long_is_64_bits(self):
+        seq = np.array(list(b"ATTGC"), np.long)
+        for aligner, seq1, seq2 in self._get_error_args(seq):
+            with self.assertRaisesRegex(
+                ValueError, r"^sequence has unexpected item byte size \(8, expected 4\)$"
+            ):
+                aligner.score(seq1, seq2)
+
+    @unittest.skipUnless(struct.calcsize("l") == 4, "this test requires a 32-bit long")
+    def test_sequence_converter_long_is_32_bits(self):
+        seq = np.array(list(b"ATTGC"), np.int64)
+        aligner = Align.PairwiseAligner()
+        aligner.score("CATCG", seq)
+
     def test_aligner_string_errors(self):
         aligner = Align.PairwiseAligner()
         message = "^'int' object is not iterable$"
