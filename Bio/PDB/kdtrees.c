@@ -145,8 +145,17 @@ Neighbor_init(Neighbor *self, PyObject *args, PyObject *kwds)
 static PyObject*
 Neighbor_repr(Neighbor* self)
 {
-    return PyUnicode_FromFormat("(%ld, %ld): %g",
-                                self->index1, self->index2, self->radius);
+    char *radius_s;
+    PyObject *result;
+
+    /* PyUnicode_FromFormat does not support a %g */
+    radius_s = PyOS_double_to_string(self->radius, 'g', 6, 0, NULL);
+    if (!radius_s) return NULL;
+    
+    result = PyUnicode_FromFormat("(%zd, %zd): %s",
+                                  self->index1, self->index2, radius_s);
+    PyMem_Free(radius_s);
+    return result;
 }
 
 PyDoc_STRVAR(Neighbor_index1__doc__,
