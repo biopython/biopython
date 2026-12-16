@@ -1318,11 +1318,8 @@ class TestCluster(unittest.TestCase):
         self.assertEqual(tree[2].right, 3)
         self.assertAlmostEqual(tree[2].distance, 0.9)
 
-        self.assertEqual(str(tree),
-                             "(0, 1): 0.2\n"
-                             "(2, -1): 0.5\n"
-                             "(-2, 3): 0.9")
-        
+        self.assertEqual(str(tree), "(0, 1): 0.2\n(2, -1): 0.5\n(-2, 3): 0.9")
+
         node0 = Node(0, 1, 0.3)
         self.assertEqual(str(node0), "(0, 1): 0.3")
         self.assertEqual(repr(node0), "(0, 1): 0.3")
@@ -1408,10 +1405,7 @@ class TestCluster(unittest.TestCase):
         self.assertEqual(indices[1], 0)
         self.assertEqual(indices[2], 2)
         self.assertEqual(indices[3], 1)
-        self.assertEqual(str(tree),
-                             "(2, 1): 2.6\n"
-                             "(0, -1): 7.3\n"
-                             "(3, -2): 13.54")
+        self.assertEqual(str(tree), "(2, 1): 2.6\n(0, -1): 7.3\n(3, -2): 13.54")
 
         # Pairwise single-linkage clustering
         tree = treecluster(
