@@ -134,8 +134,8 @@ static Py_ssize_t PathGenerator_length(PathGenerator* self) {
         const int nB = self->nB;
         Trace** M = self->M;
         Py_ssize_t term;
-        Py_ssize_t* counts1 = PyMem_Malloc((nB+1)*sizeof(Py_ssize_t));
-        Py_ssize_t* counts2 = PyMem_Malloc((nB+1)*sizeof(Py_ssize_t));
+        Py_ssize_t* counts1 = PyMem_New(Py_ssize_t, (nB+1));
+        Py_ssize_t* counts2 = PyMem_New(Py_ssize_t, (nB+1));
         if (counts1 == NULL || counts2 == NULL) {
             PyErr_NoMemory();
             count = MEMORY_ERROR;
@@ -818,7 +818,7 @@ Aligner_score(Aligner* self, PyObject* args, PyObject* keywords)
     sB[1] = bB1.buf;
     sB[2] = bB2.buf;
 
-    row = PyMem_Malloc((nB+1)*sizeof(double));
+    row = PyMem_New(double, (nB+1));
     if (!row) {
         PyErr_NoMemory();
         goto exit;
@@ -947,14 +947,14 @@ Aligner_align(Aligner* self, PyObject* args, PyObject* keywords)
     paths->M = NULL;
     paths->length = 0;
 
-    M = PyMem_Malloc((nA+1)*sizeof(Trace*));
+    M = PyMem_New(Trace*, (nA+1));
     if (!M) {
         PyErr_NoMemory();
         goto exit;
     }
     paths->M = M;
     for (i = 0; i <= nA; i++) {
-        M[i] = PyMem_Malloc((nB+1)*sizeof(Trace));
+        M[i] = PyMem_New(Trace, (nB+1));
         if (!M[i]) {
             Py_DECREF(paths);
             PyErr_NoMemory();
@@ -964,7 +964,7 @@ Aligner_align(Aligner* self, PyObject* args, PyObject* keywords)
     }
     memset(M[0], '\0', (nB+1)*sizeof(Trace));
 
-    row = PyMem_Malloc((nB+1)*sizeof(double));
+    row = PyMem_New(double, (nB+1));
     if (!row) {
         PyErr_NoMemory();
         goto exit;

@@ -7385,7 +7385,7 @@ sequence_converter(PyObject* argument, void* pointer)
     if (view->itemsize != sizeof(int)) {
         PyErr_Format(PyExc_ValueError,
                     "sequence has unexpected item byte size "
-                    "(%ld, expected %ld)", view->itemsize, sizeof(int));
+                    "(%zd, expected %zd)", view->itemsize, sizeof(int));
         PyBuffer_Release(view);
         return 0;
     }

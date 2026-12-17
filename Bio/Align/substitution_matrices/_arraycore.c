@@ -124,7 +124,7 @@ static int Array_set_alphabet(PyObject *self, PyObject *arg, void *Py_UNUSED(clo
                 PyErr_SetString(PyExc_ValueError, "could not interpret alphabet");
                 return -1;
         }
-        mapping = PyMem_Malloc(mapping_size*sizeof(int));
+        mapping = PyMem_New(int, mapping_size);
         if (!mapping) return -1;
         for (i = 0; i < mapping_size; i++) mapping[i] = MISSING_LETTER;
         for (i = 0; i < length; i++) {

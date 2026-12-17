@@ -140,7 +140,7 @@ data_converter(PyObject* object, void* pointer)
         PyErr_SetString(PyExc_RuntimeError, "data is not contiguous");
         goto exit;
     }
-    values = PyMem_Malloc(nrows*sizeof(double*));
+    values = PyMem_New(double*, nrows);
     if (!values) {
         PyErr_NoMemory();
         goto exit;
@@ -208,7 +208,7 @@ mask_converter(PyObject* object, void* pointer)
         PyErr_SetString(PyExc_RuntimeError, "mask is not contiguous");
         goto exit;
     }
-    values = PyMem_Malloc(nrows*sizeof(int*));
+    values = PyMem_New(int*, nrows);
     if (!values) {
         PyErr_NoMemory();
         goto exit;
@@ -321,7 +321,7 @@ typedef struct {
 } Distancematrix;
 
 static int
-_convert_list_to_distancematrix(PyObject* list, Distancematrix* distances)
+convert_list_to_distancematrix(PyObject* list, Distancematrix* distances)
 {
     int i;
     double** values;
@@ -334,13 +334,13 @@ _convert_list_to_distancematrix(PyObject* list, Distancematrix* distances)
         PyErr_SetString(PyExc_ValueError, "distance matrix is too large");
         return 0;
     }
-    values = PyMem_Malloc(n*sizeof(double*));
+    values = PyMem_New(double*, n);
     if (!values) {
         PyErr_NoMemory();
         return 0;
     }
     distances->values = values;
-    views = PyMem_Malloc(n*sizeof(Py_buffer));
+    views = PyMem_New(Py_buffer, n);
     if (!views) {
         PyErr_NoMemory();
         return 0;
@@ -386,7 +386,7 @@ _convert_list_to_distancematrix(PyObject* list, Distancematrix* distances)
 }
 
 static int
-_convert_array_to_distancematrix(PyObject* array, Distancematrix* distances)
+convert_array_to_distancematrix(PyObject* array, Distancematrix* distances)
 {
     int i;
     int n;
@@ -426,7 +426,7 @@ _convert_array_to_distancematrix(PyObject* array, Distancematrix* distances)
             return 0;
         }
         distances->n = n;
-        values = PyMem_Malloc(n*sizeof(double*));
+        values = PyMem_New(double*, n);
         if (!values) {
             PyErr_NoMemory();
             return 0;
@@ -448,7 +448,7 @@ _convert_array_to_distancematrix(PyObject* array, Distancematrix* distances)
                             "distance matrix is not square.");
             return 0;
         }
-        values = PyMem_Malloc(n*sizeof(double*));
+        values = PyMem_New(double*, n);
         if (!values) {
             PyErr_NoMemory();
             return 0;
@@ -474,11 +474,11 @@ distancematrix_converter(PyObject* argument, void* pointer)
     if (argument == NULL) goto exit;
     if (argument == Py_None) return 1;
     if (PyList_Check(argument)) {
-        if (_convert_list_to_distancematrix(argument, distances))
+        if (convert_list_to_distancematrix(argument, distances))
             return Py_CLEANUP_SUPPORTED;
     }
     else {
-        if (_convert_array_to_distancematrix(argument, distances))
+        if (convert_array_to_distancematrix(argument, distances))
             return Py_CLEANUP_SUPPORTED;
     }
 
@@ -545,8 +545,8 @@ celldata_converter(PyObject* argument, void* pointer)
                         "celldata array has incorrect data type");
         goto exit;
     }
-    pp = PyMem_Malloc(nx*ny*sizeof(double*));
-    ppp = PyMem_Malloc(nx*sizeof(double**));
+    pp = PyMem_New(double*, nx*ny);
+    ppp = PyMem_New(double**, nx);
     if (!pp || !ppp) {
         PyErr_NoMemory();
         goto exit;
@@ -842,7 +842,7 @@ PyTree_new(PyTypeObject *type, PyObject* args, PyObject* Py_UNUSED(kwds))
         PyErr_SetString(PyExc_ValueError, "List is empty");
         return NULL;
     }
-    nodes = PyMem_Malloc(n*sizeof(Node));
+    nodes = PyMem_New(Node, n);
     if (!nodes) {
         Py_DECREF(self);
         return PyErr_NoMemory();
@@ -861,7 +861,7 @@ PyTree_new(PyTypeObject *type, PyObject* args, PyObject* Py_UNUSED(kwds))
         nodes[i] = p->node;
     }
     /* --- Check if this is a bona fide tree ------------------------------- */
-    flag = PyMem_Malloc((2*n+1)*sizeof(int));
+    flag = PyMem_New(int, (2*n+1));
     if (!flag) {
         PyMem_Free(nodes);
         Py_DECREF(self);
@@ -2174,7 +2174,7 @@ py_distancematrix(PyObject* Py_UNUSED(self), PyObject* args, PyObject* keywords)
                      weight.shape[0], ndata);
         goto exit;
     }
-    if (_convert_list_to_distancematrix(list, &distances) == 0) goto exit;
+    if (convert_list_to_distancematrix(list, &distances) == 0) goto exit;
 
     distancematrix(nrows,
                    ncols,
