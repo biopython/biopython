@@ -206,6 +206,7 @@ Pairwise sequence aligner with parameters
             "'PairwiseAligner' object has no attribute 'no_such_property'",
         )
 
+
 class TestPairwiseGlobal(unittest.TestCase):
     def test_needlemanwunsch_simple1(self):
         seq1 = "GAACT"
@@ -16079,9 +16080,7 @@ class TestArgumentErrors(unittest.TestCase):
 
     def test_sequence_converter_zero_length(self):
         for aligner, seq1, seq2 in self._get_error_args(""):
-            with self.assertRaisesRegex(
-                ValueError, r"^sequence has zero length$"
-            ):
+            with self.assertRaisesRegex(ValueError, r"^sequence has zero length$"):
                 aligner.score(seq1, seq2)
 
     def test_sequence_converter_incorrect_data_type(self):
@@ -16100,7 +16099,8 @@ class TestArgumentErrors(unittest.TestCase):
         seq = np.array(list(b"ATTGC"), np.long)
         for aligner, seq1, seq2 in self._get_error_args(seq):
             with self.assertRaisesRegex(
-                ValueError, r"^sequence has unexpected item byte size \(8, expected 4\)$"
+                ValueError,
+                r"^sequence has unexpected item byte size \(8, expected 4\)$",
             ):
                 aligner.score(seq1, seq2)
 
