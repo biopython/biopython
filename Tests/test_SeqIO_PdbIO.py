@@ -236,9 +236,7 @@ def AtomTestGenerator(extension, parser):
                 warnings.simplefilter("ignore", PDBConstructionWarning)
                 chains = list(SeqIO.parse("PDB/2XHE." + extension, parser))
             actual_seq = (
-                "DRLSRLRQMAAENQ"
-                + "-" * 23
-                + "PEPFMADFFNRVK"
+                "DRLSRLRQMAAENQ" + "-" * 23 + "PEPFMADFFNRVK"
                 "RIRDNIEDIEQAIEQVAQLHTESLVAVSKEDRDRLNEKLQDTMARISALG"
                 "NKIRADLKQIEKENKRAQQEGTFEDGTVSTDLRIRQSQHSSLSRKFVKVM"
                 "TRYNDVQAENKRRYGENVARQCRVVEPSLSDDAIQKVIEHG"
