@@ -21,17 +21,46 @@ from .Interfaces import SequenceIterator
 _aa3to1_dict = {}
 _aa3to1_dict.update(protein_letters_3to1)
 _aa3to1_dict.update(protein_letters_3to1_extended)
+_dna_residues = {"DA": "A", "DC": "C", "DG": "G", "DT": "T"}
+_rna_residues = {"A": "A", "C": "C", "G": "G", "U": "U"}
 
 
 def _res2aacode(residue, undef_code="X"):
-    """Return the one-letter amino acid code from the residue name.
+    """Return the one-letter code from a PDB residue name.
 
-    Non-amino acid are returned as "X".
+    Unrecognized residues are returned as "X".
     """
-    if isinstance(residue, str):
-        return _aa3to1_dict.get(residue, undef_code)
+    if not isinstance(residue, str):
+        residue = residue.resname
+    residue = residue.upper()
+    return _aa3to1_dict.get(
+        residue, _dna_residues.get(residue, _rna_residues.get(residue, undef_code))
+    )
 
-    return _aa3to1_dict.get(residue.resname, undef_code)
+
+def _residue_type(residue):
+    """Return the molecule type for a recognized PDB residue name."""
+    if not isinstance(residue, str):
+        residue = residue.resname
+    residue = residue.upper()
+    if residue in _aa3to1_dict:
+        return "protein"
+    if residue in _dna_residues:
+        return "DNA"
+    if residue in _rna_residues:
+        return "RNA"
+    return None
+
+
+def _molecule_type(residues):
+    """Infer a chain's molecule type from its recognized residue names."""
+    molecule_types = {_residue_type(residue) for residue in residues}
+    molecule_types.discard(None)
+    if len(molecule_types) > 1:
+        raise ValueError(
+            "Mixed molecule types in chain: " + ", ".join(sorted(molecule_types))
+        )
+    return molecule_types.pop() if molecule_types else "protein"
 
 
 def AtomIterator(pdb_id, structure):
@@ -41,9 +70,8 @@ def AtomIterator(pdb_id, structure):
 
     Once a parser from Bio.PDB has been used to load a structure into a
     Bio.PDB.Structure.Structure object, there is no difference in how the
-    sequence parser interprets the residue sequence. The functions in this
-    module may be used by SeqIO modules wishing to parse sequences from lists
-    of residues.
+    sequence parser interprets the residue sequence. Protein, DNA, and RNA
+    residues are supported.
 
     Calling functions must pass a Bio.PDB.Structure.Structure object.
 
@@ -57,10 +85,11 @@ def AtomIterator(pdb_id, structure):
         residues = [
             res
             for res in chain.get_unpacked_list()
-            if _res2aacode(res.get_resname().upper()) != "X"
+            if _residue_type(res.get_resname()) is not None
         ]
         if not residues:
             continue
+        molecule_type = _molecule_type(residues)
         # Identify missing residues in the structure
         # (fill the sequence with 'X' residues in these regions)
         gaps = []
@@ -100,8 +129,7 @@ def AtomIterator(pdb_id, structure):
         #     id = ("Model%s|" % str(model.id)) + id
 
         record = SeqRecord(Seq("".join(res_out)), id=record_id, description=record_id)
-        # TODO: Test PDB files with DNA and RNA too:
-        record.annotations["molecule_type"] = "protein"
+        record.annotations["molecule_type"] = molecule_type
 
         record.annotations["model"] = model.id
         record.annotations["chain"] = chain.id
@@ -178,7 +206,7 @@ class PdbSeqresIterator(SequenceIterator):
                     chn_id = line[11]
                     # Number of residues in the chain (repeated on every record)
                     # num_res = int(line[13:17])
-                    residues = [_res2aacode(res) for res in line[19:].split()]
+                    residues = line[19:].split()
                     chains[chn_id].extend(residues)
                 elif rec_name == "DBREF":
                     #  ID code of this entry (PDB ID)
@@ -247,10 +275,9 @@ class PdbSeqresIterator(SequenceIterator):
 
             self.cache = []
             for chn_id, residues in sorted(chains.items()):
-                record = SeqRecord(Seq("".join(residues)))
+                record = SeqRecord(Seq("".join(_res2aacode(res) for res in residues)))
                 record.annotations = {"chain": chn_id}
-                # TODO: Test PDB files with DNA and RNA too:
-                record.annotations["molecule_type"] = "protein"
+                record.annotations["molecule_type"] = _molecule_type(residues)
                 if chn_id in metadata:
                     m = metadata[chn_id][0]
                     record.id = record.name = f"{m['pdb_id']}:{chn_id}"
@@ -288,8 +315,8 @@ class PdbAtomIterator(SequenceIterator):
         The sequences are derived from the 3D structure (ATOM records), not the
         SEQRES lines in the PDB file header.
 
-        Unrecognised three letter amino acid codes (e.g. "CSD") from HETATM
-        entries are converted to "X" in the sequence.
+        Unrecognised residues (e.g. "CSD") are omitted unless their position
+        is inferred as a gap, in which case it is represented by "X".
 
         In addition to information from the PDB header (which is the same for
         all records), the following chain specific information is placed in the
@@ -299,7 +326,7 @@ class PdbAtomIterator(SequenceIterator):
         record.annotations["chain"] = Chain ID (typically A, B ,...)
         record.annotations["model"] = Model ID (typically zero)
 
-        Where amino acids are missing from the structure, as indicated by
+        Where residues are missing from the structure, as indicated by
         residue numbering, the sequence is filled in with 'X' characters to
         match the size of the missing region, and  None is included as the
         corresponding entry in the list record.annotations["residues"].
@@ -445,8 +472,7 @@ class CifSeqresIterator(SequenceIterator):
             records["_pdbx_poly_seq_scheme.asym_id"],
             records["_pdbx_poly_seq_scheme.mon_id"],
         ):
-            mon_id_1l = _res2aacode(mon_id)
-            chains[asym_id].append(mon_id_1l)
+            chains[asym_id].append(mon_id)
 
         # Build a dict of _struct_ref records, indexed by the id field:
         struct_refs = {}
@@ -477,10 +503,9 @@ class CifSeqresIterator(SequenceIterator):
 
         records = []  # type: ignore
         for chn_id, residues in sorted(chains.items()):
-            record = SeqRecord(Seq("".join(residues)))
+            record = SeqRecord(Seq("".join(_res2aacode(res) for res in residues)))
             record.annotations = {"chain": chn_id}
-            # TODO: Test PDB files with DNA and RNA too:
-            record.annotations["molecule_type"] = "protein"
+            record.annotations["molecule_type"] = _molecule_type(residues)
             if chn_id in metadata:
                 m = metadata[chn_id][0]
                 record.id = record.name = f"{m['pdb_id']}:{chn_id}"
@@ -516,8 +541,8 @@ class CifAtomIterator(SequenceIterator):
         The sequences are derived from the 3D structure (_atom_site.* fields)
         in the mmCIF file.
 
-        Unrecognised three letter amino acid codes (e.g. "CSD") from HETATM
-        entries are converted to "X" in the sequence.
+        Unrecognised residues (e.g. "CSD") are omitted unless their position
+        is inferred as a gap, in which case it is represented by "X".
 
         In addition to information from the PDB header (which is the same for
         all records), the following chain specific information is placed in the
@@ -527,7 +552,7 @@ class CifAtomIterator(SequenceIterator):
         record.annotations["chain"] = Chain ID (typically A, B ,...)
         record.annotations["model"] = Model ID (typically zero)
 
-        Where amino acids are missing from the structure, as indicated by
+        Where residues are missing from the structure, as indicated by
         residue numbering, the sequence is filled in with 'X' characters to
         match the size of the missing region, and  None is included as the
         corresponding entry in the list record.annotations["residues"].
