@@ -404,7 +404,7 @@ class AlignmentIterator(interfaces.AlignmentIterator):
             if not line.startswith("@"):
                 self._line = line
                 break
-            fields = line[1:].strip().split("\t")
+            fields = line[1:].rstrip("\r\n").split("\t")
             tag = fields[0]
             values = {}
             if tag == "SQ":
