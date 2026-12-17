@@ -494,7 +494,7 @@ class Scop:
 
         for p in self._sunidDict.values():
             for c in p.children:
-                cur.execute("INSERT INTO hie VALUES (?,?)", (p.sunid, c.sunid))
+                cur.execute("INSERT INTO hie VALUES (%s,%s)", (p.sunid, c.sunid))
 
     def write_cla_sql(self, handle):
         """Write CLA data to SQL database."""
