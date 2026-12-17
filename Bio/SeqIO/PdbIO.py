@@ -25,10 +25,10 @@ _dna_residues = {"DA": "A", "DC": "C", "DG": "G", "DT": "T"}
 _rna_residues = {"A": "A", "C": "C", "G": "G", "U": "U"}
 
 
-def _res2aacode(residue, undef_code="X"):
-    """Return the one-letter code from a PDB residue name.
+def _resname_to_letter(residue, undef_code="X"):
+    """Return a one-letter code for a protein or nucleotide residue name.
 
-    Unrecognized residues are returned as "X".
+    Unrecognized or unmapped modified residues are returned as ``undef_code``.
     """
     if not isinstance(residue, str):
         residue = residue.resname
@@ -55,12 +55,30 @@ def _residue_type(residue):
 def _molecule_type(residues):
     """Infer a chain's molecule type from its recognized residue names."""
     molecule_types = {_residue_type(residue) for residue in residues}
-    molecule_types.discard(None)
-    if len(molecule_types) > 1:
+    known_types = {
+        molecule_type
+        for molecule_type in molecule_types
+        if molecule_type in {"protein", "DNA", "RNA"}
+    }
+    if len(known_types) > 1:
         raise ValueError(
-            "Mixed molecule types in chain: " + ", ".join(sorted(molecule_types))
+            "Mixed molecule types in chain: " + ", ".join(sorted(known_types))
         )
-    return molecule_types.pop() if molecule_types else "protein"
+    return known_types.pop() if known_types else "protein"
+
+
+def _is_polymer_residue(residue, molecule_type):
+    """Recognize unmapped polymer residues by their backbone atoms."""
+    if residue.id[0] == " ":
+        return True
+    if residue.id[0] == "W":
+        return False
+    atom_names = {atom.name for atom in residue}
+    if molecule_type == "protein":
+        backbone_atoms = {"N", "CA", "C"}
+    else:
+        backbone_atoms = {"P", "C1'", "O3'"}
+    return backbone_atoms.issubset(atom_names)
 
 
 def AtomIterator(pdb_id, structure):
@@ -71,7 +89,8 @@ def AtomIterator(pdb_id, structure):
     Once a parser from Bio.PDB has been used to load a structure into a
     Bio.PDB.Structure.Structure object, there is no difference in how the
     sequence parser interprets the residue sequence. Protein, DNA, and RNA
-    residues are supported.
+    residues are supported, and unresolved internal residue numbers are
+    represented by ``-``.
 
     Calling functions must pass a Bio.PDB.Structure.Structure object.
 
@@ -81,17 +100,23 @@ def AtomIterator(pdb_id, structure):
     """
     model = structure[0]
     for chn_id, chain in sorted(model.child_dict.items()):
-        # HETATM mod. res. policy: remove mod if in sequence, else discard
-        residues = [
-            res
-            for res in chain.get_unpacked_list()
-            if _residue_type(res.get_resname()) is not None
+        chain_residues = chain.get_unpacked_list()
+        known_residues = [
+            residue
+            for residue in chain_residues
+            if _residue_type(residue.get_resname()) is not None
         ]
-        if not residues:
+        if not known_residues:
             continue
-        molecule_type = _molecule_type(residues)
+        molecule_type = _molecule_type(known_residues)
+        residues = [
+            residue
+            for residue in chain_residues
+            if _residue_type(residue.get_resname()) is not None
+            or _is_polymer_residue(residue, molecule_type)
+        ]
         # Identify missing residues in the structure
-        # (fill the sequence with 'X' residues in these regions)
+        # (fill the sequence with '-' characters in these regions)
         gaps = []
         rnumbers = [r.id[1] for r in residues]
         for i, rnum in enumerate(rnumbers[:-1]):
@@ -104,9 +129,9 @@ def AtomIterator(pdb_id, structure):
             for i, pregap, postgap in gaps:
                 if postgap > pregap:
                     gapsize = postgap - pregap - 1
-                    res_out.extend(_res2aacode(x) for x in residues[prev_idx:i])
+                    res_out.extend(_resname_to_letter(x) for x in residues[prev_idx:i])
                     prev_idx = i
-                    res_out.append("X" * gapsize)
+                    res_out.append("-" * gapsize)
                 else:
                     warnings.warn(
                         "Ignoring out-of-order residues after a gap",
@@ -114,14 +139,14 @@ def AtomIterator(pdb_id, structure):
                     )
                     # Keep the normal part, drop the out-of-order segment
                     # (presumably modified or hetatm residues, e.g. 3BEG)
-                    res_out.extend(_res2aacode(x) for x in residues[prev_idx:i])
+                    res_out.extend(_resname_to_letter(x) for x in residues[prev_idx:i])
                     break
             else:
                 # Last segment
-                res_out.extend(_res2aacode(x) for x in residues[prev_idx:])
+                res_out.extend(_resname_to_letter(x) for x in residues[prev_idx:])
         else:
             # No gaps
-            res_out = [_res2aacode(x) for x in residues]
+            res_out = [_resname_to_letter(x) for x in residues]
         record_id = f"{pdb_id}:{chn_id}"
         # ENH - model number in SeqRecord id if multiple models?
         # id = "Chain%s" % str(chain.id)
@@ -275,7 +300,9 @@ class PdbSeqresIterator(SequenceIterator):
 
             self.cache = []
             for chn_id, residues in sorted(chains.items()):
-                record = SeqRecord(Seq("".join(_res2aacode(res) for res in residues)))
+                record = SeqRecord(
+                    Seq("".join(_resname_to_letter(res) for res in residues))
+                )
                 record.annotations = {"chain": chn_id}
                 record.annotations["molecule_type"] = _molecule_type(residues)
                 if chn_id in metadata:
@@ -315,8 +342,9 @@ class PdbAtomIterator(SequenceIterator):
         The sequences are derived from the 3D structure (ATOM records), not the
         SEQRES lines in the PDB file header.
 
-        Unrecognised residues (e.g. "CSD") are omitted unless their position
-        is inferred as a gap, in which case it is represented by "X".
+        Unrecognized polymer residues are represented by "X"; non-polymer
+        residues such as waters are omitted. Missing internal residue numbers
+        are represented by "-".
 
         In addition to information from the PDB header (which is the same for
         all records), the following chain specific information is placed in the
@@ -327,7 +355,7 @@ class PdbAtomIterator(SequenceIterator):
         record.annotations["model"] = Model ID (typically zero)
 
         Where residues are missing from the structure, as indicated by
-        residue numbering, the sequence is filled in with 'X' characters to
+        residue numbering, the sequence is filled in with '-' characters to
         match the size of the missing region, and  None is included as the
         corresponding entry in the list record.annotations["residues"].
 
@@ -503,7 +531,9 @@ class CifSeqresIterator(SequenceIterator):
 
         records = []  # type: ignore
         for chn_id, residues in sorted(chains.items()):
-            record = SeqRecord(Seq("".join(_res2aacode(res) for res in residues)))
+            record = SeqRecord(
+                Seq("".join(_resname_to_letter(res) for res in residues))
+            )
             record.annotations = {"chain": chn_id}
             record.annotations["molecule_type"] = _molecule_type(residues)
             if chn_id in metadata:
@@ -541,8 +571,9 @@ class CifAtomIterator(SequenceIterator):
         The sequences are derived from the 3D structure (_atom_site.* fields)
         in the mmCIF file.
 
-        Unrecognised residues (e.g. "CSD") are omitted unless their position
-        is inferred as a gap, in which case it is represented by "X".
+        Unrecognized polymer residues are represented by "X"; non-polymer
+        residues such as waters are omitted. Missing internal residue numbers
+        are represented by "-".
 
         In addition to information from the PDB header (which is the same for
         all records), the following chain specific information is placed in the
@@ -553,7 +584,7 @@ class CifAtomIterator(SequenceIterator):
         record.annotations["model"] = Model ID (typically zero)
 
         Where residues are missing from the structure, as indicated by
-        residue numbering, the sequence is filled in with 'X' characters to
+        residue numbering, the sequence is filled in with '-' characters to
         match the size of the missing region, and  None is included as the
         corresponding entry in the list record.annotations["residues"].
 
