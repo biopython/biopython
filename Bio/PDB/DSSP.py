@@ -296,7 +296,7 @@ def _make_dssp_dict(handle):
             else:
                 raise ValueError(exc) from None
         res_id = (" ", resseq, icode)
-        dssp[(chainid, res_id)] = (
+        dssp[chainid, res_id] = (
             aa,
             ss,
             acc,
@@ -563,7 +563,7 @@ class DSSP(AbstractResiduePropertyMap):
                 O_NH_2_energy,
             )
 
-            dssp_map[(chain_id, res_id)] = dssp_vals
+            dssp_map[chain_id, res_id] = dssp_vals
             dssp_list.append(dssp_vals)
 
         if file_type == "MMCIF" and version(dssp_version) < version("4.0.0"):

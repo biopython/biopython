@@ -8666,8 +8666,7 @@ Pairwise sequence aligner with parameters
   open_right_deletion_score: -0.500000
   extend_right_deletion_score: 0.000000
   mode: local
-"""
-            % id(substitution_matrix),
+""" % id(substitution_matrix),
         )
         score = aligner.score(seq1, seq2)
         self.assertAlmostEqual(score, 3.0)
@@ -9286,8 +9285,7 @@ Pairwise sequence aligner with parameters
   open_right_deletion_score: -1.000000
   extend_right_deletion_score: 0.000000
   mode: local
-"""
-            % id(substitution_matrix),
+""" % id(substitution_matrix),
         )
         score = aligner.score(seq1, seq2)
         self.assertAlmostEqual(score, 3.0)
@@ -9617,8 +9615,7 @@ Pairwise sequence aligner with parameters
   open_right_deletion_score: -1.000000
   extend_right_deletion_score: 0.000000
   mode: local
-"""
-            % id(substitution_matrix),
+""" % id(substitution_matrix),
         )
         score = aligner.score(seq1, seq2)
         self.assertAlmostEqual(score, 3.0)
@@ -9951,8 +9948,7 @@ Pairwise sequence aligner with parameters
   open_right_deletion_score: -0.500000
   extend_right_deletion_score: 0.000000
   mode: local
-"""
-            % id(substitution_matrix),
+""" % id(substitution_matrix),
         )
         score = aligner.score(seq1, seq2)
         self.assertAlmostEqual(score, 3.0)
@@ -10566,8 +10562,7 @@ Pairwise sequence aligner with parameters
   open_right_deletion_score: -1.000000
   extend_right_deletion_score: 0.000000
   mode: local
-"""
-            % id(substitution_matrix),
+""" % id(substitution_matrix),
         )
         score = aligner.score(seq1, seq2)
         self.assertAlmostEqual(score, 3.0)
@@ -10899,8 +10894,7 @@ Pairwise sequence aligner with parameters
   open_right_deletion_score: -1.000000
   extend_right_deletion_score: 0.000000
   mode: local
-"""
-            % id(substitution_matrix),
+""" % id(substitution_matrix),
         )
         score = aligner.score(seq1, seq2)
         self.assertAlmostEqual(score, 3.0)
@@ -16970,8 +16964,7 @@ Pairwise sequence aligner with parameters
   open_right_deletion_score: -7.000000
   extend_right_deletion_score: -2.000000
   mode: global
-"""
-            % id(aligner.substitution_matrix),
+""" % id(aligner.substitution_matrix),
         )
         self.assertEqual(
             str(aligner.substitution_matrix[:, :]),
@@ -17015,8 +17008,7 @@ Pairwise sequence aligner with parameters
   open_right_deletion_score: -2.500000
   extend_right_deletion_score: -2.500000
   mode: global
-"""
-            % id(aligner.substitution_matrix),
+""" % id(aligner.substitution_matrix),
         )
         self.assertEqual(
             str(aligner.substitution_matrix[:, :]),
@@ -17060,8 +17052,7 @@ Pairwise sequence aligner with parameters
   open_right_deletion_score: -12.000000
   extend_right_deletion_score: -1.000000
   mode: global
-"""
-            % id(aligner.substitution_matrix),
+""" % id(aligner.substitution_matrix),
         )
         self.assertEqual(
             str(aligner.substitution_matrix[:, :]),

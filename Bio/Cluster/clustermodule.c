@@ -694,11 +694,11 @@ PyNode_repr(PyNode* self)
     return PyUnicode_FromString(string);
 }
 
-static char PyNode_left__doc__[] =
-"integer representing the first member of this node";
+PyDoc_STRVAR(PyNode_left__doc__,
+             "integer representing the first member of this node");
 
 static PyObject*
-PyNode_getleft(PyNode* self, void* closure)
+PyNode_getleft(PyNode* self, void* Py_UNUSED(closure))
 {
     int left = self->node.left;
 
@@ -706,7 +706,7 @@ PyNode_getleft(PyNode* self, void* closure)
 }
 
 static int
-PyNode_setleft(PyNode* self, PyObject* value, void* closure)
+PyNode_setleft(PyNode* self, PyObject* value, void* Py_UNUSED(closure))
 {
     long left = PyLong_AsLong(value);
 
@@ -715,11 +715,11 @@ PyNode_setleft(PyNode* self, PyObject* value, void* closure)
     return 0;
 }
 
-static char PyNode_right__doc__[] =
-"integer representing the second member of this node";
+PyDoc_STRVAR(PyNode_right__doc__,
+             "integer representing the second member of this node");
 
 static PyObject*
-PyNode_getright(PyNode* self, void* closure)
+PyNode_getright(PyNode* self, void* Py_UNUSED(closure))
 {
     int right = self->node.right;
 
@@ -727,7 +727,7 @@ PyNode_getright(PyNode* self, void* closure)
 }
 
 static int
-PyNode_setright(PyNode* self, PyObject* value, void* closure)
+PyNode_setright(PyNode* self, PyObject* value, void* Py_UNUSED(closure))
 {
     long right = PyLong_AsLong(value);
 
@@ -737,13 +737,13 @@ PyNode_setright(PyNode* self, PyObject* value, void* closure)
 }
 
 static PyObject*
-PyNode_getdistance(PyNode* self, void* closure)
+PyNode_getdistance(PyNode* self, void* Py_UNUSED(closure))
 {
     return PyFloat_FromDouble(self->node.distance);
 }
 
 static int
-PyNode_setdistance(PyNode* self, PyObject* value, void* closure)
+PyNode_setdistance(PyNode* self, PyObject* value, void* Py_UNUSED(closure))
 {
     const double distance = PyFloat_AsDouble(value);
 
@@ -752,22 +752,22 @@ PyNode_setdistance(PyNode* self, PyObject* value, void* closure)
     return 0;
 }
 
-static char PyNode_distance__doc__[] =
-"the distance between the two members of this node\n";
+PyDoc_STRVAR(PyNode_distance__doc__,
+             "the distance between the two members of this node\n");
 
 static PyGetSetDef PyNode_getset[] = {
     {"left",
-     (getter)PyNode_getleft,
-     (setter)PyNode_setleft,
-     PyNode_left__doc__, NULL},
+     .get = (getter)PyNode_getleft,
+     .set = (setter)PyNode_setleft,
+     .doc = PyNode_left__doc__},
     {"right",
-     (getter)PyNode_getright,
-     (setter)PyNode_setright,
-     PyNode_right__doc__, NULL},
+     .get = (getter)PyNode_getright,
+     .set = (setter)PyNode_setright,
+     .doc = PyNode_right__doc__},
     {"distance",
-     (getter)PyNode_getdistance,
-     (setter)PyNode_setdistance,
-     PyNode_distance__doc__, NULL},
+     .get = (getter)PyNode_getdistance,
+     .set = (setter)PyNode_setdistance,
+     .doc = PyNode_distance__doc__},
     {NULL, NULL, NULL, NULL, NULL}  /* Sentinel */
 };
 
@@ -779,41 +779,13 @@ static char PyNode_doc[] =
 
 static PyTypeObject PyNodeType = {
     PyVarObject_HEAD_INIT(NULL, 0)
-    "_cluster.Node",           /* tp_name */
-    sizeof(PyNode),            /* tp_basicsize */
-    0,                         /* tp_itemsize */
-    0,                         /* tp_dealloc */
-    0,                         /* tp_print */
-    0,                         /* tp_getattr */
-    0,                         /* tp_setattr */
-    0,                         /* tp_compare */
-    (reprfunc)PyNode_repr,     /* tp_repr */
-    0,                         /* tp_as_number */
-    0,                         /* tp_as_sequence */
-    0,                         /* tp_as_mapping */
-    0,                         /* tp_hash */
-    0,                         /* tp_call */
-    0,                         /* tp_str */
-    0,                         /* tp_getattro */
-    0,                         /* tp_setattro */
-    0,                         /* tp_as_buffer */
-    Py_TPFLAGS_DEFAULT | Py_TPFLAGS_BASETYPE,          /*tp_flags*/
-    PyNode_doc,                /* tp_doc */
-    0,                         /* tp_traverse */
-    0,                         /* tp_clear */
-    0,                         /* tp_richcompare */
-    0,                         /* tp_weaklistoffset */
-    0,                         /* tp_iter */
-    0,                         /* tp_iternext */
-    0,                         /* tp_methods */
-    0,                         /* tp_members */
-    PyNode_getset,             /* tp_getset */
-    0,                         /* tp_base */
-    0,                         /* tp_dict */
-    0,                         /* tp_descr_get */
-    0,                         /* tp_descr_set */
-    0,                         /* tp_dictoffset */
-    (initproc)PyNode_init,     /* tp_init */
+    .tp_name = "_cluster.Node",
+    .tp_basicsize = sizeof(PyNode),
+    .tp_repr = (reprfunc) PyNode_repr,
+    .tp_flags = Py_TPFLAGS_DEFAULT | Py_TPFLAGS_BASETYPE,
+    .tp_doc = PyNode_doc,
+    .tp_getset = PyNode_getset,
+    .tp_init = (initproc) PyNode_init,
 };
 
 typedef struct {
@@ -830,7 +802,7 @@ PyTree_dealloc(PyTree* self)
 }
 
 static PyObject*
-PyTree_new(PyTypeObject *type, PyObject* args, PyObject* kwds)
+PyTree_new(PyTypeObject *type, PyObject* args, PyObject* Py_UNUSED(kwds))
 {
     int i, j;
     int n;
@@ -971,7 +943,7 @@ PyTree_str(PyTree* self)
     return output;
 }
 
-static int
+static Py_ssize_t
 PyTree_length(PyTree *self)
 {
     return self->n;
@@ -1030,13 +1002,14 @@ PyTree_subscript(PyTree* self, PyObject* item)
 static PyMappingMethods PyTree_mapping = {
     (lenfunc)PyTree_length,           /* mp_length */
     (binaryfunc)PyTree_subscript,     /* mp_subscript */
+    NULL,                             /* mp_ass_subscript */
 };
 
-static char PyTree_scale__doc__[] =
+PyDoc_STRVAR(PyTree_scale__doc__,
 "mytree.scale()\n"
 "\n"
 "Scale the node distances in the tree such that they are all between one\n"
-"and zero.\n";
+"and zero.\n");
 
 static PyObject*
 PyTree_scale(PyTree* self)
@@ -1056,12 +1029,12 @@ PyTree_scale(PyTree* self)
     return Py_None;
 }
 
-static char PyTree_cut__doc__[] =
+PyDoc_STRVAR(PyTree_cut__doc__,
 "mytree.cut(nclusters) -> array\n"
 "\n"
 "Divide the elements in a hierarchical clustering result mytree into\n"
 "clusters, and return an array with the number of the cluster to which each\n"
-"element was assigned. The number of clusters is given by nclusters.\n";
+"element was assigned. The number of clusters is given by nclusters.\n");
 
 static PyObject*
 PyTree_cut(PyTree* self, PyObject* args)
@@ -1162,43 +1135,15 @@ static char PyTree_doc[] =
 
 static PyTypeObject PyTreeType = {
     PyVarObject_HEAD_INIT(NULL, 0)
-    "_cluster.Tree",             /* tp_name */
-    sizeof(PyTree),              /* tp_basicsize */
-    0,                           /* tp_itemsize */
-    (destructor)PyTree_dealloc,  /* tp_dealloc */
-    0,                           /* tp_print */
-    0,                           /* tp_getattr */
-    0,                           /* tp_setattr */
-    0,                           /* tp_compare */
-    0,                           /* tp_repr */
-    0,                           /* tp_as_number */
-    0,                           /* tp_as_sequence */
-    &PyTree_mapping,             /* tp_as_mapping */
-    0,                           /* tp_hash */
-    0,                           /* tp_call */
-    (reprfunc)PyTree_str,        /* tp_str */
-    0,                           /* tp_getattro */
-    0,                           /* tp_setattro */
-    0,                           /* tp_as_buffer */
-    Py_TPFLAGS_DEFAULT | Py_TPFLAGS_BASETYPE,          /*tp_flags*/
-    PyTree_doc,                  /* tp_doc */
-    0,                           /* tp_traverse */
-    0,                           /* tp_clear */
-    0,                           /* tp_richcompare */
-    0,                           /* tp_weaklistoffset */
-    0,                           /* tp_iter */
-    0,                           /* tp_iternext */
-    PyTree_methods,              /* tp_methods */
-    NULL,                        /* tp_members */
-    0,                           /* tp_getset */
-    0,                           /* tp_base */
-    0,                           /* tp_dict */
-    0,                           /* tp_descr_get */
-    0,                           /* tp_descr_set */
-    0,                           /* tp_dictoffset */
-    0,                           /* tp_init */
-    0,                           /* tp_alloc */
-    (newfunc)PyTree_new,         /* tp_new */
+    .tp_name = "_cluster.Tree",
+    .tp_basicsize = sizeof(PyTree),
+    .tp_dealloc = (destructor)PyTree_dealloc,
+    .tp_as_mapping = &PyTree_mapping,
+    .tp_str = (reprfunc)PyTree_str,
+    .tp_flags = Py_TPFLAGS_DEFAULT | Py_TPFLAGS_BASETYPE,
+    .tp_doc = PyTree_doc,
+    .tp_methods = PyTree_methods,
+    .tp_new = (newfunc)PyTree_new,
 };
 
 /* ========================================================================= */
@@ -1206,19 +1151,19 @@ static PyTypeObject PyTreeType = {
 /* ========================================================================= */
 
 /* version */
-static char version__doc__[] =
+PyDoc_STRVAR(version__doc__,
 "version() -> string\n"
 "\n"
-"Return the version number of the C Clustering Library as a string.\n";
+"Return the version number of the C Clustering Library as a string.\n");
 
 static PyObject*
-py_version(PyObject* self)
+py_version(PyObject* Py_UNUSED(self))
 {
     return PyUnicode_FromString( CLUSTERVERSION );
 }
 
 /* kcluster */
-static char kcluster__doc__[] =
+PyDoc_STRVAR(kcluster__doc__,
 "kcluster(data, nclusters, mask, weight, transpose, npass, method,\n"
 "         dist, clusterid) -> None\n"
 "\n"
@@ -1265,10 +1210,10 @@ static char kcluster__doc__[] =
 "   as an input variable, containing the initial condition from which\n"
 "   the EM algorithm should start. In this case, the k-means algorithm\n"
 "   is fully deterministic.\n"
-"\n";
+"\n");
 
 static PyObject*
-py_kcluster(PyObject* self, PyObject* args, PyObject* keywords)
+py_kcluster(PyObject* Py_UNUSED(self), PyObject* args, PyObject* keywords)
 {
     int nclusters = 2;
     int nrows, ncols;
@@ -1377,7 +1322,7 @@ exit:
 /* end of wrapper for kcluster */
 
 /* kmedoids */
-static char kmedoids__doc__[] =
+PyDoc_STRVAR(kmedoids__doc__,
 "kmedoids(distance, nclusters, npass, clusterid) -> error, nfound\n"
 "\n"
 "This function implements k-medoids clustering.\n"
@@ -1425,10 +1370,10 @@ static char kmedoids__doc__[] =
 "Return values:\n"
 " - error: the within-cluster sum of distances for the returned k-means\n"
 "   clustering solution;\n"
-" - nfound: the number of times this solution was found.\n";
+" - nfound: the number of times this solution was found.\n");
 
 static PyObject*
-py_kmedoids(PyObject* self, PyObject* args, PyObject* keywords)
+py_kmedoids(PyObject* Py_UNUSED(self), PyObject* args, PyObject* keywords)
 {
     int nclusters = 2;
     Distancematrix distances = {0};
@@ -1498,7 +1443,7 @@ exit:
 /* end of wrapper for kmedoids */
 
 /* treecluster */
-static char treecluster__doc__[] =
+PyDoc_STRVAR(treecluster__doc__,
 "treecluster(tree, data, mask, weight, transpose, dist, method,\n"
 "            distancematrix) -> None\n"
 "\n"
@@ -1581,10 +1526,10 @@ static char treecluster__doc__[] =
 "Pairwise centroid-linkage clustering can be calculated only from the data\n"
 "and not from the distance matrix.\n"
 "Pairwise single-, maximum-, and average-linkage clustering can be\n"
-"calculated from either the data or from the distance matrix.\n";
+"calculated from either the data or from the distance matrix.\n");
 
 static PyObject*
-py_treecluster(PyObject* self, PyObject* args, PyObject* keywords)
+py_treecluster(PyObject* Py_UNUSED(self), PyObject* args, PyObject* keywords)
 {
     Data data = {0};
     Mask mask = {0};
@@ -1712,7 +1657,7 @@ exit:
 /* end of wrapper for treecluster */
 
 /* somcluster */
-static char somcluster__doc__[] =
+PyDoc_STRVAR(somcluster__doc__,
 "somcluster(clusterid, celldata, data, mask, weight, transpose,\n"
 "           inittau, niter, dist) -> None\n"
 "\n"
@@ -1758,10 +1703,10 @@ static char somcluster__doc__[] =
 "   - dist == 'u': uncentered correlation\n"
 "   - dist == 'x': absolute uncentered correlation\n"
 "   - dist == 's': Spearman's rank correlation\n"
-"   - dist == 'k': Kendall's tau\n";
+"   - dist == 'k': Kendall's tau\n");
 
 static PyObject*
-py_somcluster(PyObject* self, PyObject* args, PyObject* keywords)
+py_somcluster(PyObject* Py_UNUSED(self), PyObject* args, PyObject* keywords)
 {
     int nrows;
     int ncols;
@@ -1858,7 +1803,7 @@ exit:
 /* end of wrapper for somcluster */
 
 /* clusterdistance */
-static char clusterdistance__doc__[] =
+PyDoc_STRVAR(clusterdistance__doc__,
 "clusterdistance(data, mask, weight, index1, index2, dist, method,\n"
 "                transpose) -> distance between two clusters\n"
 "\n"
@@ -1905,10 +1850,10 @@ static char clusterdistance__doc__[] =
 "\n"
 "   - if equal to 0: clusters of rows are considered;\n"
 "   - if equal to 1: clusters of columns are considered.\n"
-"\n";
+"\n");
 
 static PyObject*
-py_clusterdistance(PyObject* self, PyObject* args, PyObject* keywords)
+py_clusterdistance(PyObject* Py_UNUSED(self), PyObject* args, PyObject* keywords)
 {
     double distance;
     int nrows;
@@ -1995,7 +1940,7 @@ exit:
 /* end of wrapper for clusterdistance */
 
 /* clustercentroids */
-static char clustercentroids__doc__[] =
+PyDoc_STRVAR(clustercentroids__doc__,
 "clustercentroids(data, mask, clusterid, method, transpose) -> cdata, cmask\n"
 "\n"
 "The clustercentroids routine calculates the cluster centroids, given to\n"
@@ -2025,10 +1970,10 @@ static char clustercentroids__doc__[] =
 "   nrows x nclusters.\n"
 "\n"
 " - cmask: 2D array of integers describing, upon return,  which elements\n"
-"   in cdata, if any, are missing.\n";
+"   in cdata, if any, are missing.\n");
 
 static PyObject*
-py_clustercentroids(PyObject* self, PyObject* args, PyObject* keywords)
+py_clustercentroids(PyObject* Py_UNUSED(self), PyObject* args, PyObject* keywords)
 {
     int nrows;
     int ncols;
@@ -2132,7 +2077,7 @@ exit:
 /* end of wrapper for clustercentroids */
 
 /* distancematrix */
-static char distancematrix__doc__[] =
+PyDoc_STRVAR(distancematrix__doc__,
 "distancematrix(data, mask, weight, transpose, dist, distancematrix)\n"
 "              -> None\n"
 "\n"
@@ -2177,10 +2122,10 @@ static char distancematrix__doc__[] =
 "    [0.\t1.\t7.\t4.]\n"
 "    [1.\t0.\t3.\t2.]\n"
 "    [7.\t3.\t0.\t6.]\n"
-"    [4.\t2.\t6.\t0.]\n";
+"    [4.\t2.\t6.\t0.]\n");
 
 static PyObject*
-py_distancematrix(PyObject* self, PyObject* args, PyObject* keywords)
+py_distancematrix(PyObject* Py_UNUSED(self), PyObject* args, PyObject* keywords)
 {
     PyObject* list;
     Distancematrix distances = {0};
@@ -2254,7 +2199,7 @@ exit:
 /* end of wrapper for distancematrix */
 
 /* pca */
-static char pca__doc__[] =
+PyDoc_STRVAR(pca__doc__,
 "pca(data, columnmean, coordinates, pc, eigenvalues) -> None\n"
 "\n"
 "This function calculates the principal component decomposition\n"
@@ -2284,10 +2229,10 @@ static char pca__doc__[] =
 "\n"
 "   columnmean + dot(coordinates, pc)\n"
 "\n"
-"recreates the data matrix.\n";
+"recreates the data matrix.\n");
 
 static PyObject*
-py_pca(PyObject* self, PyObject* args)
+py_pca(PyObject* Py_UNUSED(self), PyObject* args)
 {
     Py_buffer eigenvalues = {0};
     double** u;
@@ -2382,7 +2327,11 @@ exit:
 
 
 static struct PyMethodDef cluster_methods[] = {
-    {"version", (PyCFunction) py_version, METH_NOARGS, version__doc__},
+    {"version",
+     (PyCFunction) py_version,
+     METH_NOARGS,
+     version__doc__
+    },
     {"kcluster",
      (PyCFunction) py_kcluster,
      METH_VARARGS | METH_KEYWORDS,
@@ -2423,7 +2372,7 @@ static struct PyMethodDef cluster_methods[] = {
      METH_VARARGS | METH_KEYWORDS,
      pca__doc__
     },
-    {NULL, NULL, 0, NULL} /* sentinel */
+    {NULL, NULL, 0, NULL}  /* Sentinel */
 };
 
 /* ========================================================================= */
@@ -2432,14 +2381,10 @@ static struct PyMethodDef cluster_methods[] = {
 
 static struct PyModuleDef moduledef = {
     PyModuleDef_HEAD_INIT,
-    "_cluster",
-    "C Clustering Library",
-    -1,
-    cluster_methods,
-    NULL,
-    NULL,
-    NULL,
-    NULL
+    .m_name = "_cluster",
+    .m_doc = "C Clustering Library",
+    .m_size = -1,
+    .m_methods = cluster_methods,
 };
 
 PyObject *

@@ -100,7 +100,7 @@ static PyObject* _create_bytes_object(PyObject* o)
  * equivalent function in pairwise2. Please see there for algorithm
  * documentation.
  */
-static PyObject *cpairwise2__make_score_matrix_fast(PyObject *self,
+static PyObject *cpairwise2__make_score_matrix_fast(PyObject *Py_UNUSED(self),
                                                     PyObject *args)
 {
     int i;
@@ -410,7 +410,7 @@ static PyObject *cpairwise2__make_score_matrix_fast(PyObject *self,
     return py_retval;
 }
 
-static PyObject *cpairwise2_rint(PyObject *self, PyObject *args,
+static PyObject *cpairwise2_rint(PyObject *Py_UNUSED(self), PyObject *args,
                                  PyObject *keywds)
 {
     double x;
@@ -436,7 +436,7 @@ static PyMethodDef cpairwise2Methods[] = {
     {"_make_score_matrix_fast",
      (PyCFunction)cpairwise2__make_score_matrix_fast, METH_VARARGS, ""},
     {"rint", (PyCFunction)cpairwise2_rint, METH_VARARGS|METH_KEYWORDS, ""},
-    {NULL, NULL, 0, NULL}
+    {NULL, NULL, 0, NULL}  /* Sentinel */
 };
 
 static char cpairwise2__doc__[] =
@@ -447,15 +447,11 @@ static char cpairwise2__doc__[] =
 #if PY_MAJOR_VERSION >= 3
 
 static struct PyModuleDef moduledef = {
-        PyModuleDef_HEAD_INIT,
-        "cpairwise2",
-        cpairwise2__doc__,
-        -1,
-        cpairwise2Methods,
-        NULL,
-        NULL,
-        NULL,
-        NULL
+  PyModuleDef_HEAD_INIT,
+  .m_name = "cpairwise2",
+  .m_doc = cpairwise2__doc__,
+  .m_size = -1,
+  .m_methods = cpairwise2Methods,
 };
 
 PyObject *

@@ -5,9 +5,7 @@
 setuptools
 wheel
 
-# Style (for RST linting)
-# Most style dependencies are handled by pre-commit.
-black==24.10.0
+## Style is all via pre-commit
 
 ## Coverage
 coverage
@@ -25,5 +23,3 @@ rdflib
 reportlab
 scipy
 
-# Static type checking
-mypy
