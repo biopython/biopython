@@ -517,7 +517,7 @@ class _FeatureConsumer(_BaseGenBankConsumer):
 
         for identifier in identifiers.split(","):
             identifier = identifier.strip()
-            if not identifier or identifier == "":
+            if not identifier:
                 # Empty identifier (trailing comma etc.)
                 continue
             dbxref = f"{database}:{identifier}"
