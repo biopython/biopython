@@ -486,6 +486,24 @@ class _FeatureConsumer(_BaseGenBankConsumer):
 
             DBLINK      Project: 28471
 
+        Multiple identifiers from external databases are converted into
+        separate dbxref strings, e.g.::
+
+            DBLINK      BioProject: PRJNA39555
+                        Sequence Read Archive: SRX001885, SRX001121, SRX001531, SRX001530,
+                        SRX001529
+
+        results in the following dbxref list in the SeqRecord object::
+
+            [
+                "BioProject:PRJNA39555",
+                "Sequence Read Archive:SRX001885",
+                "Sequence Read Archive:SRX001121",
+                "Sequence Read Archive:SRX001531",
+                "Sequence Read Archive:SRX001530",
+                "Sequence Read Archive:SRX001529",
+            ]
+
         """
         # During the transition period with both PROJECT and DBLINK lines,
         # we don't want to add the same cross reference twice.
