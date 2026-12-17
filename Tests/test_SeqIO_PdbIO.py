@@ -331,8 +331,9 @@ class TestNucleotideRecords(unittest.TestCase):
             ("pdb-atom", _pdb_text(mixed)),
             ("cif-atom", _cif_text(mixed)),
         ):
-            with self.subTest(format=parser), self.assertRaisesRegex(
-                ValueError, "Mixed molecule types"
+            with (
+                self.subTest(format=parser),
+                self.assertRaisesRegex(ValueError, "Mixed molecule types"),
             ):
                 list(SeqIO.parse(io.StringIO(text), parser))
 
@@ -344,8 +345,9 @@ class TestNucleotideRecords(unittest.TestCase):
             ("pdb-atom", _pdb_text(mixed)),
             ("cif-atom", _cif_text(mixed)),
         ):
-            with self.subTest(format=parser), self.assertRaisesRegex(
-                ValueError, "Mixed molecule types"
+            with (
+                self.subTest(format=parser),
+                self.assertRaisesRegex(ValueError, "Mixed molecule types"),
             ):
                 list(SeqIO.parse(io.StringIO(text), parser))
 
