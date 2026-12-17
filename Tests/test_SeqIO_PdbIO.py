@@ -4,6 +4,7 @@
 # as part of this package.
 """Tests for SeqIO PdbIO module."""
 
+import io
 import unittest
 import warnings
 
@@ -25,6 +26,82 @@ except ImportError:
 from Bio import BiopythonParserWarning
 from Bio import SeqIO
 from Bio.PDB.PDBExceptions import PDBConstructionWarning
+
+DNA_RESIDUES = (
+    "DC",
+    "DG",
+    "DC",
+    "DG",
+    "DA",
+    "DA",
+    "DT",
+    "DT",
+    "DC",
+    "DG",
+    "DC",
+    "DG",
+)
+DNA_SEQUENCE = "CGCGAATTCGCG"
+RNA_RESIDUES = ("A", "C", "G", "U")
+
+
+def _pdb_text(residues):
+    """Build a minimal PDB entry containing one atom per residue."""
+    lines = ["HEADER    NUCLEIC ACID".ljust(62) + "6BNA\n"]
+    lines.append(f"SEQRES   1 A {len(residues):4d}  {' '.join(residues)}\n")
+    for serial, residue in enumerate(residues, 1):
+        lines.append(
+            f"ATOM  {serial:5d}  P   {residue:>3} A{serial:4d}    "
+            f"{serial:8.3f}{0.0:8.3f}{0.0:8.3f}{1.0:6.2f}{20.0:6.2f}"
+            "          P\n"
+        )
+    return "".join(lines)
+
+
+def _cif_text(residues):
+    """Build a minimal mmCIF entry containing sequence and atom records."""
+    lines = [
+        "data_6BNA\n",
+        "_entry.id 6BNA\n",
+        "_exptl.entry_id 6BNA\n",
+        "loop_\n",
+        "_pdbx_poly_seq_scheme.asym_id\n",
+        "_pdbx_poly_seq_scheme.mon_id\n",
+    ]
+    lines.extend(f"A {residue}\n" for residue in residues)
+    lines.extend(
+        [
+            "#\n",
+            "loop_\n",
+            "_atom_site.group_PDB\n",
+            "_atom_site.id\n",
+            "_atom_site.type_symbol\n",
+            "_atom_site.label_atom_id\n",
+            "_atom_site.label_alt_id\n",
+            "_atom_site.label_comp_id\n",
+            "_atom_site.label_asym_id\n",
+            "_atom_site.label_entity_id\n",
+            "_atom_site.label_seq_id\n",
+            "_atom_site.pdbx_PDB_ins_code\n",
+            "_atom_site.Cartn_x\n",
+            "_atom_site.Cartn_y\n",
+            "_atom_site.Cartn_z\n",
+            "_atom_site.occupancy\n",
+            "_atom_site.B_iso_or_equiv\n",
+            "_atom_site.auth_seq_id\n",
+            "_atom_site.auth_asym_id\n",
+            "_atom_site.auth_comp_id\n",
+            "_atom_site.auth_atom_id\n",
+            "_atom_site.pdbx_PDB_model_num\n",
+        ]
+    )
+    for serial, residue in enumerate(residues, 1):
+        lines.append(
+            f"ATOM {serial} P P . {residue} A 1 {serial} ? "
+            f"{serial}.0 0.0 0.0 1.0 20.0 {serial} A {residue} P 1\n"
+        )
+    lines.append("#\n")
+    return "".join(lines)
 
 
 def SeqresTestGenerator(extension, parser):
@@ -63,6 +140,7 @@ def SeqresTestGenerator(extension, parser):
             for chain, chn_id in zip(chains, "ABCDE"):
                 self.assertEqual(chain.id, "2BEG:" + chn_id)
                 self.assertEqual(chain.annotations["chain"], chn_id)
+                self.assertEqual(chain.annotations["molecule_type"], "protein")
                 self.assertEqual(chain.seq, actual_seq)
 
         def test_seqres_read(self):
@@ -74,6 +152,7 @@ def SeqresTestGenerator(extension, parser):
             chain = SeqIO.read("PDB/1A8O." + extension, parser)
             self.assertEqual(chain.id, "1A8O:A")
             self.assertEqual(chain.annotations["chain"], "A")
+            self.assertEqual(chain.annotations["molecule_type"], "protein")
             self.assertEqual(
                 chain.seq,
                 "MDIRQGPKEPFRDYVDRFYKTLRAEQASQEVKNWMTETLLVQNANPD"
@@ -116,6 +195,7 @@ def AtomTestGenerator(extension, parser):
                 self.assertEqual(chain.id, "2BEG:" + chn_id)
                 self.assertEqual(chain.annotations["chain"], chn_id)
                 self.assertEqual(chain.annotations["model"], 0)
+                self.assertEqual(chain.annotations["molecule_type"], "protein")
                 self.assertEqual(chain.seq, actual_seq)
 
             with warnings.catch_warnings():
@@ -141,6 +221,7 @@ def AtomTestGenerator(extension, parser):
             self.assertEqual(chain.id, "1A8O:A")
             self.assertEqual(chain.annotations["chain"], "A")
             self.assertEqual(chain.annotations["model"], 0)
+            self.assertEqual(chain.annotations["molecule_type"], "protein")
             self.assertEqual(
                 chain.seq,
                 "MDIRQGPKEPFRDYVDRFYKTLRAEQASQEVKNWMTETLLVQNANPDCKTIL"
@@ -160,10 +241,15 @@ class TestPdbAtom(AtomTestGenerator("pdb", "pdb-atom")):
             warnings.simplefilter("ignore", BiopythonParserWarning)
             chains = list(SeqIO.parse("PDB/1LCD.pdb", "pdb-atom"))
 
-        self.assertEqual(len(chains), 1)
+        self.assertEqual(len(chains), 3)
         self.assertEqual(
             chains[0].seq, "MKPVTLYDVAEYAGVSYQTVSRVVNQASHVSAKTREKVEAAMAELNYIPNR"
         )
+        self.assertEqual(chains[0].annotations["molecule_type"], "protein")
+        self.assertEqual(chains[1].seq, "AATTGTGAGCG")
+        self.assertEqual(chains[1].annotations["molecule_type"], "DNA")
+        self.assertEqual(chains[2].seq, "CGCTCACAATT")
+        self.assertEqual(chains[2].annotations["molecule_type"], "DNA")
 
     def test_atom_read_noheader(self):
         """Read a single-chain PDB without a header by ATOM entries."""
@@ -196,6 +282,72 @@ class TestCifAtom(AtomTestGenerator("cif", "cif-atom")):
             chain.seq,
             "MDIRQGPKEPFRDYVDRFYKTLRAEQASQEVKNWMTETLLVQNANPDCKTILKALGPGATLEEMMTACQG",
         )
+
+
+class TestNucleotideRecords(unittest.TestCase):
+    """Test DNA and RNA handling across PDB and mmCIF iterators."""
+
+    def test_dna_seqres_and_atom(self):
+        entries = (
+            ("pdb", _pdb_text(DNA_RESIDUES)),
+            ("cif", _cif_text(DNA_RESIDUES)),
+        )
+        for extension, text in entries:
+            for parser in (extension + "-seqres", extension + "-atom"):
+                with self.subTest(format=parser):
+                    records = list(SeqIO.parse(io.StringIO(text), parser))
+                    self.assertEqual(len(records), 1)
+                    self.assertEqual(str(records[0].seq), DNA_SEQUENCE)
+                    self.assertEqual(records[0].annotations["molecule_type"], "DNA")
+
+    def test_rna_seqres_and_atom(self):
+        entries = (
+            ("pdb", _pdb_text(RNA_RESIDUES)),
+            ("cif", _cif_text(RNA_RESIDUES)),
+        )
+        for extension, text in entries:
+            for parser in (extension + "-seqres", extension + "-atom"):
+                with self.subTest(format=parser):
+                    records = list(SeqIO.parse(io.StringIO(text), parser))
+                    self.assertEqual(len(records), 1)
+                    self.assertEqual(str(records[0].seq), "ACGU")
+                    self.assertEqual(records[0].annotations["molecule_type"], "RNA")
+
+    def test_unknown_seqres_residue(self):
+        for parser, text in (
+            ("pdb-seqres", _pdb_text(("ALA", "UNK"))),
+            ("cif-seqres", _cif_text(("ALA", "UNK"))),
+        ):
+            with self.subTest(format=parser):
+                record = SeqIO.read(io.StringIO(text), parser)
+                self.assertEqual(str(record.seq), "AX")
+                self.assertEqual(record.annotations["molecule_type"], "protein")
+
+    def test_mixed_molecule_types_raise(self):
+        mixed = ("DA", "ALA")
+        for parser, text in (
+            ("pdb-seqres", _pdb_text(mixed)),
+            ("cif-seqres", _cif_text(mixed)),
+            ("pdb-atom", _pdb_text(mixed)),
+            ("cif-atom", _cif_text(mixed)),
+        ):
+            with self.subTest(format=parser), self.assertRaisesRegex(
+                ValueError, "Mixed molecule types"
+            ):
+                list(SeqIO.parse(io.StringIO(text), parser))
+
+    def test_mixed_dna_and_rna_raise(self):
+        mixed = ("DA", "A")
+        for parser, text in (
+            ("pdb-seqres", _pdb_text(mixed)),
+            ("cif-seqres", _cif_text(mixed)),
+            ("pdb-atom", _pdb_text(mixed)),
+            ("cif-atom", _cif_text(mixed)),
+        ):
+            with self.subTest(format=parser), self.assertRaisesRegex(
+                ValueError, "Mixed molecule types"
+            ):
+                list(SeqIO.parse(io.StringIO(text), parser))
 
 
 if __name__ == "__main__":
