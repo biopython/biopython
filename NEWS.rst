@@ -13,8 +13,10 @@ The latest news is at the top of this file.
 (In progress, not yet released): Biopython 1.90
 ===============================================
 
-This release of Biopython supports Python 3.11, 3.12, 3.13, 3.14 and 3.15.
-It has also been tested on PyPy3.10 v7.3.19, as well as on Windows for ARM64.
+This release of Biopython supports Python 3.10, 3.11, 3.12, 3.13, 3.14 and
+3.15. It has also been tested on PyPy3.10 v7.3.19, as well as Python 3.11+ on
+Windows for ARM64. Python 3.10 is approaching end of life, our support for it
+is now deprecated.
 
 16 December 2026: Biopython 1.89
 ================================

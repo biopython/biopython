@@ -494,7 +494,7 @@ class Scop:
 
         for p in self._sunidDict.values():
             for c in p.children:
-                cur.execute("INSERT INTO hie VALUES (?,?)", (p.sunid, c.sunid))
+                cur.execute("INSERT INTO hie VALUES (%s,%s)", (p.sunid, c.sunid))
 
     def write_cla_sql(self, handle):
         """Write CLA data to SQL database."""
@@ -853,7 +853,7 @@ class Astral:
             return self.fasta_dict[domain].seq
         else:
             cur = self.db_handle.cursor()
-            cur.execute("SELECT seq FROM astral WHERE sid=%s", domain)
+            cur.execute("SELECT seq FROM astral WHERE sid=%s", (domain,))
             return Seq(cur.fetchone()[0])
 
     def getSeq(self, domain):
@@ -903,7 +903,7 @@ class Astral:
             for d in self.domainsClusteredById(i):
                 cur.execute(
                     "UPDATE astral SET id" + str(i) + "=1  WHERE sid=%s",  # noqa: S608
-                    d.sid,
+                    (d.sid,),
                 )
 
         for ev in astralEvs:
@@ -914,5 +914,5 @@ class Astral:
                     "UPDATE astral SET "  # noqa: S608
                     + astralEv_to_sql[ev]
                     + "=1  WHERE sid=%s",
-                    d.sid,
+                    (d.sid,),
                 )
