@@ -16,6 +16,11 @@ The latest news is at the top of this file.
 This release of Biopython supports Python 3.11, 3.12, 3.13, 3.14 and 3.15.
 It has also been tested on PyPy3.10 v7.3.19, as well as on Windows for ARM64.
 
+Many thanks to the Biopython developers and community for making this release
+possible, especially the following contributors:
+
+- Aarif Mahdi (first contribution)
+
 16 December 2026: Biopython 1.89
 ================================
 
