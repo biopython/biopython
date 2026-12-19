@@ -17,6 +17,7 @@ Bio.SeqIO.
 """
 
 import json
+import operator
 import re
 import urllib.parse
 from http.client import HTTPResponse
@@ -97,20 +98,17 @@ class _UniProtSearchResults:
 
     def __getitem__(self, index):
         if isinstance(index, slice):
-            start, stop, step = index.indices(len(self))
-            # The assertions below should be guaranteed by the indices method
-            assert 0 <= start < len(self) and 0 <= stop <= len(self)
-            if step > 0:
-                if start <= stop and stop > 0:
-                    self._fetch_for(stop - 1)
-            else:
-                # If start is 0 and step is negative, the slice is empty
-                if start >= stop and start > 0:
-                    self._fetch_for(start)
-        elif isinstance(index, int):
-            if index not in range(-len(self), len(self)):
-                raise IndexError("Index out of bounds.")
-            self._fetch_for(index % len(self))
+            indices = range(*index.indices(len(self)))
+            if not indices:
+                return []
+            self._fetch_for(max(indices[0], indices[-1]))
+            return [self.results_cache[i] for i in indices]
+
+        index = operator.index(index)
+        if index not in range(-len(self), len(self)):
+            raise IndexError("Index out of bounds.")
+        index %= len(self)
+        self._fetch_for(index)
         return self.results_cache[index]
 
 
