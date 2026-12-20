@@ -81,6 +81,7 @@ please open an issue on GitHub or mention it on the mailing list.
 - Bryan Brancotte <https://github.com/bryan-brancotte>
 - Bryan Lunt <https://github.com/bryan-lunt>
 - Caio Fontes <https://github.com/Caiofcas>
+- Calvin Martin <https://github.com/cmart280-CM>
 - Cam McMenamie <https://github.com/kamurani>
 - Carlos Pena <https://github.com/carlosp420>
 - Carlos Ríos <https://github.com/Crosvera>
