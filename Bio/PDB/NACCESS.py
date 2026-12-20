@@ -31,7 +31,12 @@ from Bio.PDB.PDBIO import PDBIO
 
 
 def run_naccess(
-    model, pdb_file, probe_size=None, z_slice=None, naccess="naccess", temp_path="/tmp/"
+    model,
+    pdb_file,
+    probe_size=None,
+    z_slice=None,
+    naccess="naccess",
+    temp_path="/tmp/",  # noqa: S108
 ):
     """Run naccess for a pdb file."""
     # make temp directory;
@@ -97,7 +102,7 @@ def process_rsa_data(rsa_data):
             resseq = int(line[9:13])
             icode = line[13]
             res_id = (" ", resseq, icode)
-            naccess_rel_dict[(chain_id, res_id)] = {
+            naccess_rel_dict[chain_id, res_id] = {
                 "res_name": res_name,
                 "all_atoms_abs": float(line[16:22]),
                 "all_atoms_rel": float(line[23:28]),
@@ -133,7 +138,11 @@ class NACCESS(AbstractResiduePropertyMap):
     """Define NACCESS class for residue properties map."""
 
     def __init__(
-        self, model, pdb_file=None, naccess_binary="naccess", tmp_directory="/tmp"
+        self,
+        model,
+        pdb_file=None,
+        naccess_binary="naccess",
+        tmp_directory="/tmp",  # noqa: S108
     ):
         """Initialize the class."""
         res_data, atm_data = run_naccess(
@@ -149,10 +158,10 @@ class NACCESS(AbstractResiduePropertyMap):
             for res in chain:
                 res_id = res.get_id()
                 if (chain_id, res_id) in naccess_dict:
-                    item = naccess_dict[(chain_id, res_id)]
+                    item = naccess_dict[chain_id, res_id]
                     res_name = item["res_name"]
                     assert res_name == res.get_resname()
-                    property_dict[(chain_id, res_id)] = item
+                    property_dict[chain_id, res_id] = item
                     property_keys.append((chain_id, res_id))
                     property_list.append((res, item))
                     res.xtra["EXP_NACCESS"] = item
@@ -167,7 +176,11 @@ class NACCESS_atomic(AbstractAtomPropertyMap):
     """Define NACCESS atomic class for atom properties map."""
 
     def __init__(
-        self, model, pdb_file=None, naccess_binary="naccess", tmp_directory="/tmp"
+        self,
+        model,
+        pdb_file=None,
+        naccess_binary="naccess",
+        tmp_directory="/tmp",  # noqa: S108
     ):
         """Initialize the class."""
         res_data, atm_data = run_naccess(

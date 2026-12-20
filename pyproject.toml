@@ -7,7 +7,7 @@ name = "biopython"
 dynamic = ["version"]
 description = "Freely available tools for computational molecular biology."
 readme = "README.rst"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = "LicenseRef-Biopython-License-Agreement"
 license-files = ["LICENSE.rst"]
 authors = [
@@ -20,7 +20,6 @@ classifiers = [
     "Operating System :: OS Independent",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -46,12 +45,15 @@ order_by_type=false
 [tool.ruff.lint]
 isort.force-single-line=true
 isort.order-by-type=false
-extend-select=["B","C4","D","ISC","UP","S307"]
+# Can't use "S" for just "S###" from flake8-bandit due to "SIM###" etc.
+extend-select=["B","C4","D","ISC","UP","S1", "S2", "S3", "S4", "S5", "S6", "S7"]
 extend-ignore=[
     # Core flake8 including pydocstyle
     "E501","F401","F841","D105","D2","D4",
     # Bugbear
     "B007","B009","B010","B028","B904","B905",
+    # Bandit
+    "S101","S105","S110","S301","S310","S311","S314","S317","S318","S404","S603","S605","S607",
     # Others
     "N999","RUF022","RUF023","UP031",
 ]

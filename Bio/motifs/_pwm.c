@@ -20,10 +20,6 @@ calculate(const char sequence[], Py_ssize_t m, double* matrix, Py_ssize_t n,
     double score;
     int ok;
     float* p = scores;
-#ifndef NAN
-    float NAN = 0.0;
-    NAN /= NAN;
-#endif
 
     for (i = 0; i < n; i++)
     {
@@ -55,7 +51,7 @@ calculate(const char sequence[], Py_ssize_t m, double* matrix, Py_ssize_t n,
             }
         }
         if (ok) *p = (float)score;
-        else *p = NAN;
+        else *p = Py_NAN;
         p++;
     }
 }
@@ -144,15 +140,15 @@ exit:
     return 0;
 }
 
-static char calculate__doc__[] =
+PyDoc_STRVAR(calculate__doc__,
 "    calculate(sequence, pwm, scores)\n"
 "\n"
 "This function calculates the position-weight matrix scores for all\n"
 "positions along the sequence for position-weight matrix pwm, and stores\n"
-"them in the provided numpy array scores.\n";
+"them in the provided numpy array scores.\n");
 
 static PyObject*
-py_calculate(PyObject* self, PyObject* args, PyObject* keywords)
+py_calculate(PyObject* Py_UNUSED(self), PyObject* args, PyObject* keywords)
 {
     const char* sequence;
     static char* kwlist[] = {"sequence", "matrix", "scores", NULL};
@@ -194,19 +190,15 @@ static struct PyMethodDef methods[] = {
     METH_VARARGS | METH_KEYWORDS,
     PyDoc_STR(calculate__doc__),
    },
-   {NULL, NULL, 0, NULL} /* sentinel */
+   {NULL, NULL, 0, NULL}  /* Sentinel */
 };
 
 static struct PyModuleDef moduledef = {
     PyModuleDef_HEAD_INIT,
-    "_pwm",
-    PyDoc_STR("Fast calculations involving position-weight matrices"),
-    -1,
-    methods,
-    NULL,
-    NULL,
-    NULL,
-    NULL
+    .m_name = "_pwm",
+    .m_doc = PyDoc_STR("Fast calculations involving position-weight matrices"),
+    .m_size = -1,
+    .m_methods = methods,
 };
 
 PyObject*

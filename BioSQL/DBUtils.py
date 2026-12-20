@@ -34,7 +34,8 @@ class Generic_dbutils:
         """Return the last used id for a table."""
         # XXX: Unsafe without transactions isolation
         table = self.tname(table)
-        sql = f"select max({table}_id) from {table}"
+        # Can't bind column or table names via parameters:
+        sql = f"select max({table}_id) from {table}"  # noqa: S608
         cursor.execute(sql)
         rv = cursor.fetchone()
         return rv[0]

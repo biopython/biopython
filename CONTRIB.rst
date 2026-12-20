@@ -10,6 +10,7 @@ People are listed alphabetically, as verified with Unix sort::
 This is certainly not comprehensive, and if you've been overlooked (sorry!),
 please open an issue on GitHub or mention it on the mailing list.
 
+- Aarif Mahdi <https://github.com/aarifmahdi>
 - Aaron Gallagher <habnabit at gmail>
 - Aaron Kitzmiller <https://github.com/aaronk>
 - Aaron Rosenfeld <https://github.com/arosenfeld>

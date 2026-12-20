@@ -125,8 +125,8 @@ def qblast(
                       off when sequence length is > 30 residues. Default: None.
      - service        plain, psi, phi, rpsblast, megablast (lower case)
 
-    This function does no checking of the validity of the parameters
-    and passes the values to the server as is.  More help is available at:
+    This function validates only the ``program`` parameter.
+    More help is available at:
     https://blast.ncbi.nlm.nih.gov/doc/blast-help/urlapi.html
 
     """

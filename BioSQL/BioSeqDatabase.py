@@ -793,7 +793,7 @@ class BioSeqDatabase:
                     "OR (accession = '%s' AND version = '%s' AND biodatabase_id = '%s')"
                 )
                 self.adaptor.execute(
-                    sql % (gi, self.dbid, accession, version, self.dbid)
+                    sql, (gi, self.dbid, accession, version, self.dbid)
                 )
                 if self.adaptor.cursor.fetchone():
                     raise self.adaptor.conn.IntegrityError(

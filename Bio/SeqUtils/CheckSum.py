@@ -126,7 +126,7 @@ def seguid(seq):
     import base64
     import hashlib
 
-    m = hashlib.sha1()
+    m = hashlib.sha1()  # noqa: S324
     try:
         # Assume it's a Seq object
         seq = bytes(seq)

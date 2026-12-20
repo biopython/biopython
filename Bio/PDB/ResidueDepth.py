@@ -532,7 +532,7 @@ def get_surface(model, MSMS="msms"):
     msms_tmp = tempfile.NamedTemporaryFile(delete=False).name
     MSMS = MSMS + " -probe_radius 1.5 -if %s -of %s > " + msms_tmp
     make_surface = MSMS % (xyz_tmp, surface_tmp)
-    subprocess.call(make_surface, shell=True)
+    subprocess.call(make_surface, shell=True)  # noqa: S602
     face_file = surface_tmp + ".face"
     surface_file = surface_tmp + ".vert"
     if not os.path.isfile(surface_file):
@@ -608,7 +608,7 @@ class ResidueDepth(AbstractPropertyMap):
             # Get the key
             res_id = residue.get_id()
             chain_id = residue.get_parent().get_id()
-            depth_dict[(chain_id, res_id)] = (rd, ca_rd)
+            depth_dict[chain_id, res_id] = (rd, ca_rd)
             depth_list.append((residue, (rd, ca_rd)))
             depth_keys.append((chain_id, res_id))
             # Update xtra information

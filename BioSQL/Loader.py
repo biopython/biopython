@@ -218,9 +218,7 @@ class DatabaseLoader:
             # Its natural that several distinct taxa will have the same common
             # name - in which case we can't resolve the taxon uniquely.
             if len(taxa) > 1:
-                raise ValueError(
-                    "Taxa: %d species have name %r" % (len(taxa), common_name)
-                )
+                raise ValueError(f"Taxa: {len(taxa)} species have name {common_name!r}")
             if taxa:
                 # Good, mapped the common name to a taxon table entry
                 return taxa[0]
@@ -540,7 +538,8 @@ class DatabaseLoader:
         # Is this in the database already?  Check the taxon table...
         rows = self.adaptor.execute_and_fetchall(
             "SELECT taxon_id, left_value, right_value FROM taxon"
-            " WHERE ncbi_taxon_id=%s" % ncbi_taxon_id
+            " WHERE ncbi_taxon_id=%s",
+            (ncbi_taxon_id,),
         )
         if rows:
             # we could verify that the Scientific Name etc in the database

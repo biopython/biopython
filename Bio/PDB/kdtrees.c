@@ -73,32 +73,37 @@ Point_repr(Point* self)
     return PyUnicode_FromFormat("%ld: %g", self->index, self->radius);
 }
 
-static char Point_index__doc__[] =
-"index";
+PyDoc_STRVAR(Point_index__doc__,
+             "index");
 
 static PyObject*
-Point_getindex(Point* self, void* closure)
+Point_getindex(Point* self, void* Py_UNUSED(closure))
 {
     return PyLong_FromSsize_t(self->index);
 }
 
-static char Point_radius__doc__[] = "the radius";
+PyDoc_STRVAR(Point_radius__doc__,
+             "the radius");
 
 static PyObject*
-Point_getradius(Point* self, void* closure)
+Point_getradius(Point* self, void* Py_UNUSED(closure))
 {
     const double value = self->radius;
     return PyFloat_FromDouble(value);
 }
 
 static PyGetSetDef Point_getset[] = {
-    {"index", (getter)Point_getindex, NULL, Point_index__doc__, NULL},
-    {"radius", (getter)Point_getradius, NULL, Point_radius__doc__, NULL},
+    {"index",
+     .get = (getter)Point_getindex,
+     .doc = Point_index__doc__},
+    {"radius",
+     .get = (getter)Point_getradius,
+     .doc = Point_radius__doc__},
     {NULL, NULL, NULL, NULL, NULL}  /* Sentinel */
 };
 
-static char Point_doc[] =
-"A single point; attributes are index and radius.\n";
+PyDoc_STRVAR(Point_doc,
+             "A single point; attributes are index and radius.\n");
 
 static PyTypeObject PointType = {
     PyVarObject_HEAD_INIT(NULL, 0)
@@ -140,46 +145,62 @@ Neighbor_init(Neighbor *self, PyObject *args, PyObject *kwds)
 static PyObject*
 Neighbor_repr(Neighbor* self)
 {
-    return PyUnicode_FromFormat("(%ld, %ld): %g",
-                                self->index1, self->index2, self->radius);
+    char *radius_s;
+    PyObject *result;
+
+    /* PyUnicode_FromFormat does not support a %g */
+    radius_s = PyOS_double_to_string(self->radius, 'g', 6, 0, NULL);
+    if (!radius_s) return NULL;
+    
+    result = PyUnicode_FromFormat("(%zd, %zd): %s",
+                                  self->index1, self->index2, radius_s);
+    PyMem_Free(radius_s);
+    return result;
 }
 
-static char Neighbor_index1__doc__[] =
-"index of the first neighbor";
+PyDoc_STRVAR(Neighbor_index1__doc__,
+             "index of the first neighbor");
 
 static PyObject*
-Neighbor_getindex1(Neighbor* self, void* closure)
+Neighbor_getindex1(Neighbor* self, void* Py_UNUSED(closure))
 {
     return PyLong_FromSsize_t(self->index1);
 }
 
-static char Neighbor_index2__doc__[] =
-"index of the second neighbor";
+PyDoc_STRVAR(Neighbor_index2__doc__,
+             "index of the second neighbor");
 
 static PyObject*
-Neighbor_getindex2(Neighbor* self, void* closure)
+Neighbor_getindex2(Neighbor* self, void* Py_UNUSED(closure))
 {
     return PyLong_FromSsize_t(self->index2);
 }
 
-static char Neighbor_radius__doc__[] = "the radius";
+PyDoc_STRVAR(Neighbor_radius__doc__,
+             "the radius");
 
 static PyObject*
-Neighbor_getradius(Neighbor* self, void* closure)
+Neighbor_getradius(Neighbor* self, void* Py_UNUSED(closure))
 {
     const double value = self->radius;
     return PyFloat_FromDouble(value);
 }
 
 static PyGetSetDef Neighbor_getset[] = {
-    {"index1", (getter)Neighbor_getindex1, NULL, Neighbor_index1__doc__, NULL},
-    {"index2", (getter)Neighbor_getindex2, NULL, Neighbor_index2__doc__, NULL},
-    {"radius", (getter)Neighbor_getradius, NULL, Neighbor_radius__doc__, NULL},
-    {NULL}  /* Sentinel */
+    {"index1",
+     .get = (getter)Neighbor_getindex1,
+     .doc = Neighbor_index1__doc__},
+    {"index2",
+     .get = (getter)Neighbor_getindex2,
+     .doc = Neighbor_index2__doc__},
+    {"radius",
+     .get = (getter)Neighbor_getradius,
+     .doc = Neighbor_radius__doc__},
+    {NULL, NULL, NULL, NULL, NULL}  /* Sentinel */
 };
 
-static char Neighbor_doc[] =
-"A neighbor pair; attributes are index1, index2, and radius.\n";
+PyDoc_STRVAR(Neighbor_doc,
+             "A neighbor pair; attributes are index1, index2, and radius.\n");
 
 static PyTypeObject NeighborType = {
     PyVarObject_HEAD_INIT(NULL, 0)
@@ -967,7 +988,7 @@ KDTree_dealloc(KDTree* self)
 }
 
 static PyObject*
-KDTree_new(PyTypeObject* type, PyObject* args, PyObject* kwds)
+KDTree_new(PyTypeObject* type, PyObject* args, PyObject* Py_UNUSED(kwds))
 {
     int bucket_size = 1;
     double* coords;

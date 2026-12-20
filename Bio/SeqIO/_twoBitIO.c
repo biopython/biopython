@@ -270,7 +270,7 @@ extract(const unsigned char* bytes, Py_ssize_t byteSize,
 
     if (byteSize != byteEnd - byteStart) {
         PyErr_Format(PyExc_RuntimeError,
-                     "unexpected number of bytes %u (expected %u)",
+                     "unexpected number of bytes %zd (expected %zd)",
                      byteSize, byteEnd - byteStart);
         return -1;
     }
@@ -373,10 +373,13 @@ exit:
     return 0;
 }
 
-static char TwoBit_convert__doc__[] = "convert twoBit data to the DNA sequence, apply blocks of N's (representing unknown sequences) and masked (lower case) blocks, and return the sequence as a bytes object";
+PyDoc_STRVAR(TwoBit_convert__doc__,
+             "convert twoBit data to the DNA sequence, apply blocks of N's "
+             "(representing unknown sequences) and masked (lower case) "
+             "blocks, and return the sequence as a bytes object");
 
 static PyObject*
-TwoBit_convert(PyObject* self, PyObject* args, PyObject* keywords)
+TwoBit_convert(PyObject* Py_UNUSED(self), PyObject* args, PyObject* keywords)
 {
     const unsigned char *data;
     Py_ssize_t start;
@@ -453,26 +456,22 @@ exit:
     return object;
 }
 
-static struct PyMethodDef _twoBitIO_methods[] = {
+static struct PyMethodDef twoBitIO_methods[] = {
     {"convert",
      (PyCFunction)TwoBit_convert,
      METH_VARARGS | METH_KEYWORDS,
      TwoBit_convert__doc__
     },
-    {NULL, NULL, 0, NULL} /* sentinel */
+    {NULL, NULL, 0, NULL}  /* Sentinel */
 };
 
 
 static struct PyModuleDef moduledef = {
     PyModuleDef_HEAD_INIT,
-    "_twoBitIO",
-    "Parser for DNA sequence data in 2bit format",
-    -1,
-    _twoBitIO_methods,
-    NULL,
-    NULL,
-    NULL,
-    NULL
+    .m_name = "_twoBitIO",
+    .m_doc = "Parser for DNA sequence data in 2bit format",
+    .m_size = -1,
+    .m_methods = twoBitIO_methods,
 };
 
 PyObject *

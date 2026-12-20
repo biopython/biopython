@@ -114,7 +114,7 @@ class PhylipWriter(SequentialAlignmentWriter):
         # defined in the PHYLIP documentation, simply "These are in free
         # format, separated by blanks".  We'll use spaces to keep EMBOSS
         # happy.
-        handle.write(" %i %s\n" % (len(alignment), length_of_seqs))
+        handle.write(f" {len(alignment)} {length_of_seqs}\n")
         block = 0
         while True:
             for name, sequence in zip(names, seqs):
@@ -169,7 +169,7 @@ class PhylipIterator(AlignmentIterator):
             length_of_seqs = int(parts[1])
             return True
         except ValueError:
-            return False  # First line should have two integers
+            return False  # First line should have two positive integers
 
     def _split_id(self, line):
         """Extract the sequence ID from a Phylip line (PRIVATE).
@@ -208,6 +208,8 @@ class PhylipIterator(AlignmentIterator):
             raise ValueError("First line should have two integers") from None
 
         assert self._is_header(line)
+        if number_of_seqs < 1 or length_of_seqs < 1:
+            raise ValueError("First line should have two positive integers") from None
 
         if (
             self.records_per_alignment is not None
@@ -338,7 +340,7 @@ class SequentialPhylipWriter(SequentialAlignmentWriter):
         # defined in the PHYLIP documentation, simply "These are in free
         # format, separated by blanks".  We'll use spaces to keep EMBOSS
         # happy.
-        handle.write(" %i %s\n" % (len(alignment), length_of_seqs))
+        handle.write(f" {len(alignment)} {length_of_seqs}\n")
         for name, record in zip(names, alignment):
             sequence = str(record.seq)
             if "." in sequence:

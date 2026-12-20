@@ -1024,7 +1024,7 @@ class Record:
            integers, describing to which cluster a given sample belongs. This
            vector can be calculated by kcluster.
         """
-        (ngenes, nexps) = np.shape(self.data)
+        ngenes, nexps = np.shape(self.data)
         if self.gorder is None:
             gorder = np.arange(ngenes)
         else:
@@ -1141,7 +1141,7 @@ class Record:
             genename = self.geneid
         else:
             genename = self.genename
-        (ngenes, nexps) = np.shape(self.data)
+        ngenes, nexps = np.shape(self.data)
         with open(jobname + ".cdt", "w") as outputfile:
             if self.mask is not None:
                 mask = self.mask

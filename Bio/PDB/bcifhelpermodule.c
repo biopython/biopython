@@ -3,10 +3,11 @@
 #include <math.h>
 #include <stdint.h>
 
-static void
+static int
 integer_unpack_u8(Py_buffer *in_view, Py_buffer *out_view)
 {
     Py_ssize_t in_size = in_view->shape[0];
+    Py_ssize_t out_size = out_view->shape[0];
     Py_ssize_t in_index = 0;
     Py_ssize_t out_index = 0;
 
@@ -27,16 +28,29 @@ integer_unpack_u8(Py_buffer *in_view, Py_buffer *out_view)
             }
         }
 
+        if (out_index == out_size) {
+          PyErr_SetString(PyExc_ValueError,
+                          "Not enough space to decode the packed integers");
+          return 0;
+        }
+
         out_data[out_index] = sum;
         in_index += 1;
         out_index += 1;
     }
+    if (out_index != out_size) {
+      PyErr_SetString(PyExc_ValueError,
+                      "Too much space for the decoded packed integers");
+      return 0;
+    }
+    return 1;
 }
 
-static void
+static int
 integer_unpack_u16(Py_buffer *in_view, Py_buffer *out_view)
 {
     Py_ssize_t in_size = in_view->shape[0];
+    Py_ssize_t out_size = out_view->shape[0];
     Py_ssize_t in_index = 0;
     Py_ssize_t out_index = 0;
 
@@ -57,16 +71,29 @@ integer_unpack_u16(Py_buffer *in_view, Py_buffer *out_view)
             }
         }
 
+        if (out_index == out_size) {
+          PyErr_SetString(PyExc_ValueError,
+                          "Not enough space to decode the packed integers");
+          return 0;
+        }
+
         out_data[out_index] = sum;
         in_index += 1;
         out_index += 1;
     }
+    if (out_index != out_size) {
+      PyErr_SetString(PyExc_ValueError,
+                      "Too much space for the decoded packed integers");
+      return 0;
+    }
+    return 1;
 }
 
-static void
+static int
 integer_unpack_i8(Py_buffer *in_view, Py_buffer *out_view)
 {
     Py_ssize_t in_size = in_view->shape[0];
+    Py_ssize_t out_size = out_view->shape[0];
     Py_ssize_t in_index = 0;
     Py_ssize_t out_index = 0;
 
@@ -87,16 +114,29 @@ integer_unpack_i8(Py_buffer *in_view, Py_buffer *out_view)
             }
         }
 
+        if (out_index == out_size) {
+          PyErr_SetString(PyExc_ValueError,
+                          "Not enough space to decode the packed integers");
+          return 0;
+        }
+
         out_data[out_index] = sum;
         in_index += 1;
         out_index += 1;
     }
+    if (out_index != out_size) {
+      PyErr_SetString(PyExc_ValueError,
+                      "Too much space for the decoded packed integers");
+      return 0;
+    }
+    return 1;
 }
 
-static void
+static int
 integer_unpack_i16(Py_buffer *in_view, Py_buffer *out_view)
 {
     Py_ssize_t in_size = in_view->shape[0];
+    Py_ssize_t out_size = out_view->shape[0];
     Py_ssize_t in_index = 0;
     Py_ssize_t out_index = 0;
 
@@ -117,17 +157,46 @@ integer_unpack_i16(Py_buffer *in_view, Py_buffer *out_view)
             }
         }
 
+        if (out_index == out_size) {
+          PyErr_SetString(PyExc_ValueError,
+                          "Not enough space to decode the packed integers");
+          return 0;
+        }
         out_data[out_index] = sum;
         in_index += 1;
         out_index += 1;
     }
+    if (out_index != out_size) {
+      PyErr_SetString(PyExc_ValueError,
+                      "Too much space for the decoded packed integers");
+      return 0;
+    }
+    return 1;
+}
+
+static int valid_uint32_format(char format) {
+  if (format == 'I' || format == 'L') {
+    return 1;
+  }
+  PyErr_Format(PyExc_ValueError,
+               "Expected uint32 output buffer format, got: %c", format);
+  return 0;
+}
+static int valid_int32_format(char format) {
+  if (format == 'i' || format == 'l' ) {
+    return 1;
+  }
+  PyErr_Format(PyExc_ValueError,
+               "Expected int32 output buffer format, got: %c", format);
+  return 0;
 }
 
 static PyObject *
-integer_unpack(PyObject *self, PyObject *args)
+integer_unpack(PyObject *Py_UNUSED(self), PyObject *args)
 {
     PyObject *in = NULL;
     PyObject *out = NULL;
+    PyObject *result = NULL;
 
     if (!PyArg_ParseTuple(args, "OO", &in, &out)) {
         return NULL;
@@ -152,45 +221,51 @@ integer_unpack(PyObject *self, PyObject *args)
         PyErr_SetString(PyExc_ValueError, "Second argument should be one-dimensional.");
         goto exit;
     }
+    
+    const char in_format = in_view.format[0];
+    const char out_format = out_view.format[0];
 
-    const char format = in_view.format[0];
-
-    if (format == 'B') {
-        integer_unpack_u8(&in_view, &out_view);
+    if (in_format == 'B') {
+        if (!valid_uint32_format(out_format)) goto exit;
+        if (!integer_unpack_u8(&in_view, &out_view)) goto exit;
     }
-    else if (format == 'H') {
-        integer_unpack_u16(&in_view, &out_view);
+    else if (in_format == 'H') {
+        if (!valid_uint32_format(out_format)) goto exit;
+        if (!integer_unpack_u16(&in_view, &out_view)) goto exit;
     }
-    else if (format == 'b') {
-        integer_unpack_i8(&in_view, &out_view);
+    else if (in_format == 'b') {
+        if (!valid_int32_format(out_format)) goto exit;
+        if (!integer_unpack_i8(&in_view, &out_view)) goto exit;
     }
-    else if (format == 'h') {
-        integer_unpack_i16(&in_view, &out_view);
+    else if (in_format == 'h') {
+        if (!valid_int32_format(out_format)) goto exit;
+        if (!integer_unpack_i16(&in_view, &out_view)) goto exit;
     }
     else {
         PyErr_Format(PyExc_ValueError,
-            "Unexpected buffer format: %s",
+            "Unexpected input buffer format: %s",
             in_view.format);
+        goto exit;
     }
+    result = Py_None;
+    Py_INCREF(Py_None);
 
 exit:
     PyBuffer_Release(&in_view);
     PyBuffer_Release(&out_view);
-    Py_INCREF(Py_None);
-    return Py_None;
+    return result;
 }
 
 static PyMethodDef IntegerUnpackMethods[] = {
     {"integer_unpack", integer_unpack, METH_VARARGS, NULL},
-    {NULL, NULL, 0, NULL}
+    {NULL, NULL, 0, NULL}  /* Sentinel */
 };
 
 static struct PyModuleDef moduledef = {
     PyModuleDef_HEAD_INIT,
-    "_bcif_helper",
-    NULL,
-    -1,
-    IntegerUnpackMethods
+    .m_name = "_bcif_helper",
+    .m_size = -1,
+    .m_methods = IntegerUnpackMethods,
 };
 
 PyMODINIT_FUNC
