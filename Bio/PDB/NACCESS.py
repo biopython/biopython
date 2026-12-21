@@ -36,7 +36,7 @@ def run_naccess(
     probe_size=None,
     z_slice=None,
     naccess="naccess",
-    temp_path="/tmp/",  # noqa: S108
+    temp_path=None,
 ):
     """Run naccess for a pdb file."""
     # make temp directory;
@@ -142,7 +142,7 @@ class NACCESS(AbstractResiduePropertyMap):
         model,
         pdb_file=None,
         naccess_binary="naccess",
-        tmp_directory="/tmp",  # noqa: S108
+        tmp_directory=None,
     ):
         """Initialize the class."""
         res_data, atm_data = run_naccess(
@@ -180,7 +180,7 @@ class NACCESS_atomic(AbstractAtomPropertyMap):
         model,
         pdb_file=None,
         naccess_binary="naccess",
-        tmp_directory="/tmp",  # noqa: S108
+        tmp_directory=None,
     ):
         """Initialize the class."""
         res_data, atm_data = run_naccess(
