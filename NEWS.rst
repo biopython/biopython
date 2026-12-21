@@ -18,10 +18,20 @@ This release of Biopython supports Python 3.10, 3.11, 3.12, 3.13, 3.14 and
 Windows for ARM64. Python 3.10 is approaching end of life, our support for it
 is now deprecated.
 
+This fixes regressions in `Bio.SCOP` (with MySQL) and `BioSQL` (special case
+for PostgreSQL rules) in Biopython 1.89 intended to close potential security
+issues with SQL validation.
+
+Additionally, a number of small bugs, compiler warnings, and typos have been
+fixed with additions to the test suite annotations.
+
 Many thanks to the Biopython developers and community for making this release
 possible, especially the following contributors:
 
 - Aarif Mahdi (first contribution)
+- Andrew Dalke
+- Michiel de Hoon
+- Peter Cock
 
 16 December 2026: Biopython 1.89
 ================================
