@@ -6,6 +6,7 @@
 """Parser for PDB files."""
 
 import warnings
+from threading import RLock
 
 import numpy as np
 
@@ -19,7 +20,14 @@ from Bio.PDB.StructureBuilder import StructureBuilder
 
 
 class PDBParser:
-    """Parse a PDB file and return a Structure object."""
+    """Parse a PDB file and return a Structure object.
+
+    Concurrent calls to get_structure on one parser are serialized because
+    they share a structure builder. Use a separate parser and builder per
+    thread to parse files in parallel. The header and trailer getters refer
+    to the most recent parse. Use the returned structure's header to get
+    metadata for a specific file.
+    """
 
     def __init__(
         self,
@@ -62,6 +70,18 @@ class PDBParser:
         self.PERMISSIVE = bool(PERMISSIVE)
         self.QUIET = bool(QUIET)
         self.is_pqr = bool(is_pqr)
+        self._lock = RLock()
+
+    def __getstate__(self):
+        """Exclude the unpicklable lock from the parser state."""
+        state = self.__dict__.copy()
+        del state["_lock"]
+        return state
+
+    def __setstate__(self, state):
+        """Restore the parser with a new lock."""
+        self.__dict__.update(state)
+        self._lock = RLock()
 
     # Public methods
 
@@ -73,7 +93,7 @@ class PDBParser:
          - file - name of the PDB file OR an open filehandle
 
         """
-        with warnings.catch_warnings():
+        with self._lock, warnings.catch_warnings():
             if self.QUIET:
                 warnings.filterwarnings("ignore", category=PDBConstructionWarning)
 
@@ -96,11 +116,13 @@ class PDBParser:
 
     def get_header(self):
         """Return the header."""
-        return self.header
+        with self._lock:
+            return self.header
 
     def get_trailer(self):
         """Return the trailer."""
-        return self.trailer
+        with self._lock:
+            return self.trailer
 
     # Private methods
 

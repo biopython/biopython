@@ -13,8 +13,10 @@
 
 """Unit tests for the Bio.PDB PDBParser module."""
 
+import pickle
 import unittest
 import warnings
+from concurrent.futures import ThreadPoolExecutor
 from io import StringIO
 
 try:
@@ -497,6 +499,27 @@ class ParseRealPDB_tests(unittest.TestCase):
         with self.assertRaises(ValueError) as context_manager:
             _ = self.permissive.get_structure("MT", handle)
         self.assertEqual(str(context_manager.exception), "Empty file.")
+
+    def test_shared_parser(self):
+        """Concurrent calls on one parser must return the requested structures."""
+        parser = PDBParser(QUIET=True)
+        inputs = [("PDB/ions.pdb", 2), ("PDB/1A8O.pdb", 158)] * 8
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            futures = [
+                pool.submit(parser.get_structure, str(i), path)
+                for i, (path, _) in enumerate(inputs)
+            ]
+            for i, future in enumerate(futures):
+                structure = future.result()
+                self.assertEqual(structure.id, str(i))
+                self.assertEqual(len(list(structure.get_residues())), inputs[i][1])
+
+    def test_pickle_parser(self):
+        """A parser can still be pickled and used after deserialization."""
+        parser = pickle.loads(pickle.dumps(PDBParser(PERMISSIVE=False)))
+        self.assertFalse(parser.PERMISSIVE)
+        structure = parser.get_structure("ions", "PDB/ions.pdb")
+        self.assertEqual(structure.id, "ions")
 
     def test_SMCRA(self):
         """Walk down the structure hierarchy and test parser reliability."""
