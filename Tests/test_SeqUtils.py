@@ -18,6 +18,7 @@ from Bio.SeqUtils import GC_skew
 from Bio.SeqUtils import molecular_weight
 from Bio.SeqUtils import seq1
 from Bio.SeqUtils import seq3
+from Bio.SeqUtils import MeltingTemp
 from Bio.SeqUtils.CheckSum import crc32
 from Bio.SeqUtils.CheckSum import crc64
 from Bio.SeqUtils.CheckSum import gcg
@@ -410,6 +411,18 @@ TTT	0.886
         for seq_type in ("DNA", "RNA", "protein"):
             with self.assertRaises(ValueError):
                 molecular_weight("", seq_type)
+
+    def test_Tm_GC_empty_sequence(self):
+        """Test Tm_GC raises ValueError when no usable bases remain."""
+        for seq in ("", "   ", "!@#", Seq(""), MutableSeq("")):
+            with self.assertRaisesRegex(ValueError, "at least one usable base"):
+                MeltingTemp.Tm_GC(seq)
+
+    def test_Tm_NN_empty_sequence(self):
+        """Test Tm_NN raises ValueError when no usable bases remain."""
+        for seq in ("", "NNN", "   ", "!@#", Seq(""), MutableSeq("")):
+            with self.assertRaisesRegex(ValueError, "at least one usable base"):
+                MeltingTemp.Tm_NN(seq)
 
     def test_lcc_simp(self):
         s = "ACGATAGC"

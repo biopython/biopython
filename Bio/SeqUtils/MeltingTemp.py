@@ -716,6 +716,14 @@ def Tm_GC(
     >>> print("%0.2f" % mt.Tm_GC('CTGCTGATXGCACGAGGTTATGG', valueset=2))
     69.20
 
+    The melting temperature of an empty sequence is not defined, and raises
+    a ValueError:
+
+    >>> mt.Tm_GC("")
+    Traceback (most recent call last):
+        ...
+    ValueError: Tm_GC requires a sequence with at least one usable base
+
     Arguments:
      - valueset: A few often cited variants are included:
 
@@ -762,6 +770,8 @@ def Tm_GC(
     seq = str(seq)
     if check:
         seq = _check(seq, "Tm_GC")
+    if not seq:
+        raise ValueError("Tm_GC requires a sequence with at least one usable base")
 
     if strict and any(x in seq for x in "KMNRYBVDH"):
         raise ValueError(
@@ -913,6 +923,15 @@ def Tm_NN(
        K=0, Tris=0, Mg=0, dNTPs=0.
      - saltcorr: See method 'Tm_GC'. Default=5. 0 means no salt correction.
 
+    Examples:
+        >>> from Bio.SeqUtils import MeltingTemp as mt
+        >>> print("%0.2f" % mt.Tm_NN('CGTTCCAAAGATGTGGGCATGAGCTTAC'))
+        60.32
+        >>> mt.Tm_NN("")
+        Traceback (most recent call last):
+            ...
+        ValueError: Tm_NN requires a sequence with at least one usable base
+
     """
     # Set defaults
     if not nn_table:
@@ -933,6 +952,8 @@ def Tm_NN(
     if check:
         seq = _check(seq, "Tm_NN")
         c_seq = _check(c_seq, "Tm_NN")
+    if not seq:
+        raise ValueError("Tm_NN requires a sequence with at least one usable base")
     tmp_seq = seq
     tmp_cseq = c_seq
     delta_h = 0
