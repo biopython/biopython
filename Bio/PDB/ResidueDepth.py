@@ -530,15 +530,13 @@ def get_surface(model, MSMS="msms"):
     # Make surface
     surface_tmp = tempfile.NamedTemporaryFile(delete=False).name
     msms_tmp = tempfile.NamedTemporaryFile(delete=False).name
-    MSMS = MSMS + " -probe_radius 1.5 -if %s -of %s > " + msms_tmp
-    make_surface = MSMS % (xyz_tmp, surface_tmp)
-    subprocess.call(make_surface, shell=True)  # noqa: S602
+    cmd = [MSMS, "-probe_radius", "1.5", "-if", xyz_tmp, "-of", surface_tmp]
+    with open(msms_tmp, "wb") as msms_out:
+        subprocess.call(cmd, stdout=msms_out)
     face_file = surface_tmp + ".face"
     surface_file = surface_tmp + ".vert"
     if not os.path.isfile(surface_file):
-        raise RuntimeError(
-            f"Failed to generate surface file using command:\n{make_surface}"
-        )
+        raise RuntimeError(f"Failed to generate surface file using command:\n{cmd}")
 
     # Read surface vertices from vertex file
     surface = _read_vertex_array(surface_file)
