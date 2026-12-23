@@ -15,6 +15,7 @@ from Bio.SeqRecord import SeqRecord
 from Bio.SeqUtils import CodonAdaptationIndex
 from Bio.SeqUtils import gc_fraction
 from Bio.SeqUtils import GC_skew
+from Bio.SeqUtils import MeltingTemp as mt
 from Bio.SeqUtils import molecular_weight
 from Bio.SeqUtils import seq1
 from Bio.SeqUtils import seq3
@@ -410,6 +411,23 @@ TTT	0.886
         for seq_type in ("DNA", "RNA", "protein"):
             with self.assertRaises(ValueError):
                 molecular_weight("", seq_type)
+
+    def test_melting_temp_empty_sequence(self):
+        """Test Tm_NN and Tm_GC raise ValueError when no usable bases remain."""
+        for bad_seq in ("", "   ", "12345"):
+            with self.assertRaises(ValueError):
+                mt.Tm_GC(bad_seq)
+            with self.assertRaises(ValueError):
+                mt.Tm_NN(bad_seq)
+        with self.assertRaises(ValueError):
+            mt.Tm_GC("", check=False)
+        with self.assertRaises(ValueError):
+            mt.Tm_NN("", check=False)
+        with self.assertRaises(ValueError):
+            mt.Tm_NN("NNN")
+        with self.assertRaises(ValueError):
+            mt.Tm_NN("ACGT", c_seq="NNN")
+        self.assertEqual(mt.Tm_Wallace(""), 0.0)
 
     def test_lcc_simp(self):
         s = "ACGATAGC"
