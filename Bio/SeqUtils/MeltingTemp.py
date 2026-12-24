@@ -763,6 +763,9 @@ def Tm_GC(
     if check:
         seq = _check(seq, "Tm_GC")
 
+    if not seq:
+        raise ValueError("no bases available to calculate melting temperature")
+
     if strict and any(x in seq for x in "KMNRYBVDH"):
         raise ValueError(
             "ambiguous bases B, D, H, K, M, N, R, V, Y not allowed when 'strict=True'"
@@ -933,6 +936,8 @@ def Tm_NN(
     if check:
         seq = _check(seq, "Tm_NN")
         c_seq = _check(c_seq, "Tm_NN")
+    if not seq or not c_seq:
+        raise ValueError("no bases available to calculate melting temperature")
     tmp_seq = seq
     tmp_cseq = c_seq
     delta_h = 0
