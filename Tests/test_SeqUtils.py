@@ -22,6 +22,7 @@ from Bio.SeqUtils.CheckSum import crc32
 from Bio.SeqUtils.CheckSum import crc64
 from Bio.SeqUtils.CheckSum import gcg
 from Bio.SeqUtils.CheckSum import seguid
+from Bio.SeqUtils.MeltingTemp import Tm_GC, Tm_NN
 from Bio.SeqUtils.lcc import lcc_mult
 from Bio.SeqUtils.lcc import lcc_simp
 
@@ -410,6 +411,16 @@ TTT	0.886
         for seq_type in ("DNA", "RNA", "protein"):
             with self.assertRaises(ValueError):
                 molecular_weight("", seq_type)
+
+    def test_Tm_NN_empty_sequence(self):
+        """Test Tm_NN raises ValueError for an empty sequence."""
+        with self.assertRaises(ValueError):
+            Tm_NN("")
+
+    def test_Tm_GC_empty_sequence(self):
+        """Test molecular_weight raises ValueError for an empty sequence."""
+        with self.assertRaises(ValueError):
+            Tm_GC("")
 
     def test_lcc_simp(self):
         s = "ACGATAGC"
