@@ -406,7 +406,10 @@ class SequentialPhylipIterator(PhylipIterator):
         # By default, expects STRICT truncation / padding to 10 characters.
         # Does not require any whitespace between name and seq.
         for i in range(number_of_seqs):
-            line = handle.readline().rstrip()
+            line = handle.readline()
+            if not line:
+                raise ValueError("End of file before expected sequence")
+            line = line.rstrip()
             sequence_id, s = self._split_id(line)
             ids.append(sequence_id)
             while len(s) < length_of_seqs:
