@@ -10,6 +10,7 @@ from io import StringIO
 
 from Bio.AlignIO.PhylipIO import PhylipIterator
 from Bio.AlignIO.PhylipIO import PhylipWriter
+from Bio.AlignIO.PhylipIO import SequentialPhylipIterator
 
 
 class TestPhylipIO(unittest.TestCase):
@@ -112,6 +113,12 @@ class TestPhylipIO(unittest.TestCase):
             ValueError, "First line should have two positive integers"
         ):
             next(PhylipIterator(handle))
+
+    def test_sequential_eof(self):
+        for text in ("2 4\n", "2 4\nseq1      ACGT\n"):
+            with self.subTest(text=text):
+                with self.assertRaises(ValueError):
+                    next(SequentialPhylipIterator(StringIO(text)))
 
     def test_write_read(self):
         path = "Phylip/six.dat"
