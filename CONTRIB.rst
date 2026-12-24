@@ -226,6 +226,7 @@ please open an issue on GitHub or mention it on the mailing list.
 - Konstantin Vdovkin <https://github.com/rtf_const>
 - Konstantinos Zisis <https://github.com/zisikons>
 - Kozo Nishida <https://github.com/kozo2>
+- Krish Joshi <https://github.com/Supposeduck30>
 - Kristian Davidsen <https://github.com/krdav>
 - Kristian Rother <https://github.com/krother>
 - Kuan-Yi Li <https://github.com/kuanyili>

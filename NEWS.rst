@@ -28,6 +28,7 @@ fixed with additions to the test suite annotations.
 Many thanks to the Biopython developers and community for making this release
 possible, especially the following contributors:
 
+- Krish Joshi (first contribution)
 - Aarif Mahdi (first contribution)
 - Calvin Martin (first contribution)
 - Andrew Dalke
