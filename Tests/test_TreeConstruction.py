@@ -203,6 +203,29 @@ class DistanceCalculatorTest(unittest.TestCase):
         self.assertEqual(dmat["Alpha", "Alpha"], 0.0)
         self.assertAlmostEqual(dmat["Alpha", "Gamma"], 4.0 / 5.0)
 
+    def test_identity_skip_letters(self):
+        # Identical sequences with skipped gap columns should have distance 0.0
+        for loader in (AlignIO.read, Align.read):
+            aln = loader(StringIO(">Alpha\nAC--GT\n>Gamma\nAC--GT"), "fasta")
+            dmat = DistanceCalculator("identity", skip_letters=("-", "*")).get_distance(
+                aln
+            )
+            self.assertEqual(dmat["Alpha", "Gamma"], 0.0)
+
+            # Single mismatch among 4 non-skipped columns should give 0.25 regardless of gaps
+            aln_diff = loader(StringIO(">Alpha\nAC--GT\n>Gamma\nAC--GA"), "fasta")
+            dmat_diff = DistanceCalculator(
+                "identity", skip_letters=("-", "*")
+            ).get_distance(aln_diff)
+            self.assertAlmostEqual(dmat_diff["Alpha", "Gamma"], 0.25)
+
+            # All columns skipped should return max distance 1.0
+            aln_all_skipped = loader(StringIO(">Alpha\n----\n>Gamma\n----"), "fasta")
+            dmat_skipped = DistanceCalculator(
+                "identity", skip_letters=("-", "*")
+            ).get_distance(aln_all_skipped)
+            self.assertEqual(dmat_skipped["Alpha", "Gamma"], 1.0)
+
 
 class DistanceTreeConstructorTest(unittest.TestCase):
     """Test DistanceTreeConstructor."""
