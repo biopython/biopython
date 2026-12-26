@@ -24,6 +24,8 @@ typedef struct {
     Py_ssize_t n;  /* number of sequences in the alignment */
     Py_ssize_t m;  /* number of columns in the printed alignment */
     Py_ssize_t k;  /* number of columns of the coordinates array */
+                   /* (Computed and cached by parser.shape. Reset after each feed. */
+                   /*  Must exist before calling parser.fill() */
     char eol;      /* optional end-of-line character (set to '\n' by default) */
 } Parser;
 
@@ -76,9 +78,14 @@ array_converter(PyObject* argument, void* pointer)
                       view->shape[0], self->n);
     }
     else if (view->shape[1] != self->k) {
-        PyErr_Format(PyExc_RuntimeError,
-                     "buffer has incorrect number of columns %zd (expected %zd)",
-                      view->shape[1], self->k);
+        if (self->k == -1) {
+            PyErr_SetString(PyExc_RuntimeError,
+                            "Must get parser.shape before calling parser.fill()");
+        } else {
+          PyErr_Format(PyExc_RuntimeError,
+                       "buffer has incorrect number of columns %zd (expected %zd)",
+                       view->shape[1], self->k);
+        }
     }
     else if (view->itemsize != sizeof(Py_ssize_t)) {
         PyErr_Format(PyExc_RuntimeError,
@@ -149,7 +156,7 @@ Parser_feed(Parser* self, PyObject* args, PyObject *Py_UNUSED(kwds))
 
     buffer = PyBytes_AS_STRING(line) + offset;
     s = buffer;
-    row = PyMem_Malloc(size*sizeof(Py_uintptr_t));
+    row = PyMem_New(Py_uintptr_t, size);
     if (!row) return NULL;
     if (*s == '-') row[i++] = 0;
 
@@ -160,6 +167,7 @@ Parser_feed(Parser* self, PyObject* args, PyObject *Py_UNUSED(kwds))
     }
     self->data = data;
     data[n] = row;
+    self->k = -1; /* Reset the cached value */
 
     while (*s != '\0' && *s != eol) {
         if (*s == '-') {
@@ -285,10 +293,10 @@ Parser_fill(Parser* self, PyObject* args)
     starts = PyMem_Calloc(n, sizeof(Py_ssize_t));
     if (!starts) goto exit;
 
-    gaps = PyMem_Malloc(n * sizeof(bool));
+    gaps = PyMem_New(bool, n);
     if (!gaps) goto exit;
 
-    data = PyMem_Malloc(n * sizeof(Py_ssize_t*));
+    data = PyMem_New(Py_uintptr_t*, n);
     if (!data) goto exit;
 
     for (i = 0; i < n; i++) {
@@ -351,7 +359,7 @@ Parser_get_shape(Parser* self, void* Py_UNUSED(closure))
     Py_ssize_t k = 1;
 
     if (n > 0) {
-        data = PyMem_Malloc(n * sizeof(Py_uintptr_t*));
+        data = PyMem_New(Py_uintptr_t*, n);
         if (!data) return NULL;
         memcpy(data, self->data, n*sizeof(Py_uintptr_t*));
         for (i = 0; i < n; i++) {
@@ -374,6 +382,7 @@ Parser_get_shape(Parser* self, void* Py_UNUSED(closure))
 	        if (index == min_index) data[i]++;
             }
         }
+        PyMem_Free(data);
     }
 
     self->k = k;
@@ -417,6 +426,8 @@ Parser_new(PyTypeObject *type, PyObject *args, PyObject *kwds)
     if (!self) return NULL;
     self->eol = eol;
     self->n = 0;
+    self->m = -1;
+    self->k = -1;
     return (PyObject *)self;
 }
 
