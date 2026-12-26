@@ -30,6 +30,7 @@ possible, especially the following contributors:
 
 - Aarif Mahdi (first contribution)
 - Andrew Dalke
+- Anindya Saha (first contribution)
 - Calvin Martin (first contribution)
 - Kaustav Paul (first contribution)
 - Michiel de Hoon
