@@ -11,6 +11,7 @@ from Bio import BiopythonWarning
 from Bio.Restriction import AanI
 from Bio.Restriction import Acc65I
 from Bio.Restriction import AllEnzymes
+from Bio.Restriction import AluI
 from Bio.Restriction import Analysis
 from Bio.Restriction import Asp718I
 from Bio.Restriction import BamHI
@@ -185,6 +186,13 @@ class SimpleEnzyme(unittest.TestCase):
         )
         self.assertEqual(
             SnaI.search(FormattedSeq(Seq("GTATACAAAAA")), linear=False), [1]
+        )
+
+        origin_seq = Seq("GCTAGCTA" + "A" * 32)
+        self.assertEqual(AluI.search(origin_seq, linear=False), [2, 6])
+        parts = AluI.catalyse(origin_seq, linear=False)
+        self.assertEqual(
+            [str(part) for part in parts], ["CTA" + "A" * 32 + "G", "CTAG"]
         )
 
     def test_shortcuts(self):
