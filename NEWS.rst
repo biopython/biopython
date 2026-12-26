@@ -25,6 +25,10 @@ issues with SQL validation.
 Additionally, a number of small bugs, compiler warnings, and typos have been
 fixed with additions to the test suite annotations.
 
+When guessing an element from a PDB atom name, ``Bio.PDB`` now treats four
+character names like ``HNZ1`` the same way as ``HE21``, giving hydrogen rather
+than the unknown element ``X``.
+
 Many thanks to the Biopython developers and community for making this release
 possible, especially the following contributors:
 
