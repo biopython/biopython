@@ -168,9 +168,6 @@ from Bio import SeqUtils
 # duplex sequence (e.g., GT/CA, to read 5'GT3'-3'CA5'). The values are tuples
 # of dH (kcal/mol), dS (cal/mol K).
 
-# Turn black code style off
-# fmt: off
-
 # DNA/DNA
 # Breslauer et al. (1986), Proc Natl Acad Sci USA 83: 3746-3750
 DNA_NN1 = {
@@ -180,7 +177,8 @@ DNA_NN1 = {
     "AA/TT": (-9.1, -24.0), "AT/TA": (-8.6, -23.9), "TA/AT": (-6.0, -16.9),
     "CA/GT": (-5.8, -12.9), "GT/CA": (-6.5, -17.3), "CT/GA": (-7.8, -20.8),
     "GA/CT": (-5.6, -13.5), "CG/GC": (-11.9, -27.8), "GC/CG": (-11.1, -26.7),
-    "GG/CC": (-11.0, -26.6)}
+    "GG/CC": (-11.0, -26.6)
+}  # fmt: skip
 
 # Sugimoto et al. (1996), Nuc Acids Res 24 : 4501-4505
 DNA_NN2 = {
@@ -190,7 +188,8 @@ DNA_NN2 = {
     "AA/TT": (-8.0, -21.9), "AT/TA": (-5.6, -15.2), "TA/AT": (-6.6, -18.4),
     "CA/GT": (-8.2, -21.0), "GT/CA": (-9.4, -25.5), "CT/GA": (-6.6, -16.4),
     "GA/CT": (-8.8, -23.5), "CG/GC": (-11.8, -29.0), "GC/CG": (-10.5, -26.4),
-    "GG/CC": (-10.9, -28.4)}
+    "GG/CC": (-10.9, -28.4)
+}  # fmt: skip
 
 # Allawi and SantaLucia (1997), Biochemistry 36: 10581-10594
 DNA_NN3 = {
@@ -200,7 +199,8 @@ DNA_NN3 = {
     "AA/TT": (-7.9, -22.2), "AT/TA": (-7.2, -20.4), "TA/AT": (-7.2, -21.3),
     "CA/GT": (-8.5, -22.7), "GT/CA": (-8.4, -22.4), "CT/GA": (-7.8, -21.0),
     "GA/CT": (-8.2, -22.2), "CG/GC": (-10.6, -27.2), "GC/CG": (-9.8, -24.4),
-    "GG/CC": (-8.0, -19.9)}
+    "GG/CC": (-8.0, -19.9)
+}  # fmt: skip
 
 # SantaLucia & Hicks (2004), Annu. Rev. Biophys. Biomol. Struct 33: 415-440
 DNA_NN4 = {
@@ -210,7 +210,8 @@ DNA_NN4 = {
     "AA/TT": (-7.6, -21.3), "AT/TA": (-7.2, -20.4), "TA/AT": (-7.2, -21.3),
     "CA/GT": (-8.5, -22.7), "GT/CA": (-8.4, -22.4), "CT/GA": (-7.8, -21.0),
     "GA/CT": (-8.2, -22.2), "CG/GC": (-10.6, -27.2), "GC/CG": (-9.8, -24.4),
-    "GG/CC": (-8.0, -19.9)}
+    "GG/CC": (-8.0, -19.9)
+}  # fmt: skip
 
 # RNA/RNA
 # Freier et al. (1986), Proc Natl Acad Sci USA 83: 9373-9377
@@ -221,7 +222,8 @@ RNA_NN1 = {
     "AA/TT": (-6.6, -18.4), "AT/TA": (-5.7, -15.5), "TA/AT": (-8.1, -22.6),
     "CA/GT": (-10.5, -27.8), "GT/CA": (-10.2, -26.2), "CT/GA": (-7.6, -19.2),
     "GA/CT": (-13.3, -35.5), "CG/GC": (-8.0, -19.4), "GC/CG": (-14.2, -34.9),
-    "GG/CC": (-12.2, -29.7)}
+    "GG/CC": (-12.2, -29.7)
+}  # fmt: skip
 
 # Xia et al (1998), Biochemistry 37: 14719-14735
 RNA_NN2 = {
@@ -232,7 +234,8 @@ RNA_NN2 = {
     "CA/GT": (-10.44, -26.9), "GT/CA": (-11.40, -29.5),
     "CT/GA": (-10.48, -27.1), "GA/CT": (-12.44, -32.5),
     "CG/GC": (-10.64, -26.7), "GC/CG": (-14.88, -36.9),
-    "GG/CC": (-13.39, -32.7)}
+    "GG/CC": (-13.39, -32.7)
+}  # fmt: skip
 
 # Chen et al. (2012), Biochemistry 51: 3508-3522
 RNA_NN3 = {
@@ -247,7 +250,8 @@ RNA_NN3 = {
     "GG/TT": (-17.82, -56.7), "AG/TT": (-3.96, -11.6),
     "TG/AT": (-0.96, -1.8), "TT/AG": (-10.38, -31.8), "TG/GT": (-12.64, -38.9),
     "AT/TG": (-7.39, -21.0), "CG/GT": (-5.56, -13.9), "CT/GG": (-9.44, -24.7),
-    "GG/CT": (-7.03, -16.8), "GT/CG": (-11.09, -28.8)}
+    "GG/CT": (-7.03, -16.8), "GT/CG": (-11.09, -28.8)
+}  # fmt: skip
 
 # RNA/DNA
 # Sugimoto et al. (1995), Biochemistry 34: 11211-11216
@@ -260,7 +264,8 @@ R_DNA_NN1 = {
     "CG/GC": (-16.3, -47.1), "AG/TC": (-9.1, -23.5), "TC/AG": (-8.6, -22.9),
     "GC/CG": (-8.0, -17.1), "CC/GG": (-9.3, -23.2), "AC/TG": (-5.9, -12.3),
     "TA/AT": (-7.8, -23.2), "GA/CT": (-5.5, -13.5), "CA/GT": (-9.0, -26.1),
-    "AA/TT": (-7.8, -21.9)}
+    "AA/TT": (-7.8, -21.9)
+}  # fmt: skip
 
 # Internal mismatch and inosine table (DNA)
 # Allawi & SantaLucia (1997), Biochemistry 36: 10581-10594
@@ -302,7 +307,8 @@ DNA_IMM1 = {
     "TG/AI": (1.0, 1.0), "CI/GG": (7.1, 21.3), "GI/CG": (-1.1, -3.2),
     "CG/GI": (5.8, 16.9), "GG/CI": (-7.6, -22.0),
     "AI/TI": (-3.3, -11.9), "TI/AI": (0.1, -2.3), "CI/GI": (1.3, 3.0),
-    "GI/CI": (-0.5, -1.3)}
+    "GI/CI": (-0.5, -1.3)
+}  # fmt: skip
 
 # Terminal mismatch table (DNA)
 # SantaLucia & Peyret (2001) Patent Application WO 01/94611
@@ -326,7 +332,8 @@ DNA_TMM1 = {
     "TA/AG": (-2.0, -4.7), "TG/AA": (-2.4, -5.8),
     "AG/TT": (-3.2, -8.7), "AT/TG": (-3.5, -9.4), "CG/GT": (-3.8, -9.0),
     "CT/GG": (-6.6, -18.7), "GG/CT": (-5.7, -15.9), "GT/CG": (-5.9, -16.1),
-    "TG/AT": (-3.9, -10.5), "TT/AG": (-3.6, -9.8)}
+    "TG/AT": (-3.9, -10.5), "TT/AG": (-3.6, -9.8)
+}  # fmt: skip
 
 # Dangling ends table (DNA)
 # Bommarito et al. (2000), Nucl Acids Res 28: 1929-1934
@@ -342,7 +349,8 @@ DNA_DE1 = {
     ".G/CC": (-2.6, -7.4), ".T/CA": (4.7, 14.2), ".A/GT": (-1.6, -3.6),
     ".C/GG": (-3.9, -11.2), ".G/GC": (-3.2, -10.4), ".T/GA": (-4.1, -13.1),
     ".A/TT": (2.9, 10.4), ".C/TG": (-4.4, -13.1), ".G/TC": (-5.2, -15.0),
-    ".T/TA": (-3.8, -12.6)}
+    ".T/TA": (-3.8, -12.6)
+}  # fmt: skip
 
 # Dangling ends table (RNA)
 # Turner & Mathews (2010), Nucl Acids Res 38: D280-D282
@@ -370,10 +378,8 @@ RNA_DE1 = {
     "AA/.T": (1.6, 6.1), "CA/.T": (2.2, 8.1), "GA/.T": (0.7, 3.5),
     "TA/.T": (3.1, 10.6),
     "AG/.T": (1.6, 6.1), "CG/.T": (2.2, 8.1), "GG/.T": (0.7, 3.5),
-    "TG/.T": (3.1, 10.6)}
-
-# Turn black code style on
-# fmt: on
+    "TG/.T": (3.1, 10.6)
+}  # fmt: skip
 
 
 def make_table(oldtable=None, values=None):
@@ -555,8 +561,6 @@ def salt_correction(Na=0, K=0, Tris=0, Mg=0, dNTPs=0, method=1, seq=None):
         corr = (
             (4.29 * SeqUtils.gc_fraction(seq, "ignore") - 3.95) * 1e-5 * math.log(mon)
         ) + 9.40e-6 * math.log(mon) ** 2
-    # Turn black code style off
-    # fmt: off
     if method == 7:
         a, b, c, d = 3.92, -0.911, 6.26, 1.42
         e, f, g = -48.2, 52.5, 8.31
@@ -564,26 +568,26 @@ def salt_correction(Na=0, K=0, Tris=0, Mg=0, dNTPs=0, method=1, seq=None):
             dntps = dNTPs * 1e-3
             ka = 3e4  # Dissociation constant for Mg:dNTP
             # Free Mg2+ calculation:
-            mg = (-(ka * dntps - ka * mg + 1.0)
-                  + math.sqrt((ka * dntps - ka * mg + 1.0) ** 2
-                              + 4.0 * ka * mg)) / (2.0 * ka)
+            mg = (
+                -(ka * dntps - ka * mg + 1.0)
+                + math.sqrt((ka * dntps - ka * mg + 1.0) ** 2 + 4.0 * ka * mg)
+            ) / (2.0 * ka)
         if Mon > 0:
             R = math.sqrt(mg) / mon
             if R < 0.22:
-                corr = (4.29 * SeqUtils.gc_fraction(seq, "ignore") - 3.95) * \
-                    1e-5 * math.log(mon) + 9.40e-6 * math.log(mon) ** 2
+                corr = (
+                    4.29 * SeqUtils.gc_fraction(seq, "ignore") - 3.95
+                ) * 1e-5 * math.log(mon) + 9.40e-6 * math.log(mon) ** 2
                 return corr
             elif R < 6.0:
                 a = 3.92 * (0.843 - 0.352 * math.sqrt(mon) * math.log(mon))
                 d = 1.42 * (1.279 - 4.03e-3 * math.log(mon)
-                            - 8.03e-3 * math.log(mon) ** 2)
+                            - 8.03e-3 * math.log(mon) ** 2)  # fmt: skip
                 g = 8.31 * (0.486 - 0.258 * math.log(mon)
-                            + 5.25e-3 * math.log(mon) ** 3)
+                            + 5.25e-3 * math.log(mon) ** 3)  # fmt: skip
         corr = (a + b * math.log(mg) + (SeqUtils.gc_fraction(seq, "ignore"))
                 * (c + d * math.log(mg)) + (1 / (2.0 * (len(seq) - 1)))
-                * (e + f * math.log(mg) + g * math.log(mg) ** 2)) * 1e-5
-    # Turn black code style on
-    # fmt: on
+                * (e + f * math.log(mg) + g * math.log(mg) ** 2)) * 1e-5  # fmt: skip
     if method > 7:
         raise ValueError("Allowed values for parameter 'method' are 1-7.")
     return corr

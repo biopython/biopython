@@ -692,13 +692,10 @@ def _make_score_matrix_generic(
         for col in range(1, lenB + 1):
             # First, calculate the score that would occur by extending
             # the alignment without gaps.
-            # fmt: off
-            nogap_score = (
-                score_matrix[row - 1][col - 1]
-                + match_fn(sequenceA[row - 1], sequenceB[col - 1])
+            nogap_score = score_matrix[row - 1][col - 1] + match_fn(
+                sequenceA[row - 1], sequenceB[col - 1]
             )
 
-            # fmt: on
             # Try to find a better score by opening gaps in sequenceA.
             # Do this by checking alignments from each column in the row.
             # Each column represents a different character to align from,
@@ -828,12 +825,10 @@ def _make_score_matrix_fast(
         for col in range(1, lenB + 1):
             # Calculate the score that would occur by extending the
             # alignment without gaps.
-            # fmt: off
-            nogap_score = (
-                score_matrix[row - 1][col - 1]
-                + match_fn(sequenceA[row - 1], sequenceB[col - 1])
+            nogap_score = score_matrix[row - 1][col - 1] + match_fn(
+                sequenceA[row - 1], sequenceB[col - 1]
             )
-            # fmt: on
+
             # Check the score that would occur if there were a gap in
             # sequence A. This could come from opening a new gap or
             # extending an existing one.
@@ -961,16 +956,12 @@ def _recover_alignments(
             col_distance = lenB - col
             row_distance = lenA - row
 
-            # fmt: off
-            ali_seqA = (
-                (col_distance - row_distance) * gap_char
-                + sequenceA[lenA - 1 : row - 1 : -1]
-            )
-            ali_seqB = (
-                (row_distance - col_distance) * gap_char
-                + sequenceB[lenB - 1 : col - 1 : -1]
-            )
-            # fmt: on
+            ali_seqA = (col_distance - row_distance) * gap_char + sequenceA[
+                lenA - 1 : row - 1 : -1
+            ]
+            ali_seqB = (row_distance - col_distance) * gap_char + sequenceB[
+                lenB - 1 : col - 1 : -1
+            ]
         in_process += [
             (ali_seqA, ali_seqB, end, row, col, False, trace_matrix[row][col])
         ]
@@ -1130,14 +1121,12 @@ def _reverse_matrices(score_matrix, trace_matrix):
     """Reverse score and trace matrices (PRIVATE)."""
     reverse_score_matrix = []
     reverse_trace_matrix = []
-    # fmt: off
     reverse_trace = {
         1: 4, 2: 2, 3: 6, 4: 1, 5: 5, 6: 3, 7: 7, 8: 16, 9: 20, 10: 18, 11: 22, 12: 17,
         13: 21, 14: 19, 15: 23, 16: 8, 17: 12, 18: 10, 19: 14, 20: 9, 21: 13, 22: 11,
         23: 15, 24: 24, 25: 28, 26: 26, 27: 30, 28: 25, 29: 29, 30: 27, 31: 31,
         None: None,
-    }
-    # fmt: on
+    }  # fmt: skip
     for col in range(len(score_matrix[0])):
         new_score_row = []
         new_trace_row = []
