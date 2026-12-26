@@ -68,6 +68,12 @@ possible, especially the following contributors:
 - Prakrith Vijey (first contribution)
 - Yuxuan Luo (first contribution)
 
+``Bio.PDB.vectors.Vector.angle`` now raises ``ValueError`` for zero-length
+vectors instead of returning an incorrect angle. This also affects
+``calc_angle`` and ``calc_dihedral`` when their defining points coincide or
+do not define the required planes. Valid planar dihedral angles remain
+supported, with an angle of 180 degrees returned as positive pi.
+
 6 August 2026: Biopython 1.88
 =============================
 
