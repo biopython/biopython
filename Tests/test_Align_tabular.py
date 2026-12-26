@@ -1495,6 +1495,17 @@ AlignmentCounts object with
         with self.assertRaises(StopIteration):
             next(alignments)
 
+    def test_m8CB_program_version(self):
+        path = "Fasta/protein_m8CB_program_version.txt"
+        with open(path) as stream:
+            self.assertRaisesRegex(
+                ValueError,
+                "Expected FASTA program/version line starting with '#'",
+                Align.parse,
+                stream,
+                "tabular",
+            )
+
     def test_m8CC(self):
         # Alignment file obtained by running
         # fasta36 -q -m 8CB seq/mgstm1.aa seq/prot_test.lseg
