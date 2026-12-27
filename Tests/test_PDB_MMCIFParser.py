@@ -10,6 +10,7 @@
 
 """Unit tests for the MMCIF portion of the Bio.PDB module."""
 
+from io import StringIO
 import tempfile
 import unittest
 import warnings
@@ -35,6 +36,7 @@ from Bio.PDB import PDBParser
 from Bio.PDB import PPBuilder
 from Bio.PDB.MMCIFParser import FastMMCIFParser
 from Bio.PDB.MMCIFParser import MMCIFParser
+from Bio.PDB.PDBExceptions import PDBConstructionException
 from Bio.PDB.PDBExceptions import PDBConstructionWarning
 from Bio.PDB.PDBExceptions import PDBIOException
 from Bio.Seq import Seq
@@ -354,6 +356,63 @@ class ParseReal(unittest.TestCase):
         structure = parser.get_structure("example", "PDB/1SSU_mod.cif")
         # self.assertIsNone(structure.header["resolution"])
         self.assertEqual(4.1, structure.header["resolution"])
+
+
+class FlawedMMCIF_tests(unittest.TestCase):
+    """Errors and warnings while parsing flawed mmCIF files."""
+
+    data = """\
+data_test
+#
+loop_
+_atom_site.group_PDB
+_atom_site.id
+_atom_site.type_symbol
+_atom_site.label_atom_id
+_atom_site.label_alt_id
+_atom_site.label_comp_id
+_atom_site.label_asym_id
+_atom_site.label_entity_id
+_atom_site.label_seq_id
+_atom_site.pdbx_PDB_ins_code
+_atom_site.Cartn_x
+_atom_site.Cartn_y
+_atom_site.Cartn_z
+_atom_site.occupancy
+_atom_site.B_iso_or_equiv
+_atom_site.auth_seq_id
+_atom_site.auth_comp_id
+_atom_site.auth_asym_id
+_atom_site.auth_atom_id
+_atom_site.pdbx_PDB_model_num
+ATOM 1 C CA . ALA A 1 1 ? 0.0 0.0 0.0 1.0 10.0 1 ALA A CA 1
+ATOM 2 C CA . SER A 1 1 ? 1.0 0.0 0.0 1.0 10.0 1 SER A CA 1
+ATOM 3 C CB . SER A 1 1 ? 2.0 0.0 0.0 1.0 10.0 1 SER A CB 1
+ATOM 4 C CA . GLY A 1 2 ? 3.0 0.0 0.0 1.0 10.0 2 GLY A CA 1
+#
+"""
+
+    def test_permissive_blank_altloc_duplicate_residue(self):
+        parser = MMCIFParser(PERMISSIVE=True)
+        with warnings.catch_warnings(record=True) as caught_warnings:
+            warnings.simplefilter("always", PDBConstructionWarning)
+            structure = parser.get_structure("test", StringIO(self.data))
+
+        self.assertTrue(
+            any(
+                "Blank altlocs in duplicate residue SER" in str(warning.message)
+                for warning in caught_warnings
+                if warning.category is PDBConstructionWarning
+            )
+        )
+        self.assertEqual(len(list(structure.get_atoms())), 2)
+
+    def test_strict_blank_altloc_duplicate_residue(self):
+        parser = MMCIFParser(PERMISSIVE=False)
+        with self.assertRaisesRegex(
+            PDBConstructionException, "Blank altlocs in duplicate residue SER"
+        ):
+            parser.get_structure("test", StringIO(self.data))
 
 
 class CIFtoPDB(unittest.TestCase):
