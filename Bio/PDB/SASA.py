@@ -245,7 +245,5 @@ class ShrakeRupley:
             for _ in range(target):
                 entities = {e.parent for e in entities}
 
-            atomdict = {a.full_id: idx for idx, a in enumerate(atoms)}
             for e in entities:
-                e_atoms = [atomdict[a.full_id] for a in e.get_atoms()]
-                e.sasa = asa_array[e_atoms].sum()
+                e.sasa = sum(a.sasa for a in e.get_atoms())

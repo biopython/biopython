@@ -13,6 +13,10 @@ import unittest
 import warnings
 
 from Bio.PDB import PDBParser
+from Bio.PDB.Atom import Atom
+from Bio.PDB.Chain import Chain
+from Bio.PDB.Model import Model
+from Bio.PDB.Residue import Residue
 from Bio.PDB.SASA import ShrakeRupley
 
 DATADIR = pathlib.Path(__file__).parent / "PDB"
@@ -103,6 +107,34 @@ class TestShrakeRupley(unittest.TestCase):
         for c in m.get_chains():
             atom_sum = sum(a.sasa for a in c.get_atoms())
             self.assertAlmostEqual(atom_sum, c.sasa, places=2)
+
+    def test_level_bottom_up_structure(self):
+        """Aggregate correctly when residues were filled before joining a chain."""
+        model = Model(0)
+        # Both chains hold a residue 1 with a CA atom
+        for chain_id, x in (("A", 0.0), ("B", 50.0)):
+            residue = Residue((" ", 1, " "), "ALA", "")
+            residue.add(Atom("CA", [x, 0.0, 0.0], 0, 1, " ", " CA ", 1, element="C"))
+            if chain_id == "B":
+                residue.add(
+                    Atom("CB", [x + 1.5, 0.0, 0.0], 0, 1, " ", " CB ", 2, element="C")
+                )
+            chain = Chain(chain_id)
+            chain.add(residue)
+            model.add(chain)
+
+        sasa = ShrakeRupley()
+        for level in ("R", "C", "M"):
+            sasa.compute(model, level=level)
+            if level == "R":
+                entities = list(model.get_residues())
+            elif level == "C":
+                entities = list(model)
+            else:
+                entities = [model]
+            for entity in entities:
+                atom_sum = sum(a.sasa for a in entity.get_atoms())
+                self.assertAlmostEqual(atom_sum, entity.sasa, places=2)
 
     # Exceptions
     def test_fail_probe_radius(self):
