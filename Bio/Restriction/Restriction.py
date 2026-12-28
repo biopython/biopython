@@ -566,6 +566,7 @@ class AbstractCut(RestrictionType):
                     cls.results[-(index + 1)] -= length
                 else:
                     break
+            cls.results.sort()
 
     @classmethod
     def all_suppliers(cls):
