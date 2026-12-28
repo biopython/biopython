@@ -35,6 +35,7 @@ possible, especially the following contributors:
 - Kaustav Paul (first contribution)
 - Michiel de Hoon
 - Peter Cock
+- Sai Rithwik Kukunuri (first contribution)
 
 16 December 2026: Biopython 1.89
 ================================

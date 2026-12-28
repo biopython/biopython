@@ -157,8 +157,12 @@ def GC123(seq):
     >>> GC123("ACTGTN")
     (40.0, 50.0, 50.0, 0.0)
 
-    Copes with mixed case sequences, but does NOT deal with ambiguous
-    nucleotides.
+    Copes with mixed case sequences and with RNA where U is treated like T,
+    but does NOT deal with ambiguous nucleotides.
+
+    >>> from Bio.SeqUtils import GC123
+    >>> GC123("AUGGCU")
+    (50.0, 50.0, 50.0, 50.0)
     """
     d = {}
     for nt in ["A", "T", "G", "C"]:
@@ -169,8 +173,9 @@ def GC123(seq):
         if len(codon) < 3:
             codon += "  "
         for pos in range(3):
+            char = codon[pos].replace("U", "T").replace("u", "t")
             for nt in ["A", "T", "G", "C"]:
-                if codon[pos] == nt or codon[pos] == nt.lower():
+                if char == nt or char == nt.lower():
                     d[nt][pos] += 1
     gc = {}
     gcall = 0
