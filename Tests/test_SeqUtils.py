@@ -25,6 +25,7 @@ from Bio.SeqUtils.CheckSum import seguid
 from Bio.SeqUtils.MeltingTemp import Tm_GC, Tm_NN
 from Bio.SeqUtils.lcc import lcc_mult
 from Bio.SeqUtils.lcc import lcc_simp
+from Bio.SeqUtils import GC123
 
 
 class SeqUtilsTests(unittest.TestCase):
@@ -443,6 +444,15 @@ TTT	0.886
         llc_lst = lcc_mult(record, len(record))
         self.assertEqual(len(llc_lst), 1)
         self.assertAlmostEqual(llc_lst[0], 0.9528, places=4)
+
+    def test_rna_u_like_t(self):
+        """Test U is like T so RNA sequence gives the same result as its DNA equivalent."""
+        self.assertEqual(GC123("AUGGCU"), GC123("ATGGCT"))
+        self.assertEqual(GC123("AUGGCU"), (50.0, 50.0, 50.0, 50.0))
+
+    def test_rna_mixed_case(self):
+        """Test mixed case RNA sequence is handled correctly including lower case u."""
+        self.assertEqual(GC123("AugGCu"), (50.0, 50.0, 50.0, 50.0))
 
 
 if __name__ == "__main__":
