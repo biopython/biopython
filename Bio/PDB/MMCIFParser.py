@@ -296,7 +296,12 @@ class MMCIFParser:
             if current_residue_id != resseq or current_resname != resname:
                 current_residue_id = resseq
                 current_resname = resname
-                structure_builder.init_residue(resname, hetatm_flag, int_resseq, icode)
+                try:
+                    structure_builder.init_residue(
+                        resname, hetatm_flag, int_resseq, icode
+                    )
+                except PDBConstructionException as message:
+                    self._handle_PDB_exception(message)
 
             coord = np.array((x, y, z), "f")
             element = element_list[i].upper() if element_list else None
