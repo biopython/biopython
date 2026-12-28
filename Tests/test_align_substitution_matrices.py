@@ -128,6 +128,27 @@ Z  0.0
 """,
         )
 
+    def test_array_results(self):
+        """Test when NumPy operations preserve the Array subclass."""
+        matrix = substitution_matrices.load("BLOSUM62")
+        array_type = substitution_matrices.Array
+
+        self.assertTrue(np.isscalar(np.median(matrix)))
+        median = np.median(matrix, axis=0)
+        self.assertIsInstance(median, array_type)
+        self.assertEqual(median.alphabet, matrix.alphabet)
+
+        self.assertIs(type(matrix.flatten()), np.ndarray)
+        self.assertIs(type(matrix.ravel()), np.ndarray)
+        self.assertTrue(np.isscalar(np.argmax(matrix)))
+        self.assertIs(type(np.unique(matrix)), np.ndarray)
+
+        self.assertIs(type(matrix[:2, :]), np.ndarray)
+        self.assertIsInstance(matrix["A"], array_type)
+        self.assertIsInstance(matrix[0], array_type)
+        self.assertIsInstance(np.round(matrix), array_type)
+        self.assertIs(type(np.asarray(matrix)), np.ndarray)
+
     def test_read_write(self):
         """Test reading and writing substitution matrices."""
         path = os.path.join("Align", "hg38.chrom.sizes")

@@ -1393,6 +1393,12 @@ can be converted to plain numpy arrays or plain dictionary objects:
    >>> d
    {'A': 0.0, 'C': 5.0, 'G': 0.0, 'T': 0.0}
 
+An ``Array`` retains its alphabet when an operation returns a one- or
+two-dimensional result whose shape still matches that alphabet. Scalar
+reductions return scalars, while operations such as ``flatten()``, ``ravel()``,
+and ``np.unique`` return plain numpy arrays. ``np.asarray()`` also
+converts an ``Array`` to a plain numpy array.
+
 While the alphabet of an ``Array`` is usually a string, you may also use
 a tuple of (immutable) objects. This is used for example for a codon
 substitution matrix (as in the
