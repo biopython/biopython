@@ -529,10 +529,8 @@ def get_surface(model, MSMS="msms"):
 
     # Make surface
     surface_tmp = tempfile.NamedTemporaryFile(delete=False).name
-    msms_tmp = tempfile.NamedTemporaryFile(delete=False).name
     make_surface = [MSMS, "-probe_radius", "1.5", "-if", xyz_tmp, "-of", surface_tmp]
-    with open(msms_tmp, "w") as msms_tmp_file:
-        subprocess.call(make_surface, stdout=msms_tmp_file)
+    subprocess.call(make_surface, stdout=subprocess.DEVNULL)
     face_file = surface_tmp + ".face"
     surface_file = surface_tmp + ".vert"
     if not os.path.isfile(surface_file):
@@ -544,7 +542,7 @@ def get_surface(model, MSMS="msms"):
     surface = _read_vertex_array(surface_file)
 
     # Remove temporary files
-    for fn in [xyz_tmp, surface_tmp, msms_tmp, face_file, surface_file]:
+    for fn in [xyz_tmp, surface_tmp, face_file, surface_file]:
         try:
             os.remove(fn)
         except OSError:
