@@ -1,6 +1,6 @@
 \documentclass{article}
-\usepackage[]{hyperref}
-\usepackage[]{geometry}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
 \usepackage{minted}
 \begin{document}
 \section{Chapter XXX Codon Alignment}
@@ -8,7 +8,7 @@
 This chapter is about Codon Alignments, which is a special case of
 nucleotide alignment in which the trinucleotides correspond directly to
 amino acids in the translated protein product. Codon Alignment carries
-information that can be used for many evolutionary analysis.
+information that can be used for many evolutionary analyses.
 
 This chapter has been divided into four parts to explain the codon
 alignment support in Biopython. First, a general introduction about the
@@ -64,7 +64,7 @@ how the \texttt{CodonSeq} will be translated by indicating the starting
 position of each codon in the sequence). This is useful if your sequence is
 known to have frameshift events or pseudogene that has
 insertion or deletion. You might notice that in the previous example,
-you haven't specify the \texttt{rf\_table} when initiate a
+you haven't specify the \texttt{rf\_table} when initializing a
 \texttt{CodonSeq} object. In fact, \texttt{CodonSeq} object will
 automatically assign a \texttt{rf\_table} to the \texttt{CodonSeq} if
 you don't say anything about it.
@@ -203,7 +203,7 @@ Note, the \texttt{from\_msa()} method assume there is no frameshift
 events occurs in your alignment. Its behavior is not guaranteed if your
 sequence contains frameshift events!!
 
-There is a couple of methods that can be applied to
+There are a couple of methods that can be applied to
 \texttt{CodonAlignment} class for evolutionary analysis. We will cover
 them more in X.4.
 
@@ -421,7 +421,7 @@ synonymous substitutions and nonsynonymous substitutions and between
 species synonymous substitutions and nonsynonymous substitutions to see
 if they are from the same evolutionary process. The test requires gene
 sequences sampled from different individuals of the same species. In the
-following example, we will use Adh gene from fluit fly to demonstrate
+following example, we will use Adh gene from fruit fly to demonstrate
 how to conduct the test. The data includes 11 individuals from
 D. melanogaster, 4 individuals from D. simulans and 12 individuals from
 D. yakuba. The data is available in the `Tests/codonalign` directory in the
@@ -476,7 +476,7 @@ will return the p-value of the test. We can see in this case, 0.00206
 \textless{}\textless{} 0.01, therefore, the gene is under strong
 negative selection according to MK test.
 
-\subsection{X.4 Future Development}
+\subsection{X.5 Future Development}
 
 Because of the limited time frame for Google Summer of Code project,
 some of the functions in \texttt{codonalign} is not tested
