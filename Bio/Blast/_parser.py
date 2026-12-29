@@ -341,7 +341,10 @@ class XMLHandler:
         self._characters = ""
 
     def _start_iterations(self, name, attributes):
-        self._records._cache = deque()
+        # XML2 can contain several search elements in one parser block.
+        # Preserve records queued by earlier searches.
+        if not hasattr(self._records, "_cache"):
+            self._records._cache = deque()
         assert self._characters.strip() == ""
         self._characters = ""
 

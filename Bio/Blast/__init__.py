@@ -711,6 +711,8 @@ class Records(UserList):
     def _read_header(self):
         from Bio.Blast._parser import XMLHandler
 
+        # A rewind must discard pending records and read a fresh header.
+        self.__dict__.pop("_cache", None)
         stream = self._stream
         source = self.source
         try:  # context manager won't kick in until after parse returns

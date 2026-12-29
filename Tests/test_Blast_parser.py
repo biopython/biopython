@@ -3544,6 +3544,50 @@ Program: BLASTN 2.15.0+
         record = Blast.read(path)
         self.check_xml_21500_blastn_001_record(record, xml2=True)
 
+    def test_xml2_multiple_queries(self):
+        """Keep all XML2 query records, including across parser blocks."""
+        expected = ["Query_1", "Query_2", "Query_3"]
+        for reference in ("Synthetic reference", "x" * (Blast.BLOCK * 2)):
+            with self.subTest(reference_length=len(reference)):
+                reports = "".join(f"""\
+<BlastOutput2>
+  <report>
+    <Report>
+      <program>blastn</program>
+      <version>BLASTN 2.15.0+</version>
+      <reference>{reference}</reference>
+      <search-target><Target><db>test</db></Target></search-target>
+      <params><Parameters><expect>10</expect></Parameters></params>
+      <results><Results><search><Search>
+        <query-id>{query_id}</query-id>
+        <query-title>{query_id}</query-title>
+        <query-len>12</query-len>
+        <hits/>
+      </Search></search></Results></results>
+    </Report>
+  </report>
+</BlastOutput2>
+""" for query_id in expected)
+                xml = f"""\
+<?xml version="1.0"?>
+<BlastXML2 xmlns="http://www.ncbi.nlm.nih.gov"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema-instance"
+    xs:schemaLocation="http://www.ncbi.nlm.nih.gov http://www.ncbi.nlm.nih.gov/data_specs/schema_alt/NCBI_BlastOutput2.xsd">
+{reports}</BlastXML2>
+""".encode()
+                with Blast.parse(io.BytesIO(xml)) as records:
+                    self.assertEqual([record.query.id for record in records], expected)
+                # Indexing after iteration rewinds the stream and parses again.
+                with Blast.parse(io.BytesIO(xml)) as records:
+                    self.assertEqual(next(records).query.id, expected[0])
+                    self.assertEqual(records[0].query.id, expected[0])
+                    self.assertEqual(len(records), len(expected))
+                    self.assertEqual(
+                        [record.query.id for record in records], expected[1:]
+                    )
+                with self.assertRaisesRegex(ValueError, "more than one query"):
+                    Blast.read(io.BytesIO(xml))
+
     def check_xml_21500_blastn_001_records(self, records, xml2=False):
         self.assertEqual(records.program, "blastn")
         self.assertEqual(records.version, "BLASTN 2.15.0+")
