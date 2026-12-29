@@ -311,6 +311,7 @@ class InsdcScanner:
                     feature_location += line.strip()
 
             qualifiers = []
+            skipping_qualifier = False
 
             for line_number, line in enumerate(iterator):
                 # check for extra wrapping of the location closing parentheses
@@ -318,6 +319,7 @@ class InsdcScanner:
                     feature_location += line.strip()
                 elif line[0] == "/":
                     # New qualifier
+                    skipping_qualifier = False
                     i = line.find("=")
                     key = line[1:i]  # does not work if i==-1
                     value = line[i + 1 :]  # we ignore 'value' if i==-1
@@ -352,14 +354,31 @@ class InsdcScanner:
                         # Unquoted
                         # if debug : print("Unquoted line %s:%s" % (key,value))
                         qualifiers.append((key, value))
-                else:
+                elif not skipping_qualifier:
                     # Unquoted continuation
                     assert len(qualifiers) > 0
                     assert key == qualifiers[-1][0]
                     # if debug : print("Unquoted Cont %s:%s" % (key, line))
                     if qualifiers[-1][1] is None:
-                        raise StopIteration
-                    qualifiers[-1] = (key, qualifiers[-1][1] + "\n" + line)
+                        # An overlong key (INSDC allows at most 20 characters)
+                        # followed by an assignment can be a wrapped key.
+                        # Do not treat it as a valid valueless qualifier.
+                        continuation_key, sep, _ = line.partition("=")
+                        if (
+                            len(key) <= 20
+                            or not sep
+                            or '"' in key
+                            or '"' in continuation_key
+                        ):
+                            raise StopIteration
+                        warnings.warn(
+                            f"Ignoring malformed wrapped qualifier key /{key}",
+                            BiopythonParserWarning,
+                        )
+                        qualifiers.pop()
+                        skipping_qualifier = True
+                    else:
+                        qualifiers[-1] = (key, qualifiers[-1][1] + "\n" + line)
             return feature_key, feature_location, qualifiers
         except StopIteration:
             # Bummer

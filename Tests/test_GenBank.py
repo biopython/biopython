@@ -7942,6 +7942,59 @@ KEYWORDS    """,
             ["organism", "mol_type", "strain", "db_xref", "dev_stage"],
         )
 
+    def test_wrapped_qualifier_key(self):
+        """Skip malformed wrapped keys without losing other qualifiers or records."""
+        header = """\
+LOCUS       TEST                       9 bp    DNA     linear   UNC 01-JAN-2000
+DEFINITION  Example.
+ACCESSION   TEST
+VERSION     TEST.1
+KEYWORDS    .
+SOURCE      synthetic construct
+  ORGANISM  synthetic construct
+            other sequences; artificial sequences.
+FEATURES             Location/Qualifiers
+     CDS             1..9
+"""
+        footer = """\
+ORIGIN
+        1 atgaaaacc
+//
+"""
+        key = "/resistance-nodulation-cell division (RND) antibiotic"
+        valid = ['/product="example"', "/pseudo", '/translation="MKT"']
+        for value in (
+            ['efflux pump="true"'],
+            ['efflux pump="true', 'and another line"'],
+        ):
+            malformed = [key] + value
+            for position in range(len(valid) + 1):
+                with self.subTest(position=position, value=value):
+                    qualifiers = valid[:position] + malformed + valid[position:]
+                    text = header + "".join(
+                        " " * 21 + line + "\n" for line in qualifiers
+                    )
+                    text += footer
+                    # The next record must still be reachable.
+                    with warnings.catch_warnings(record=True) as caught:
+                        warnings.simplefilter("always")
+                        records = list(SeqIO.parse(StringIO(text * 2), "genbank"))
+                    self.assertEqual(len(caught), 2)
+                    for warning in caught:
+                        self.assertIs(warning.category, BiopythonParserWarning)
+                        self.assertIn("wrapped qualifier", str(warning.message))
+                    self.assertEqual(len(records), 2)
+                    for record in records:
+                        self.assertEqual(str(record.seq), "ATGAAAACC")
+                        self.assertEqual(
+                            record.features[0].qualifiers,
+                            {
+                                "product": ["example"],
+                                "pseudo": [""],
+                                "translation": ["MKT"],
+                            },
+                        )
+
     def test_qualifier_escaping_read(self):
         """Check qualifier escaping is preserved when parsing."""
         # Make sure parsing improperly escaped qualifiers raises a warning
