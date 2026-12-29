@@ -13,6 +13,7 @@ from Bio.Seq import MutableSeq
 from Bio.Seq import Seq
 from Bio.SeqRecord import SeqRecord
 from Bio.SeqUtils import CodonAdaptationIndex
+from Bio.SeqUtils import GC123
 from Bio.SeqUtils import gc_fraction
 from Bio.SeqUtils import GC_skew
 from Bio.SeqUtils import molecular_weight
@@ -351,7 +352,13 @@ TTT	0.886
                 0.9794,
             ),
         )
-
+    
+    def test_gc123(self):
+        """Tests GC123 function"""
+        self.assertAlmostEqual(GC123("ACTGTN"), (40.0, 50.0, 50.0, 0.0)) # DNA sequence
+        self.assertAlmostEqual(GC123("AUGGCU"), (50.0, 50.0, 50.0, 50.0)) # RNA sequence: U should be treated like T in denominator
+        self.assertAlmostEqual(GC123("augcgu"), (50.0, 50.0, 50.0, 50.0)) # Mixed case
+    
     def test_gc_fraction(self):
         """Tests gc_fraction function."""
         self.assertAlmostEqual(gc_fraction("", "ignore"), 0, places=3)

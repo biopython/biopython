@@ -161,7 +161,7 @@ def GC123(seq):
     nucleotides.
     """
     d = {}
-    for nt in ["A", "T", "G", "C"]:
+    for nt in ["A", "T", "G", "C", "U"]:
         d[nt] = [0, 0, 0]
 
     for i in range(0, len(seq), 3):
@@ -169,7 +169,7 @@ def GC123(seq):
         if len(codon) < 3:
             codon += "  "
         for pos in range(3):
-            for nt in ["A", "T", "G", "C"]:
+            for nt in ["A", "T", "G", "C", "U"]:
                 if codon[pos] == nt or codon[pos] == nt.lower():
                     d[nt][pos] += 1
     gc = {}
@@ -177,7 +177,7 @@ def GC123(seq):
     nall = 0
     for i in range(3):
         try:
-            n = d["G"][i] + d["C"][i] + d["T"][i] + d["A"][i]
+            n = d["G"][i] + d["C"][i] + d["T"][i] + d["A"][i] + d["U"][i]
             gc[i] = (d["G"][i] + d["C"][i]) * 100.0 / n
         except Exception:  # TODO - ValueError?
             gc[i] = 0
