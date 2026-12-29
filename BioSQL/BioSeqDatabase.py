@@ -789,11 +789,11 @@ class BioSeqDatabase:
                 gi = cur_record.annotations.get("gi")
                 sql = (
                     "SELECT bioentry_id FROM bioentry "
-                    "WHERE (identifier = '%s' AND biodatabase_id = '%s') "
-                    "OR (accession = '%s' AND version = '%s' AND biodatabase_id = '%s')"
+                    "WHERE (identifier = %s AND biodatabase_id = %s) "
+                    "OR (accession = %s AND version = %s AND biodatabase_id = %s)"
                 )
                 self.adaptor.execute(
-                    sql % (gi, self.dbid, accession, version, self.dbid)
+                    sql, (gi, self.dbid, accession, version, self.dbid)
                 )
                 if self.adaptor.cursor.fetchone():
                     raise self.adaptor.conn.IntegrityError(

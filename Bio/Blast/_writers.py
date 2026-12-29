@@ -608,11 +608,9 @@ class XMLWriter(BaseXMLWriter):
     """XML Writer."""
 
     def _write_definition(self):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
 <!DOCTYPE BlastOutput PUBLIC "-//NCBI//NCBI BlastOutput/EN" "https://www.ncbi.nlm.nih.gov/dtd/NCBI_BlastOutput.dtd">
-"""
-        )
+""")
 
     def _start_blastoutput(self):
         self.stream.write(b"<BlastOutput>\n")
@@ -655,20 +653,16 @@ class XMLWriter(BaseXMLWriter):
         )
 
     def _start_param(self):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
   <BlastOutput_param>
     <Parameters>
-"""
-        )
+""")
 
     def _end_param(self):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
     </Parameters>
   </BlastOutput_param>
-"""
-        )
+""")
 
     def _start_iterations(self):
         self.stream.write(b"<BlastOutput_iterations>\n")
@@ -888,8 +882,7 @@ class XML2Writer(BaseXMLWriter):
     """XML2 Writer."""
 
     def _start_blastoutput(self):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
 <BlastXML2
     xmlns="http://www.ncbi.nlm.nih.gov"
     xmlns:xs="http://www.w3.org/2001/XMLSchema-instance"
@@ -898,18 +891,15 @@ class XML2Writer(BaseXMLWriter):
 <BlastOutput2>
   <report>
     <Report>
-"""
-        )
+""")
 
     def _end_blastoutput(self):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
     </Report>
   </report>
 </BlastOutput2>
 </BlastXML2>
-"""
-        )
+""")
 
     def _write_program(self, program):
         self.stream.write(b"      <program>%b</program>\n" % program)
@@ -921,48 +911,37 @@ class XML2Writer(BaseXMLWriter):
         self.stream.write(b"      <reference>%b</reference>\n" % reference)
 
     def _write_db(self, db):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
       <search-target>
         <Target>
           <db>%b</db>
         </Target>
       </search-target>
-"""
-            % db
-        )
+""" % db)
 
     def _start_param(self):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
       <params>
         <Parameters>
-"""
-        )
+""")
 
     def _end_param(self):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
         </Parameters>
       </params>
-"""
-        )
+""")
 
     def _start_iterations(self):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
       <results>
         <Results>
-"""
-        )
+""")
 
     def _end_iterations(self):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
         </Results>
       </results>
-"""
-        )
+""")
 
     def _start_iteration(self, record):
         try:
@@ -970,551 +949,359 @@ class XML2Writer(BaseXMLWriter):
         except AttributeError:
             pass
         else:  # PSIBLAST
-            self.stream.write(
-                b"""\
+            self.stream.write(b"""\
             <Iteration>
-"""
-            )
+""")
             self._write_iteration_num(num)
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
       <search>
         <Search>
-"""
-        )
+""")
 
     def _end_iteration(self):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
         </Search>
       </search>
-"""
-        )
+""")
         if self._program == "psiblast":
-            self.stream.write(
-                b"""\
+            self.stream.write(b"""\
             </Iteration>
-"""
-            )
+""")
 
     def _write_iteration_num(self, num):
         self.stream.write(b"              <iter-num>%d</iter-num>\n" % num)
 
     def _write_iteration_query_id(self, query_id):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
               <query-id>%b</query-id>
-"""
-            % query_id
-        )
+""" % query_id)
 
     def _write_iteration_query_def(self, query_def):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
               <query-title>%b</query-title>
-"""
-            % query_def
-        )
+""" % query_def)
 
     def _write_iteration_query_len(self, query_len):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
               <query-len>%d</query-len>
-"""
-            % query_len
-        )
+""" % query_len)
 
     def _write_iteration_query_masking(self, location):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
               <query-masking>
                 <Range>
                   <from>%d</from>
                   <to>%d</to>
                 </Range>
               </query-masking>
-"""
-            % (location.start + 1, location.end)
-        )
+""" % (location.start + 1, location.end))
 
     def _start_iteration_hits(self):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
               <hits>
-"""
-        )
+""")
 
     def _end_iteration_hits(self):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
               </hits>
-"""
-        )
+""")
 
     def _start_iteration_stat(self):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
               <stat>
-"""
-        )
+""")
 
     def _end_iteration_stat(self):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
               </stat>
-"""
-        )
+""")
 
     def _write_parameters_matrix(self, value):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
           <matrix>%b</matrix>
-"""
-            % value
-        )
+""" % value)
 
     def _write_parameters_expect(self, value):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
           <expect>%g</expect>
-"""
-            % value
-        )
+""" % value)
 
     def _write_parameters_include(self, value):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
           <include>%g</include>
-"""
-            % value
-        )
+""" % value)
 
     def _write_parameters_sc_match(self, value):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
           <sc-match>%d</sc-match>
-"""
-            % value
-        )
+""" % value)
 
     def _write_parameters_sc_mismatch(self, value):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
           <sc-mismatch>%d</sc-mismatch>
-"""
-            % value
-        )
+""" % value)
 
     def _write_parameters_gap_open(self, value):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
           <gap-open>%d</gap-open>
-"""
-            % value
-        )
+""" % value)
 
     def _write_parameters_gap_extend(self, value):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
           <gap-extend>%d</gap-extend>
-"""
-            % value
-        )
+""" % value)
 
     def _write_parameters_filter(self, value):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
           <filter>%b</filter>
-"""
-            % value
-        )
+""" % value)
 
     def _write_parameters_pattern(self, value):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
           <pattern>%b</pattern>
-"""
-            % value
-        )
+""" % value)
 
     def _write_parameters_entrez_query(self, value):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
           <entrez-query>%b</entrez-query>
-"""
-            % value
-        )
+""" % value)
 
     def _write_parameters_cbs(self, value):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
           <cbs>%d</cbs>
-"""
-            % value
-        )
+""" % value)
 
     def _write_parameters_query_gencode(self, value):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
           <query-gencode>%d</query-gencode>
-"""
-            % value
-        )
+""" % value)
 
     def _write_parameters_db_gencode(self, value):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
           <db-gencode>%d</db-gencode>
-"""
-            % value
-        )
+""" % value)
 
     def _write_parameters_bl2seq_mode(self, value):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
           <bl2seq-mode>%b</bl2seq-mode>
-"""
-            % value
-        )
+""" % value)
 
     def _write_statistics_db_num(self, db_num):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                   <db-num>%d</db-num>
-"""
-            % db_num
-        )
+""" % db_num)
 
     def _write_statistics_db_len(self, db_len):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                   <db-len>%d</db-len>
-"""
-            % db_len
-        )
+""" % db_len)
 
     def _write_statistics_hsp_len(self, hsp_len):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                   <hsp-len>%d</hsp-len>
-"""
-            % hsp_len
-        )
+""" % hsp_len)
 
     def _write_statistics_eff_space(self, value):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                   <eff-space>%s</eff-space>
-"""
-            % value
-        )
+""" % value)
 
     def _write_statistics_kappa(self, value):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                   <kappa>%r</kappa>
-"""
-            % value
-        )
+""" % value)
 
     def _write_statistics_lambda(self, value):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                   <lambda>%r</lambda>
-"""
-            % value
-        )
+""" % value)
 
     def _write_statistics_entropy(self, value):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                   <entropy>%r</entropy>
-"""
-            % value
-        )
+""" % value)
 
     def _start_iteration_hit(self):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                 <Hit>
-"""
-        )
+""")
 
     def _end_iteration_hit(self):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                 </Hit>
-"""
-        )
+""")
 
     def _write_hit_num(self, num):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                   <num>%d</num>
-"""
-            % num
-        )
+""" % num)
 
     def _start_hit_targets(self):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                   <description>
-"""
-        )
+""")
 
     def _end_hit_targets(self):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                   </description>
-"""
-        )
+""")
 
     def _start_hitdescr(self):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                     <HitDescr>
-"""
-        )
+""")
 
     def _end_hitdescr(self):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                     </HitDescr>
-"""
-        )
+""")
 
     def _write_hit_id(self, hit_id):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                       <id>%b</id>
-"""
-            % hit_id
-        )
+""" % hit_id)
 
     def _write_hit_def(self, hit_def):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                       <title>%b</title>
-"""
-            % hit_def
-        )
+""" % hit_def)
 
     def _write_hit_accession(self, hit_accession):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                       <accession>%b</accession>
-"""
-            % hit_accession
-        )
+""" % hit_accession)
 
     def _write_hit_len(self, hit_length):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                   <len>%d</len>
-"""
-            % hit_length
-        )
+""" % hit_length)
 
     def _write_hit_taxid(self, taxid):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                       <taxid>%d</taxid>
-"""
-            % taxid
-        )
+""" % taxid)
 
     def _write_hit_sciname(self, sciname):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                       <sciname>%b</sciname>
-"""
-            % sciname
-        )
+""" % sciname)
 
     def _start_hit_hsps(self):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                   <hsps>
-"""
-        )
+""")
 
     def _end_hit_hsps(self):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                   </hsps>
-"""
-        )
+""")
 
     def _start_hsp(self):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                     <Hsp>
-"""
-        )
+""")
 
     def _end_hsp(self):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                     </Hsp>
-"""
-        )
+""")
 
     def _write_hsp_num(self, num):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                       <num>%d</num>
-"""
-            % num
-        )
+""" % num)
 
     def _write_hsp_bit_score(self, bit_score):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                       <bit-score>%b</bit-score>
-"""
-            % bit_score
-        )
+""" % bit_score)
 
     def _write_hsp_score(self, score):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                       <score>%d</score>
-"""
-            % score
-        )
+""" % score)
 
     def _write_hsp_evalue(self, evalue):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                       <evalue>%b</evalue>
-"""
-            % evalue
-        )
+""" % evalue)
 
     def _write_hsp_query_from(self, query_from):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                       <query-from>%d</query-from>
-"""
-            % query_from
-        )
+""" % query_from)
 
     def _write_hsp_query_to(self, query_to):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                       <query-to>%d</query-to>
-"""
-            % query_to
-        )
+""" % query_to)
 
     def _write_hsp_hit_from(self, hit_from):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                       <hit-from>%d</hit-from>
-"""
-            % hit_from
-        )
+""" % hit_from)
 
     def _write_hsp_hit_to(self, hit_to):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                       <hit-to>%d</hit-to>
-"""
-            % hit_to
-        )
+""" % hit_to)
 
     def _write_hsp_pattern_from(self, pattern_from):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                       <pattern-from>%d</pattern-from>
-"""
-            % pattern_from
-        )
+""" % pattern_from)
 
     def _write_hsp_pattern_to(self, pattern_to):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                       <pattern-to>%d</pattern-to>
-"""
-            % pattern_to
-        )
+""" % pattern_to)
 
     def _write_hsp_query_frame(self, query_frame):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                       <query-frame>%d</query-frame>
-"""
-            % query_frame
-        )
+""" % query_frame)
 
     def _write_hsp_hit_frame(self, hit_frame):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                       <hit-frame>%d</hit-frame>
-"""
-            % hit_frame
-        )
+""" % hit_frame)
 
     def _write_hsp_identity(self, identity):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                       <identity>%d</identity>
-"""
-            % identity
-        )
+""" % identity)
 
     def _write_hsp_positive(self, positive):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                       <positive>%d</positive>
-"""
-            % positive
-        )
+""" % positive)
 
     def _write_hsp_gaps(self, gaps):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                       <gaps>%d</gaps>
-"""
-            % gaps
-        )
+""" % gaps)
 
     def _write_hsp_align_len(self, align_len):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                       <align-len>%d</align-len>
-"""
-            % align_len
-        )
+""" % align_len)
 
     def _write_hsp_density(self, density):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                       <density>%d</density>
-"""
-            % density
-        )
+""" % density)
 
     def _write_hsp_qseq(self, qseq):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                       <qseq>%b</qseq>
-"""
-            % qseq
-        )
+""" % qseq)
 
     def _write_hsp_hseq(self, hseq):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                       <hseq>%b</hseq>
-"""
-            % hseq
-        )
+""" % hseq)
 
     def _write_hsp_midline(self, midline):
-        self.stream.write(
-            b"""\
+        self.stream.write(b"""\
                       <midline>%b</midline>
-"""
-            % midline
-        )
+""" % midline)

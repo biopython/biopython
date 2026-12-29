@@ -43,10 +43,10 @@ Array_finalize(PyObject *self, PyObject *obj)
 static PyMethodDef Array_methods[] = {
     {"__array_finalize__", (PyCFunction)Array_finalize, METH_O,
      "Called by NumPy to finalize new views or copies"},
-    {NULL}  /* Sentinel */
+   {NULL, NULL, 0, NULL}  /* Sentinel */
 };
 
-static PyObject *Array_get_alphabet(PyObject *self, void *closure) {
+static PyObject *Array_get_alphabet(PyObject *self, void *Py_UNUSED(closure)) {
     PyTypeObject* basetype = Array_Type.tp_base;
     Fields* fields = (Fields*)((intptr_t)self + basetype->tp_basicsize);
     PyObject* alphabet = fields->alphabet;
@@ -55,7 +55,7 @@ static PyObject *Array_get_alphabet(PyObject *self, void *closure) {
     return alphabet;
 }
 
-static int Array_set_alphabet(PyObject *self, PyObject *arg, void *closure) {
+static int Array_set_alphabet(PyObject *self, PyObject *arg, void *Py_UNUSED(closure)) {
     Py_buffer view;
     const Py_ssize_t length = PySequence_Size(arg);
     PyTypeObject* basetype = Array_Type.tp_base;
@@ -156,8 +156,11 @@ static int Array_set_alphabet(PyObject *self, PyObject *arg, void *closure) {
 }
 
 static PyGetSetDef Array_getset[] = {
-    {"alphabet", (getter)Array_get_alphabet, (setter)Array_set_alphabet, "alphabet", NULL},
-    {NULL}
+    {"alphabet",
+     .get = Array_get_alphabet,
+     .set = Array_set_alphabet,
+     .doc = "alphabet"},
+    {NULL, NULL, NULL, NULL, NULL}  /* Sentinel */
 };
 
 static PyTypeObject Array_Type = {

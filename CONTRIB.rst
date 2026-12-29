@@ -10,6 +10,7 @@ People are listed alphabetically, as verified with Unix sort::
 This is certainly not comprehensive, and if you've been overlooked (sorry!),
 please open an issue on GitHub or mention it on the mailing list.
 
+- Aarif Mahdi <https://github.com/aarifmahdi>
 - Aaron Gallagher <habnabit at gmail>
 - Aaron Kitzmiller <https://github.com/aaronk>
 - Aaron Rosenfeld <https://github.com/arosenfeld>
@@ -40,6 +41,7 @@ please open an issue on GitHub or mention it on the mailing list.
 - Andrey Raspopov <https://github.com/Andrey-Raspopov>
 - Andrius Merkys <https://github.com/merkys>
 - Anil Tuncel <https://github.com/anilbey>
+- Anindya Saha <https://github.com/A7reus>
 - Anne Pajon <ap one two at sanger ac uk>
 - Anthony Bradley <https://github.com/abradle>
 - Antonio Jesús Gálvez Muñoz <https://github.com/PyCreatine>
@@ -80,6 +82,7 @@ please open an issue on GitHub or mention it on the mailing list.
 - Bryan Brancotte <https://github.com/bryan-brancotte>
 - Bryan Lunt <https://github.com/bryan-lunt>
 - Caio Fontes <https://github.com/Caiofcas>
+- Calvin Martin <https://github.com/cmart280-CM>
 - Cam McMenamie <https://github.com/kamurani>
 - Carlos Pena <https://github.com/carlosp420>
 - Carlos Ríos <https://github.com/Crosvera>
@@ -301,6 +304,7 @@ please open an issue on GitHub or mention it on the mailing list.
 - Philip Capel <https://github.com/pcapel>
 - Phillip Garland <pgarland at gmail>
 - Pol Estecha <https://github.com/poleshe>
+- Prakrith Vijey <https://github.com/prakrith>
 - Rachel Stern <https://github.com/RachelStern20>
 - Ralf Stephan <https://github.com/rwst>
 - Rasmus Fonseca <https://github.com/RasmusFonseca>

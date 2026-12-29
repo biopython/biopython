@@ -425,9 +425,9 @@ query             7 CD 9
 
     def test_blosum62(self):
         """Test localds with blosum62."""
-        self.assertEqual(1, self.blosum62[("K", "Q")])
-        self.assertEqual(4, self.blosum62[("A", "A")])
-        self.assertEqual(8, self.blosum62[("H", "H")])
+        self.assertEqual(1, self.blosum62["K", "Q"])
+        self.assertEqual(4, self.blosum62["A", "A"])
+        self.assertEqual(8, self.blosum62["H", "H"])
         alignments = pairwise2.align.localds(
             "VKAHGKKV", "FQAHCAGV", self.blosum62, -4, -4
         )

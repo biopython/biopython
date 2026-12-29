@@ -330,6 +330,7 @@ You can also use any file format supported by Bio.AlignIO, such as "nexus",
 "phylip" and "stockholm", which gives you access to the individual sequences
 making up each alignment as SeqRecords.
 """
+
 # TODO
 # - define policy on reading aligned sequences with more than
 #   one gap character (see also AlignIO)

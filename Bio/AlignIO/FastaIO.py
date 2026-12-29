@@ -114,8 +114,7 @@ def FastaM10Iterator(handle, seq_count=None):
         else:
             m = _extract_alignment_region(match_seq, match_tags)
         if len(q) != len(m):
-            raise ValueError(
-                f"""\
+            raise ValueError(f"""\
 Darn... amino acids vs nucleotide coordinates?
 tool: {tool}
 query_seq: {query_seq}
@@ -125,8 +124,7 @@ match_seq: {match_seq}
 match_tags: {match_tags}
 {m} length: {len(m)}
 handle.name: {handle.name}
-"""
-            )
+""")
 
         annotations = {}
         records = []

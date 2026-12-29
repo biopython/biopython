@@ -119,7 +119,7 @@ class Baseml(Paml):
                             raise AttributeError(
                                 f"Malformed line in control file:\n{line!r}"
                             )
-                        (option, value) = uncommented.split("=")
+                        option, value = uncommented.split("=")
                         option = option.strip()
                         value = value.strip()
                         if option == "seqfile":
@@ -205,7 +205,7 @@ def read(results_file):
             "Empty results file.  Did BASEML exit successfully?  "
             "Run 'Baseml.run()' with 'verbose=True'."
         )
-    (results, num_params) = _parse_baseml.parse_basics(lines, results)
+    results, num_params = _parse_baseml.parse_basics(lines, results)
     results = _parse_baseml.parse_parameters(lines, results, num_params)
     if results.get("version") is None:
         raise ValueError("Invalid results file")

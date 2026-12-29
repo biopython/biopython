@@ -10,6 +10,7 @@ from io import StringIO
 
 from Bio.AlignIO.PhylipIO import PhylipIterator
 from Bio.AlignIO.PhylipIO import PhylipWriter
+from Bio.AlignIO.PhylipIO import SequentialPhylipIterator
 
 
 class TestPhylipIO(unittest.TestCase):
@@ -34,17 +35,11 @@ class TestPhylipIO(unittest.TestCase):
             ],
         )
 
-        expected = (
-            """mkklvlslsl vlafssataa faaipqniri gtdptyapfe sknsqgelvg
+        expected = """mkklvlslsl vlafssataa faaipqniri gtdptyapfe sknsqgelvg
         fdidlakelc krintqctfv enpldalips lkakkidaim sslsitekrq qeiaftdkly
         aadsrlvvak nsdiqptves lkgkrvgvlq gttqetfgne hwapkgieiv syqgqdniys
         dltagridaafqdevaaseg flkqpvgkdy kfggpsvkde klfgvgtgmg lrkednelre
-        alnkafaemradgtyeklak kyfdfdvygg""".replace(
-                " ", ""
-            )
-            .replace("\n", "")
-            .upper()
-        )
+        alnkafaemradgtyeklak kyfdfdvygg""".replace(" ", "").replace("\n", "").upper()
         self.assertEqual(str(record.seq).replace("-", ""), expected)
 
     def test_two_and_three(self):
@@ -105,6 +100,25 @@ class TestPhylipIO(unittest.TestCase):
 
         handle = StringIO(phylip_text3 + "\n" + phylip_text4 + "\n\n\n" + phylip_text)
         self.assertEqual(len(list(PhylipIterator(handle))), 3)
+
+    def test_bad_header(self):
+        handle = StringIO("17 -1\n")
+        with self.assertRaisesRegex(
+            ValueError, "First line should have two positive integers"
+        ):
+            next(PhylipIterator(handle))
+
+        handle = StringIO("0 23\n")
+        with self.assertRaisesRegex(
+            ValueError, "First line should have two positive integers"
+        ):
+            next(PhylipIterator(handle))
+
+    def test_sequential_eof(self):
+        for text in ("2 4\n", "2 4\nseq1      ACGT\n"):
+            with self.subTest(text=text):
+                with self.assertRaises(ValueError):
+                    next(SequentialPhylipIterator(StringIO(text)))
 
     def test_write_read(self):
         path = "Phylip/six.dat"

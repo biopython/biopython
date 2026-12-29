@@ -488,8 +488,9 @@ def _yn00(codons1, codons2, codon_table):
         # count synonymous and nonsynonymous differences under kappa, w, t
         codons = [
             codon
-            for codon in list(codon_table.forward_table.keys())
-            + codon_table.stop_codons
+            for codon in (
+                list(codon_table.forward_table.keys()) + codon_table.stop_codons
+            )
             if "U" not in codon
         ]
         Q = _get_Q(pi, kappa, w, codons, codon_table)
@@ -998,11 +999,9 @@ def _likelihood_func(t, k, w, pi, codon_cnt, codons, codon_table):
         for j, codon2 in enumerate(codons):
             if (codon1, codon2) in codon_cnt:
                 if P[i, j] * pi[codon1] <= 0:
-                    likelihood += codon_cnt[(codon1, codon2)] * 0
+                    likelihood += codon_cnt[codon1, codon2] * 0
                 else:
-                    likelihood += codon_cnt[(codon1, codon2)] * log(
-                        pi[codon1] * P[i, j]
-                    )
+                    likelihood += codon_cnt[codon1, codon2] * log(pi[codon1] * P[i, j])
     return likelihood
 
 

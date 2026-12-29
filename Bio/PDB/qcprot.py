@@ -329,7 +329,7 @@ class QCPSuperimposer:
         coords -= com_coords
         coords_ref -= com_ref
 
-        (self.rms, self.rot, _) = qcp(coords_ref, coords, self._natoms)
+        self.rms, self.rot, _ = qcp(coords_ref, coords, self._natoms)
         self.tran = com_ref - np.dot(com_coords, self.rot)
 
     # Getters
