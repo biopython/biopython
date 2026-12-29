@@ -25,6 +25,9 @@ issues with SQL validation.
 Additionally, a number of small bugs, compiler warnings, and typos have been
 fixed with additions to the test suite annotations.
 
+Parsing long NEXUS commands (for example large charsets or ``TRANSLATE``
+blocks) in ``Bio.Nexus`` is now linear rather than quadratic in their length.
+
 Many thanks to the Biopython developers and community for making this release
 possible, especially the following contributors:
 
