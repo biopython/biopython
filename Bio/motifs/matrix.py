@@ -466,12 +466,18 @@ class PositionSpecificScoringMatrix(GenericPositionMatrix):
             rc = self.reverse_complement()
         for chunk_start in chunk_starts:
             subseq = sequence[chunk_start : chunk_start + chunksize + motif_l - 1]
-            pos_scores = self.calculate(subseq)
+            if len(subseq) < motif_l:
+                # The last chunk can be shorter than the motif; it cannot
+                # contain a hit, and calculate() cannot score it.
+                continue
+            # calculate() returns a scalar when the subsequence is exactly
+            # one motif long; search() needs an array either way.
+            pos_scores = np.atleast_1d(self.calculate(subseq))
             pos_ind = pos_scores >= threshold
             pos_positions = np.where(pos_ind)[0] + chunk_start
             pos_scores = pos_scores[pos_ind]
             if both:
-                neg_scores = rc.calculate(subseq)
+                neg_scores = np.atleast_1d(rc.calculate(subseq))
                 neg_ind = neg_scores >= threshold
                 neg_positions = np.where(neg_ind)[0] + chunk_start
                 neg_scores = neg_scores[neg_ind]
