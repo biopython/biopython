@@ -352,13 +352,15 @@ TTT	0.886
                 0.9794,
             ),
         )
-    
+
     def test_gc123(self):
         """Tests GC123 function"""
-        self.assertAlmostEqual(GC123("ACTGTN"), (40.0, 50.0, 50.0, 0.0)) # DNA sequence
-        self.assertAlmostEqual(GC123("AUGGCU"), (50.0, 50.0, 50.0, 50.0)) # RNA sequence: U should be treated like T in denominator
-        self.assertAlmostEqual(GC123("augcgu"), (50.0, 50.0, 50.0, 50.0)) # Mixed case
-    
+        self.assertAlmostEqual(GC123("ACTGTN"), (40.0, 50.0, 50.0, 0.0))  # DNA sequence
+        self.assertAlmostEqual(
+            GC123("AUGGCU"), (50.0, 50.0, 50.0, 50.0)
+        )  # RNA sequence: U should be treated like T in denominator
+        self.assertAlmostEqual(GC123("augcgu"), (50.0, 50.0, 50.0, 50.0))  # Mixed case
+
     def test_gc_fraction(self):
         """Tests gc_fraction function."""
         self.assertAlmostEqual(gc_fraction("", "ignore"), 0, places=3)
