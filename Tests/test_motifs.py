@@ -5149,6 +5149,27 @@ class MotifTestPWM(unittest.TestCase):
         self.assertAlmostEqual(result[5], -25.18009186, places=5)
         self.assertTrue(math.isnan(result[6]), f"Expected nan, not {result[6]!r}")
 
+    def test_search_chunksize(self):
+        """Test PSSM search gives the same hits for any chunksize."""
+        pssm = motifs.create(["ACGT"]).pssm
+        sequence = "ACGTTACGTTA"
+        expected = [
+            (position, float(score))
+            for position, score in pssm.search(sequence, threshold=0.0)
+        ]
+        self.assertEqual(len(expected), 4)
+        for chunksize in (1, 2, 4, 6, 10, 11):
+            with self.subTest(chunksize=chunksize):
+                hits = [
+                    (position, float(score))
+                    for position, score in pssm.search(
+                        sequence, threshold=0.0, chunksize=chunksize
+                    )
+                ]
+                self.assertEqual(hits, expected)
+        # A sequence shorter than the motif has no hits.
+        self.assertEqual(list(pssm.search("ACG", threshold=0.0)), [])
+
     def test_calculate_pseudocounts(self):
         pseudocounts = motifs.jaspar.calculate_pseudocounts(self.m)
         self.assertAlmostEqual(pseudocounts["A"], 1.695582495781317, places=5)

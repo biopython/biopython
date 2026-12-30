@@ -19,6 +19,7 @@ please open an issue on GitHub or mention it on the mailing list.
 - Adam Vandergriff <https://github.com/acvander>
 - Adhemar Zerlotini <https://github.com/azneto>
 - Adil Iqbal <https://github.com/Adil-Iqbal>
+- Aditya Chandrajit Deore <https://github.com/AdityaxDeore>
 - Adrian Altenhoff <https://github.com/alpae>
 - Al Fattah Suyadi <https://github.com/afsuyadi>
 - Alan Medlar <https://github.com/ajm>

@@ -29,6 +29,7 @@ Many thanks to the Biopython developers and community for making this release
 possible, especially the following contributors:
 
 - Aarif Mahdi (first contribution)
+- Aditya Chandrajit Deore (first contribution)
 - Andrew Dalke
 - Anindya Saha (first contribution)
 - Calvin Martin (first contribution)
