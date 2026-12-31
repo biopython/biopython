@@ -200,7 +200,8 @@ _COLUMN_HSP = {
     "wfrct2": ("wfrct2", lambda x: None if (x == "-" or x == '"') else float(x)),
 }
 _COLUMN_FRAG = {
-    "mdl_from": ("query_start", int),
+    # Infernal uses one-based start positions; SearchIO uses zero-based starts.
+    "mdl_from": ("query_start", lambda x: int(x) - 1),
     "mdl_to": ("query_end", int),
     "seq_from": ("hit_start", int),
     "seq_to": ("hit_end", int),
@@ -319,14 +320,17 @@ class InfernalTabParser(_BaseInfernalParser):
         """Adjust start and end coordinates according to strand (PRIVATE)."""
         strand = frag["hit_strand"]
         assert strand is not None
-        # switch start <--> end coordinates if strand is -1 and the strand to an integer (0 or -1)
+        # Infernal uses one-based inclusive coordinates while SearchIO uses
+        # zero-based half-open intervals: subtract one from the lower coordinate
+        # and keep the upper one, on either strand.
         if strand == "-":
-            hit_start = frag["hit_start"]
-            hit_end = frag["hit_end"]
-            frag["hit_start"] = hit_end
-            frag["hit_end"] = hit_start
+            hit_start = frag["hit_end"] - 1
+            hit_end = frag["hit_start"]
+            frag["hit_start"] = hit_start
+            frag["hit_end"] = hit_end
             frag["hit_strand"] = -1
         else:
+            frag["hit_start"] -= 1
             frag["hit_strand"] = 0
 
     def _parse_qresult(self):

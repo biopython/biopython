@@ -60,9 +60,9 @@ class CmscanCases(unittest.TestCase):
         self.assertEqual(hsp.pipeline_pass, 1)
         self.assertFalse(hsp.is_included)
         frag = hsp[0]
-        self.assertEqual(frag.query_start, 1)
+        self.assertEqual(frag.query_start, 0)
         self.assertEqual(frag.query_end, 193)
-        self.assertEqual(52929, frag.hit_start)
+        self.assertEqual(52928, frag.hit_start)
         self.assertEqual(53083, frag.hit_end)
         self.assertEqual(frag.hit_strand, 0)
         # second hsp
@@ -76,9 +76,9 @@ class CmscanCases(unittest.TestCase):
         self.assertEqual(hsp.pipeline_pass, 1)
         self.assertFalse(hsp.is_included)
         frag = hsp[0]
-        self.assertEqual(frag.query_start, 1)
+        self.assertEqual(frag.query_start, 0)
         self.assertEqual(frag.query_end, 193)
-        self.assertEqual(frag.hit_start, 196389)
+        self.assertEqual(frag.hit_start, 196388)
         self.assertEqual(frag.hit_end, 196571)
         self.assertEqual(frag.hit_strand, -1)
 
@@ -103,9 +103,9 @@ class CmscanCases(unittest.TestCase):
         self.assertEqual(hsp.pipeline_pass, 1)
         self.assertTrue(hsp.is_included)
         frag = hsp[0]
-        self.assertEqual(frag.query_start, 1)
+        self.assertEqual(frag.query_start, 0)
         self.assertEqual(frag.query_end, 193)
-        self.assertEqual(frag.hit_start, 681747)
+        self.assertEqual(frag.hit_start, 681746)
         self.assertEqual(frag.hit_end, 681858)
         self.assertEqual(frag.hit_strand, -1)
 
@@ -131,9 +131,9 @@ class CmscanCases(unittest.TestCase):
         self.assertEqual(hsp.pipeline_pass, 1)
         self.assertFalse(hsp.is_included)
         frag = hsp[0]
-        self.assertEqual(frag.query_start, 1)
+        self.assertEqual(frag.query_start, 0)
         self.assertEqual(frag.query_end, 119)
-        self.assertEqual(frag.hit_start, 644)
+        self.assertEqual(frag.hit_start, 643)
         self.assertEqual(frag.hit_end, 761)
         self.assertEqual(frag.hit_strand, -1)
         # second hit
@@ -152,9 +152,9 @@ class CmscanCases(unittest.TestCase):
         self.assertEqual(hsp.pipeline_pass, 1)
         self.assertFalse(hsp.is_included)
         frag = hsp[0]
-        self.assertEqual(frag.query_start, 1)
+        self.assertEqual(frag.query_start, 0)
         self.assertEqual(frag.query_end, 193)
-        self.assertEqual(frag.hit_start, 229885)
+        self.assertEqual(frag.hit_start, 229884)
         self.assertEqual(frag.hit_end, 229986)
         self.assertEqual(frag.hit_strand, -1)
 
@@ -200,9 +200,9 @@ class CmscanCases(unittest.TestCase):
         self.assertEqual(None, hsp.wfrct1)
         self.assertEqual(None, hsp.wfrct2)
         frag = hsp[0]
-        self.assertEqual(frag.query_start, 1)
+        self.assertEqual(frag.query_start, 0)
         self.assertEqual(frag.query_end, 193)
-        self.assertEqual(frag.hit_start, 681747)
+        self.assertEqual(frag.hit_start, 681746)
         self.assertEqual(frag.hit_end, 681858)
         self.assertEqual(frag.hit_strand, -1)
 
@@ -247,9 +247,9 @@ class CmscanCases(unittest.TestCase):
         self.assertEqual(None, hsp.wfrct1)
         self.assertEqual(None, hsp.wfrct2)
         frag = hsp[0]
-        self.assertEqual(frag.query_start, 1)
+        self.assertEqual(frag.query_start, 0)
         self.assertEqual(frag.query_end, 1831)
-        self.assertEqual(frag.hit_start, 455933)
+        self.assertEqual(frag.hit_start, 455932)
         self.assertEqual(frag.hit_end, 457732)
         self.assertEqual(frag.hit_strand, -1)
 
@@ -279,9 +279,9 @@ class CmscanCases(unittest.TestCase):
         self.assertEqual(None, hsp.wfrct1)
         self.assertEqual(None, hsp.wfrct2)
         frag = hsp[0]
-        self.assertEqual(frag.query_start, 1)
+        self.assertEqual(frag.query_start, 0)
         self.assertEqual(frag.query_end, 1478)
-        self.assertEqual(frag.hit_start, 455930)
+        self.assertEqual(frag.hit_start, 455929)
         self.assertEqual(frag.hit_end, 457732)
         self.assertEqual(frag.hit_strand, -1)
 
@@ -319,9 +319,9 @@ class CmscanCases(unittest.TestCase):
         self.assertEqual(hsp.pipeline_pass, 1)
         self.assertTrue(hsp.is_included)
         frag = hsp[0]
-        self.assertEqual(frag.query_start, 1)
+        self.assertEqual(frag.query_start, 0)
         self.assertEqual(frag.query_end, 193)
-        self.assertEqual(frag.hit_start, 681747)
+        self.assertEqual(frag.hit_start, 681746)
         self.assertEqual(frag.hit_end, 681858)
         self.assertEqual(frag.hit_strand, -1)
 
@@ -370,9 +370,9 @@ class CmsearchCases(unittest.TestCase):
         self.assertEqual(hsp.model, "cm")
         self.assertEqual(hsp.pipeline_pass, 1)
         frag = hsp[0]
-        self.assertEqual(frag.query_start, 1)
+        self.assertEqual(frag.query_start, 0)
         self.assertEqual(frag.query_end, 193)
-        self.assertEqual(frag.hit_start, 681747)
+        self.assertEqual(frag.hit_start, 681746)
         self.assertEqual(frag.hit_end, 681858)
         self.assertEqual(frag.hit_strand, -1)
 
@@ -410,9 +410,9 @@ class CmsearchCases(unittest.TestCase):
         self.assertEqual(hsp.pipeline_pass, 1)
         self.assertTrue(hsp.is_included)
         frag = hsp[0]
-        self.assertEqual(frag.query_start, 1)
+        self.assertEqual(frag.query_start, 0)
         self.assertEqual(frag.query_end, 119)
-        self.assertEqual(frag.hit_start, 459676)
+        self.assertEqual(frag.hit_start, 459675)
         self.assertEqual(frag.hit_end, 459796)
         self.assertEqual(frag.hit_strand, 0)
         # last hit
@@ -426,9 +426,9 @@ class CmsearchCases(unittest.TestCase):
         self.assertEqual(hsp.pipeline_pass, 1)
         self.assertTrue(hsp.is_included)
         frag = hsp[0]
-        self.assertEqual(frag.query_start, 1)
+        self.assertEqual(frag.query_start, 0)
         self.assertEqual(frag.query_end, 119)
-        self.assertEqual(frag.hit_start, 485697)
+        self.assertEqual(frag.hit_start, 485696)
         self.assertEqual(frag.hit_end, 485817)
         self.assertEqual(frag.hit_strand, 0)
 
@@ -455,21 +455,21 @@ class CmsearchCases(unittest.TestCase):
         self.assertEqual(hit.query_id, "U2")
         # first hsp (rank 1)
         hsp = hit[0]
-        self.assertEqual(hsp.query_start, 1)
+        self.assertEqual(hsp.query_start, 0)
         self.assertEqual(hsp.query_end, 193)
-        self.assertEqual(hsp.hit_start, 681747)
+        self.assertEqual(hsp.hit_start, 681746)
         self.assertEqual(hsp.hit_end, 681858)
         # second hsp (rank 3)
         hsp = hit[1]
-        self.assertEqual(hsp.query_start, 1)
+        self.assertEqual(hsp.query_start, 0)
         self.assertEqual(hsp.query_end, 193)
-        self.assertEqual(hsp.hit_start, 1370418)
+        self.assertEqual(hsp.hit_start, 1370417)
         self.assertEqual(hsp.hit_end, 1370563)
         # last hsp (rank 4)
         hsp = hit[2]
-        self.assertEqual(hsp.query_start, 1)
+        self.assertEqual(hsp.query_start, 0)
         self.assertEqual(hsp.query_end, 193)
-        self.assertEqual(hsp.hit_start, 1079243)
+        self.assertEqual(hsp.hit_start, 1079242)
         self.assertEqual(hsp.hit_end, 1079392)
         # second hit
         hit = qresult[1]
@@ -479,21 +479,21 @@ class CmsearchCases(unittest.TestCase):
         self.assertEqual(hit.query_id, "U2")
         # first hsp (rank 2)
         hsp = hit[0]
-        self.assertEqual(hsp.query_start, 1)
+        self.assertEqual(hsp.query_start, 0)
         self.assertEqual(hsp.query_end, 193)
-        self.assertEqual(hsp.hit_start, 737324)
+        self.assertEqual(hsp.hit_start, 737323)
         self.assertEqual(hsp.hit_end, 737498)
         # second hsp (rank 5)
         hsp = hit[1]
-        self.assertEqual(hsp.query_start, 1)
+        self.assertEqual(hsp.query_start, 0)
         self.assertEqual(hsp.query_end, 193)
-        self.assertEqual(hsp.hit_start, 425490)
+        self.assertEqual(hsp.hit_start, 425489)
         self.assertEqual(hsp.hit_end, 425693)
         # last hsp (rank 6)
         hsp = hit[2]
-        self.assertEqual(hsp.query_start, 1)
+        self.assertEqual(hsp.query_start, 0)
         self.assertEqual(hsp.query_end, 193)
-        self.assertEqual(hsp.hit_start, 1073786)
+        self.assertEqual(hsp.hit_start, 1073785)
         self.assertEqual(hsp.hit_end, 1073950)
 
         # test if we've properly finished iteration

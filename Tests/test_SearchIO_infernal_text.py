@@ -61,32 +61,32 @@ class CmscanCases(unittest.TestCase):
         self.assertEqual(hsp.bitscore, 13.5)
         self.assertEqual(hsp.bias, 0.0)
         self.assertFalse(hsp.is_included)
-        self.assertEqual(hsp.query_start, 1)
+        self.assertEqual(hsp.query_start, 0)
         self.assertEqual(hsp.query_end, 193)
         self.assertEqual(hsp.query_endtype, "[]")
-        self.assertEqual(hsp.hit_start, 52929)
+        self.assertEqual(hsp.hit_start, 52928)
         self.assertEqual(hsp.hit_end, 53083)
         self.assertEqual(hsp.hit_endtype, "..")
         self.assertEqual(hsp.avg_acc, 0.80)
         # first fragment
         frag = hsp[0]
-        self.assertEqual(frag.query_start, 1)
+        self.assertEqual(frag.query_start, 0)
         self.assertEqual(frag.query_end, 46)
-        self.assertEqual(frag.hit_start, 52929)
+        self.assertEqual(frag.hit_start, 52928)
         self.assertEqual(frag.hit_end, 52974)
         self.assertEqual(frag.hit_strand, 0)
         # second fragment
         frag = hsp[1]
-        self.assertEqual(frag.query_start, 84)
+        self.assertEqual(frag.query_start, 83)
         self.assertEqual(frag.query_end, 193)
-        self.assertEqual(frag.hit_start, 52977)
+        self.assertEqual(frag.hit_start, 52976)
         self.assertEqual(frag.hit_end, 53083)
         self.assertEqual(frag.hit_strand, 0)
         # second hit
         hsp = hit[1]
-        self.assertEqual(hsp.query_start, 1)
+        self.assertEqual(hsp.query_start, 0)
         self.assertEqual(hsp.query_end, 193)
-        self.assertEqual(hsp.hit_start, 196389)
+        self.assertEqual(hsp.hit_start, 196388)
         self.assertEqual(hsp.hit_end, 196571)
         # second qresult
         qresult, count = next_result(qresults, counter)
@@ -98,9 +98,9 @@ class CmscanCases(unittest.TestCase):
         self.assertEqual(hit.id, "U2")
         self.assertEqual(hit.description, "U2 spliceosomal RNA")
         hsp = hit[0]
-        self.assertEqual(hsp.query_start, 1)
+        self.assertEqual(hsp.query_start, 0)
         self.assertEqual(hsp.query_end, 193)
-        self.assertEqual(hsp.hit_start, 681747)
+        self.assertEqual(hsp.hit_start, 681746)
         self.assertEqual(hsp.hit_end, 681858)
         # third (last) qresult
         qresult, count = next_result(qresults, counter)
@@ -168,18 +168,18 @@ class CmsearchCases(unittest.TestCase):
         self.assertEqual(hsp.bitscore, 98.7)
         self.assertEqual(hsp.bias, 0.1)
         self.assertTrue(hsp.is_included)
-        self.assertEqual(hsp.query_start, 1)
+        self.assertEqual(hsp.query_start, 0)
         self.assertEqual(hsp.query_end, 193)
         self.assertEqual(hsp.query_endtype, "[]")
-        self.assertEqual(hsp.hit_start, 681747)
+        self.assertEqual(hsp.hit_start, 681746)
         self.assertEqual(hsp.hit_end, 681858)
         self.assertEqual(hsp.hit_endtype, "..")
         self.assertEqual(hsp.avg_acc, 0.91)
         # first fragment
         frag = hsp[0]
-        self.assertEqual(frag.query_start, 1)
+        self.assertEqual(frag.query_start, 0)
         self.assertEqual(frag.query_end, 112)
-        self.assertEqual(frag.hit_start, 681763)
+        self.assertEqual(frag.hit_start, 681762)
         self.assertEqual(frag.hit_end, 681858)
         self.assertEqual(frag.hit_strand, -1)
         self.assertEqual(
@@ -208,9 +208,9 @@ class CmsearchCases(unittest.TestCase):
         )
         # second fragment
         frag = hsp[1]
-        self.assertEqual(frag.query_start, 186)
+        self.assertEqual(frag.query_start, 185)
         self.assertEqual(frag.query_end, 193)
-        self.assertEqual(frag.hit_start, 681747)
+        self.assertEqual(frag.hit_start, 681746)
         self.assertEqual(frag.hit_end, 681754)
         self.assertEqual(frag.hit_strand, -1)
         self.assertEqual(frag.query.seq, "Acccuuu")
@@ -256,18 +256,18 @@ class CmsearchCases(unittest.TestCase):
         self.assertEqual(hsp.bitscore, 98.7)
         self.assertEqual(hsp.bias, 0.1)
         self.assertTrue(hsp.is_included)
-        self.assertEqual(hsp.query_start, 1)
+        self.assertEqual(hsp.query_start, 0)
         self.assertEqual(hsp.query_end, 193)
         self.assertEqual(hsp.query_endtype, "[]")
-        self.assertEqual(hsp.hit_start, 681747)
+        self.assertEqual(hsp.hit_start, 681746)
         self.assertEqual(hsp.hit_end, 681858)
         self.assertEqual(hsp.hit_endtype, "..")
         self.assertEqual(hsp.avg_acc, 0.91)
         # first fragment
         frag = hsp[0]
-        self.assertEqual(frag.query_start, 1)
+        self.assertEqual(frag.query_start, 0)
         self.assertEqual(frag.query_end, 112)
-        self.assertEqual(frag.hit_start, 681763)
+        self.assertEqual(frag.hit_start, 681762)
         self.assertEqual(frag.hit_end, 681858)
         self.assertEqual(frag.hit_strand, -1)
         self.assertEqual(
@@ -296,9 +296,9 @@ class CmsearchCases(unittest.TestCase):
         )
         # second fragment
         frag = hsp[1]
-        self.assertEqual(frag.query_start, 186)
+        self.assertEqual(frag.query_start, 185)
         self.assertEqual(frag.query_end, 193)
-        self.assertEqual(frag.hit_start, 681747)
+        self.assertEqual(frag.hit_start, 681746)
         self.assertEqual(frag.hit_end, 681754)
         self.assertEqual(frag.hit_strand, -1)
         self.assertEqual(frag.query.seq, "Acccuuu")
@@ -346,18 +346,18 @@ class CmsearchCases(unittest.TestCase):
         self.assertEqual(hsp.bitscore, 19.8)
         self.assertEqual(hsp.bias, 0.0)
         self.assertFalse(hsp.is_included)
-        self.assertEqual(hsp.query_start, 1)
+        self.assertEqual(hsp.query_start, 0)
         self.assertEqual(hsp.query_end, 193)
         self.assertEqual(hsp.query_endtype, "[]")
-        self.assertEqual(hsp.hit_start, 737324)
+        self.assertEqual(hsp.hit_start, 737323)
         self.assertEqual(hsp.hit_end, 737498)
         self.assertEqual(hsp.hit_endtype, "..")
         self.assertEqual(hsp.avg_acc, 0.96)
         # first fragment
         frag = hsp[0]
-        self.assertEqual(frag.query_start, 1)
+        self.assertEqual(frag.query_start, 0)
         self.assertEqual(frag.query_end, 52)
-        self.assertEqual(frag.hit_start, 737448)
+        self.assertEqual(frag.hit_start, 737447)
         self.assertEqual(frag.hit_end, 737498)
         self.assertEqual(frag.hit_strand, -1)
         self.assertEqual(
@@ -384,9 +384,9 @@ class CmsearchCases(unittest.TestCase):
         )
         # second fragment
         frag = hsp[1]
-        self.assertEqual(frag.query_start, 60)
+        self.assertEqual(frag.query_start, 59)
         self.assertEqual(frag.query_end, 112)
-        self.assertEqual(frag.hit_start, 737334)
+        self.assertEqual(frag.hit_start, 737333)
         self.assertEqual(frag.hit_end, 737360)
         self.assertEqual(frag.hit_strand, -1)
         self.assertEqual(
@@ -413,9 +413,9 @@ class CmsearchCases(unittest.TestCase):
         )
         # third fragment
         frag = hsp[2]
-        self.assertEqual(frag.query_start, 186)
+        self.assertEqual(frag.query_start, 185)
         self.assertEqual(frag.query_end, 193)
-        self.assertEqual(frag.hit_start, 737324)
+        self.assertEqual(frag.hit_start, 737323)
         self.assertEqual(frag.hit_end, 737331)
         self.assertEqual(frag.hit_strand, -1)
         self.assertEqual(frag.query.seq, "Acccuuu")
@@ -442,18 +442,18 @@ class CmsearchCases(unittest.TestCase):
         self.assertEqual(hsp.bitscore, 15.3)
         self.assertEqual(hsp.bias, 0.0)
         self.assertFalse(hsp.is_included)
-        self.assertEqual(hsp.query_start, 1)
+        self.assertEqual(hsp.query_start, 0)
         self.assertEqual(hsp.query_end, 193)
         self.assertEqual(hsp.query_endtype, "[]")
-        self.assertEqual(hsp.hit_start, 266059)
+        self.assertEqual(hsp.hit_start, 266058)
         self.assertEqual(hsp.hit_end, 266208)
         self.assertEqual(hsp.hit_endtype, "..")
         self.assertEqual(hsp.avg_acc, 0.91)
         # first fragment
         frag = hsp[0]
-        self.assertEqual(frag.query_start, 1)
+        self.assertEqual(frag.query_start, 0)
         self.assertEqual(frag.query_end, 36)
-        self.assertEqual(frag.hit_start, 266059)
+        self.assertEqual(frag.hit_start, 266058)
         self.assertEqual(frag.hit_end, 266097)
         self.assertEqual(frag.hit_strand, 0)
         self.assertEqual(frag.query.seq, "AUacCU-UCu-cgGCcUUUUgGCuaaGAUCAA-GUGUAG")
@@ -472,9 +472,9 @@ class CmsearchCases(unittest.TestCase):
         )
         # second fragment
         frag = hsp[1]
-        self.assertEqual(frag.query_start, 84)
+        self.assertEqual(frag.query_start, 83)
         self.assertEqual(frag.query_end, 193)
-        self.assertEqual(frag.hit_start, 266098)
+        self.assertEqual(frag.hit_start, 266097)
         self.assertEqual(frag.hit_end, 266208)
         self.assertEqual(frag.hit_strand, 0)
         self.assertEqual(
@@ -529,21 +529,21 @@ class CmsearchCases(unittest.TestCase):
         self.assertEqual(hit.query_id, "U2")
         # first hsp (rank 1)
         hsp = hit[0]
-        self.assertEqual(hsp.query_start, 1)
+        self.assertEqual(hsp.query_start, 0)
         self.assertEqual(hsp.query_end, 193)
-        self.assertEqual(hsp.hit_start, 681747)
+        self.assertEqual(hsp.hit_start, 681746)
         self.assertEqual(hsp.hit_end, 681858)
         # second hsp (rank 3)
         hsp = hit[1]
-        self.assertEqual(hsp.query_start, 1)
+        self.assertEqual(hsp.query_start, 0)
         self.assertEqual(hsp.query_end, 193)
-        self.assertEqual(hsp.hit_start, 1370418)
+        self.assertEqual(hsp.hit_start, 1370417)
         self.assertEqual(hsp.hit_end, 1370563)
         # last hsp (rank 4)
         hsp = hit[2]
-        self.assertEqual(hsp.query_start, 1)
+        self.assertEqual(hsp.query_start, 0)
         self.assertEqual(hsp.query_end, 193)
-        self.assertEqual(hsp.hit_start, 1079243)
+        self.assertEqual(hsp.hit_start, 1079242)
         self.assertEqual(hsp.hit_end, 1079392)
         # second hit
         hit = qresult[1]
@@ -553,21 +553,21 @@ class CmsearchCases(unittest.TestCase):
         self.assertEqual(hit.query_id, "U2")
         # first hsp (rank 2)
         hsp = hit[0]
-        self.assertEqual(hsp.query_start, 1)
+        self.assertEqual(hsp.query_start, 0)
         self.assertEqual(hsp.query_end, 193)
-        self.assertEqual(hsp.hit_start, 737324)
+        self.assertEqual(hsp.hit_start, 737323)
         self.assertEqual(hsp.hit_end, 737498)
         # second hsp (rank 5)
         hsp = hit[1]
-        self.assertEqual(hsp.query_start, 1)
+        self.assertEqual(hsp.query_start, 0)
         self.assertEqual(hsp.query_end, 193)
-        self.assertEqual(hsp.hit_start, 425490)
+        self.assertEqual(hsp.hit_start, 425489)
         self.assertEqual(hsp.hit_end, 425693)
         # last hsp (rank 6)
         hsp = hit[2]
-        self.assertEqual(hsp.query_start, 1)
+        self.assertEqual(hsp.query_start, 0)
         self.assertEqual(hsp.query_end, 193)
-        self.assertEqual(hsp.hit_start, 1073786)
+        self.assertEqual(hsp.hit_start, 1073785)
         self.assertEqual(hsp.hit_end, 1073950)
 
         # test if we've properly finished iteration
@@ -607,17 +607,17 @@ class CmsearchCases(unittest.TestCase):
         self.assertEqual(hsp.bitscore, 88.8)
         self.assertEqual(hsp.bias, 0.0)
         self.assertTrue(hsp.is_included)
-        self.assertEqual(hsp.query_start, 1)
+        self.assertEqual(hsp.query_start, 0)
         self.assertEqual(hsp.query_end, 119)
         self.assertEqual(hsp.query_endtype, "[]")
-        self.assertEqual(hsp.hit_start, 459676)
+        self.assertEqual(hsp.hit_start, 459675)
         self.assertEqual(hsp.hit_end, 459796)
         self.assertEqual(hsp.hit_endtype, "..")
         self.assertEqual(hsp.avg_acc, 0.99)
         frag = hsp[0]
-        self.assertEqual(frag.query_start, 1)
+        self.assertEqual(frag.query_start, 0)
         self.assertEqual(frag.query_end, 119)
-        self.assertEqual(frag.hit_start, 459676)
+        self.assertEqual(frag.hit_start, 459675)
         self.assertEqual(frag.hit_end, 459796)
         self.assertEqual(frag.hit_strand, 0)
         self.assertEqual(
@@ -680,11 +680,11 @@ class CmsearchCases(unittest.TestCase):
         self.assertEqual(hsp.bitscore, 98.7)
         self.assertEqual(hsp.bias, 0.1)
         self.assertTrue(hsp.is_included)
-        self.assertEqual(hsp.hit_start, 681747)
+        self.assertEqual(hsp.hit_start, 681746)
         self.assertEqual(hsp.hit_end, 681858)
         # first fragment
         frag = hsp[0]
-        self.assertEqual(frag.hit_start, 681747)
+        self.assertEqual(frag.hit_start, 681746)
         self.assertEqual(frag.hit_end, 681858)
         self.assertEqual(frag.hit_strand, -1)
 
@@ -724,10 +724,10 @@ class CmsearchCases(unittest.TestCase):
         self.assertEqual(hsp.bitscore, 88.8)
         self.assertEqual(hsp.bias, 0.0)
         self.assertTrue(hsp.is_included)
-        self.assertEqual(hsp.hit_start, 459676)
+        self.assertEqual(hsp.hit_start, 459675)
         self.assertEqual(hsp.hit_end, 459796)
         frag = hsp[0]
-        self.assertEqual(frag.hit_start, 459676)
+        self.assertEqual(frag.hit_start, 459675)
         self.assertEqual(frag.hit_end, 459796)
         self.assertEqual(frag.hit_strand, 0)
         # last hsp
@@ -740,10 +740,10 @@ class CmsearchCases(unittest.TestCase):
         self.assertEqual(hsp.bitscore, 83.2)
         self.assertEqual(hsp.bias, 0.0)
         self.assertTrue(hsp.is_included)
-        self.assertEqual(hsp.hit_start, 485697)
+        self.assertEqual(hsp.hit_start, 485696)
         self.assertEqual(hsp.hit_end, 485817)
         frag = hsp[0]
-        self.assertEqual(frag.hit_start, 485697)
+        self.assertEqual(frag.hit_start, 485696)
         self.assertEqual(frag.hit_end, 485817)
         self.assertEqual(frag.hit_strand, 0)
 
@@ -783,10 +783,10 @@ class CmsearchCases(unittest.TestCase):
         self.assertEqual(hsp.bitscore, 98.7)
         self.assertEqual(hsp.bias, 0.1)
         self.assertTrue(hsp.is_included)
-        self.assertEqual(hsp.hit_start, 681747)
+        self.assertEqual(hsp.hit_start, 681746)
         self.assertEqual(hsp.hit_end, 681858)
         frag = hsp[0]
-        self.assertEqual(frag.hit_start, 681747)
+        self.assertEqual(frag.hit_start, 681746)
         self.assertEqual(frag.hit_end, 681858)
         self.assertEqual(frag.hit_strand, -1)
         # second hit
@@ -806,10 +806,10 @@ class CmsearchCases(unittest.TestCase):
         self.assertEqual(hsp.bitscore, 19.8)
         self.assertEqual(hsp.bias, 0.0)
         self.assertFalse(hsp.is_included)
-        self.assertEqual(hsp.hit_start, 737324)
+        self.assertEqual(hsp.hit_start, 737323)
         self.assertEqual(hsp.hit_end, 737498)
         frag = hsp[0]
-        self.assertEqual(frag.hit_start, 737324)
+        self.assertEqual(frag.hit_start, 737323)
         self.assertEqual(frag.hit_end, 737498)
         self.assertEqual(frag.hit_strand, -1)
         # last hit
@@ -829,10 +829,10 @@ class CmsearchCases(unittest.TestCase):
         self.assertEqual(hsp.bitscore, 14.9)
         self.assertEqual(hsp.bias, 0.0)
         self.assertFalse(hsp.is_included)
-        self.assertEqual(hsp.hit_start, 190882)
+        self.assertEqual(hsp.hit_start, 190881)
         self.assertEqual(hsp.hit_end, 191043)
         frag = hsp[0]
-        self.assertEqual(frag.hit_start, 190882)
+        self.assertEqual(frag.hit_start, 190881)
         self.assertEqual(frag.hit_end, 191043)
         self.assertEqual(frag.hit_strand, 0)
 
@@ -872,18 +872,18 @@ class CmsearchCases(unittest.TestCase):
         self.assertEqual(hsp.bitscore, 73.1)
         self.assertEqual(hsp.bias, 2.7)
         self.assertTrue(hsp.is_included)
-        self.assertEqual(hsp.query_start, 7)
+        self.assertEqual(hsp.query_start, 6)
         self.assertEqual(hsp.query_end, 100)
         self.assertEqual(hsp.query_endtype, "..")
-        self.assertEqual(hsp.hit_start, 681762)
+        self.assertEqual(hsp.hit_start, 681761)
         self.assertEqual(hsp.hit_end, 681855)
         self.assertEqual(hsp.hit_endtype, "..")
         self.assertEqual(hsp.avg_acc, 0.74)
         # first fragment
         frag = hsp[0]
-        self.assertEqual(frag.query_start, 7)
+        self.assertEqual(frag.query_start, 6)
         self.assertEqual(frag.query_end, 100)
-        self.assertEqual(frag.hit_start, 681762)
+        self.assertEqual(frag.hit_start, 681761)
         self.assertEqual(frag.hit_end, 681855)
         self.assertEqual(frag.hit_strand, -1)
         self.assertEqual(
@@ -948,17 +948,17 @@ class CmsearchCases(unittest.TestCase):
         self.assertEqual(hsp.bitscore, 88.8)
         self.assertEqual(hsp.bias, 0.0)
         self.assertTrue(hsp.is_included)
-        self.assertEqual(hsp.query_start, 1)
+        self.assertEqual(hsp.query_start, 0)
         self.assertEqual(hsp.query_end, 119)
         self.assertEqual(hsp.query_endtype, "[]")
-        self.assertEqual(hsp.hit_start, 459676)
+        self.assertEqual(hsp.hit_start, 459675)
         self.assertEqual(hsp.hit_end, 459796)
         self.assertEqual(hsp.hit_endtype, "..")
         self.assertEqual(hsp.avg_acc, 0.99)
         frag = hsp[0]
-        self.assertEqual(frag.query_start, 1)
+        self.assertEqual(frag.query_start, 0)
         self.assertEqual(frag.query_end, 119)
-        self.assertEqual(frag.hit_start, 459676)
+        self.assertEqual(frag.hit_start, 459675)
         self.assertEqual(frag.hit_end, 459796)
         self.assertEqual(frag.hit_strand, 0)
         self.assertEqual(
@@ -1004,17 +1004,17 @@ class CmsearchCases(unittest.TestCase):
         self.assertEqual(hsp.bitscore, 16.7)
         self.assertEqual(hsp.bias, 0.3)
         self.assertFalse(hsp.is_included)
-        self.assertEqual(hsp.query_start, 1)
+        self.assertEqual(hsp.query_start, 0)
         self.assertEqual(hsp.query_end, 119)
         self.assertEqual(hsp.query_endtype, "[]")
-        self.assertEqual(hsp.hit_start, 6968)
+        self.assertEqual(hsp.hit_start, 6967)
         self.assertEqual(hsp.hit_end, 7085)
         self.assertEqual(hsp.hit_endtype, "..")
         self.assertEqual(hsp.avg_acc, 0.91)
         frag = hsp[0]
-        self.assertEqual(frag.query_start, 1)
+        self.assertEqual(frag.query_start, 0)
         self.assertEqual(frag.query_end, 119)
-        self.assertEqual(frag.hit_start, 6968)
+        self.assertEqual(frag.hit_start, 6967)
         self.assertEqual(frag.hit_end, 7085)
         self.assertEqual(frag.hit_strand, -1)
         self.assertEqual(
@@ -1048,6 +1048,20 @@ class CmsearchCases(unittest.TestCase):
         # test if we've properly finished iteration
         self.assertRaises(StopIteration, next, qresults)
         self.assertEqual(3, count)
+
+    def test_zero_based_coordinates_match_tab_and_noali(self):
+        """Starts are zero-based and agree across text, noali, and tab formats."""
+        text_hsp = next(parse(get_file("cmsearch_114_5S_Yeast.txt"), FMT))[0][0]
+        noali_hsp = next(parse(get_file("cmsearch_114_5S_Yeast_noali.txt"), FMT))[0][0]
+        tab_hsp = next(parse(get_file("cmsearch_114_5S_Yeast.tbl"), "infernal-tab"))[0][
+            0
+        ]
+        for hsp in (text_hsp, tab_hsp):
+            self.assertEqual(hsp.query_start, 0)
+            self.assertEqual(hsp.query_end, 119)
+        for hsp in (text_hsp, noali_hsp, tab_hsp):
+            self.assertEqual(hsp.hit_start, 459675)
+            self.assertEqual(hsp.hit_end, 459796)
 
 
 if __name__ == "__main__":

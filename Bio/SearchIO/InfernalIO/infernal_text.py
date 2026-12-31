@@ -328,7 +328,8 @@ class InfernalTextParser(_BaseInfernalParser):
             "is_included": True if row[1] == "!" else False,
         }
         hsp_frag_attrs = {
-            "hit_start": int(row[6]) if row[8] == "+" else int(row[7]),
+            # Infernal reports one-based starts; SearchIO uses zero-based halves.
+            "hit_start": (int(row[6]) if row[8] == "+" else int(row[7])) - 1,
             "hit_end": int(row[7]) if row[8] == "+" else int(row[6]),
             "hit_strand": 0 if row[8] == "+" else -1,
         }
@@ -425,9 +426,13 @@ class InfernalTextParser(_BaseInfernalParser):
                     frag = HSPFragment(hid, qid)
                     frag.query = cur_model_seq
                     frag.hit = cur_hit_seq
-                    frag.query_start = cur_model_start
+                    # Infernal reports one-based starts; convert to SearchIO's
+                    # zero-based half-open convention, leaving ends unchanged.
+                    frag.query_start = cur_model_start - 1
                     frag.query_end = cur_model_end
-                    frag.hit_start = cur_hit_start if hit_strand == 0 else cur_hit_end
+                    frag.hit_start = (
+                        cur_hit_start if hit_strand == 0 else cur_hit_end
+                    ) - 1
                     frag.hit_end = cur_hit_end if hit_strand == 0 else cur_hit_start
                     frag.hit_strand = hit_strand
                     frag.aln_annotation = cur_annot
