@@ -48,7 +48,7 @@ class AlignmentIterator(interfaces.AlignmentIterator):
             elif key == "Command":
                 metadata["Command line"] = value
             else:
-                raise ValueError("Unknown key '%s'" % key)
+                raise ValueError(f"Unknown key '{key}'")
         self.metadata = metadata
         line = stream.readline()
         if not line:
@@ -195,7 +195,7 @@ class AlignmentIterator(interfaces.AlignmentIterator):
                 start = int(start) - 1
                 end = int(end)
                 if not (total.startswith("(") and total.endswith(")")):
-                    raise ValueError("Failed to parse total length %s" % total)
+                    raise ValueError(f"Failed to parse total length {total}")
                 total = int(total[1:-1])
                 query_consensus += consensus
             elif line.startswith("Q "):
@@ -208,7 +208,7 @@ class AlignmentIterator(interfaces.AlignmentIterator):
                 start = int(start) - 1
                 end = int(end)
                 if not (total.startswith("(") and total.endswith(")")):
-                    raise ValueError("Failed to parse total length %s" % total)
+                    raise ValueError(f"Failed to parse total length {total}")
                 query_length = int(total[1:-1])
                 if query_length != self.metadata["Match_columns"]:
                     raise ValueError(
@@ -229,24 +229,24 @@ class AlignmentIterator(interfaces.AlignmentIterator):
                 start = int(start) - 1
                 end = int(end)
                 if not (total.startswith("(") and total.endswith(")")):
-                    raise ValueError("Failed to parse total length %s" % total)
+                    raise ValueError(f"Failed to parse total length {total}")
                 total = int(total[1:-1])
                 target_consensus += consensus
             elif line.startswith("T "):
                 key, name, start, sequence, end, total = line.split()
                 if key != "T":
-                    raise ValueError("Failed to parse line '%s...'" % line[:30])
+                    raise ValueError(f"Failed to parse line '{line[:30]}...'")
                 target_name = name
                 start = int(start) - 1
                 end = int(end)
                 if not (total.startswith("(") and total.endswith(")")):
-                    raise ValueError("Failed to parse total length %s" % total)
+                    raise ValueError(f"Failed to parse total length {total}")
                 target_length = int(total[1:-1])
                 if target_start is None:
                     target_start = start
                 target_sequence += sequence
             else:
-                raise ValueError("Failed to parse line '%s...'" % line[:30])
+                raise ValueError(f"Failed to parse line '{line[:30]}...'")
         alignment = create_alignment()
         length = self._length
         counter = self._counter

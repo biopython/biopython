@@ -65,6 +65,14 @@ class NeighborTest(unittest.TestCase):
         self.assertEqual([], ns.search(x, 5.0, "M"))
         self.assertEqual([], ns.search(x, 5.0, "S"))
 
+    def test_repr(self):
+        neighbor = kdtrees.Neighbor(3, 4, 1.234)
+        self.assertEqual(repr(neighbor), "(3, 4): 1.234")
+        neighbor = kdtrees.Neighbor(300, 400, 1.333333333333)
+        self.assertEqual(repr(neighbor), "(300, 400): 1.33333")
+        neighbor = kdtrees.Neighbor(-1, -1, 1.6666666666)
+        self.assertEqual(repr(neighbor), "(-1, -1): 1.66667")
+
 
 class KDTreeTest(unittest.TestCase):
     nr_points = 5000  # number of points used in test

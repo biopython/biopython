@@ -48,7 +48,7 @@ class Atom_Element(unittest.TestCase):
         """Atom Element."""
         parser = PDBParser(PERMISSIVE=True, QUIET=True)
         structure = parser.get_structure("X", "PDB/a_structure.pdb")
-        residue = structure[0]["A"][("H_PCA", 1, " ")]
+        residue = structure[0]["A"]["H_PCA", 1, " "]
 
         atoms = residue.child_list
         self.assertEqual("N", atoms[0].element)  # N
@@ -76,7 +76,7 @@ class Atom_Element(unittest.TestCase):
         parser = PDBParser(PERMISSIVE=True)
         structure = parser.get_structure("X", "PDB/ions.pdb")
         # check magnesium atom
-        atoms = structure[0]["A"][("H_MG", 1, " ")].child_list
+        atoms = structure[0]["A"]["H_MG", 1, " "].child_list
         self.assertEqual("MG", atoms[0].element)
 
     def test_hydrogens(self):
@@ -168,7 +168,7 @@ class SortingTests(unittest.TestCase):
         )  # Strict equality should be symmetric
 
         # Modify an atom
-        structure2[0]["A"][(" ", 200, " ")]["CA"].name = "AC"
+        structure2[0]["A"][" ", 200, " "]["CA"].name = "AC"
 
         self.assertFalse(structure.strictly_equals(structure2))
         self.assertFalse(
@@ -192,7 +192,7 @@ class SortingTests(unittest.TestCase):
         )  # Strict equality should be symmetric
 
         # Change the coordinates of an atom in structure2
-        structure2[0]["A"][(" ", 180, " ")]["C"].set_coord((0, 0, 0))
+        structure2[0]["A"][" ", 180, " "]["C"].set_coord((0, 0, 0))
 
         self.assertTrue(structure.strictly_equals(structure2))
         self.assertTrue(
@@ -407,13 +407,13 @@ class ChangingIdTests(unittest.TestCase):
     def test_change_residue_id(self):
         """Change the id of a residue."""
         chain = next(iter(self.structure.get_chains()))
-        res = chain[("H_PCA", 1, " ")]
+        res = chain["H_PCA", 1, " "]
         res.id = (" ", 1, " ")
 
         self.assertEqual(res.id, (" ", 1, " "))
         self.assertIn((" ", 1, " "), chain)
         self.assertNotIn(("H_PCA", 1, " "), chain)
-        self.assertEqual(chain[(" ", 1, " ")], res)
+        self.assertEqual(chain[" ", 1, " "], res)
 
     def test_full_id_is_updated_residue(self):
         """Invalidate cached full_ids if an id is changed."""

@@ -123,7 +123,7 @@ class IOTests(unittest.TestCase):
         value = mem_file.getvalue().strip()
         self.assertTrue(value.startswith("A:"))
         self.assertTrue(value.endswith(";"))
-        self.assertEqual(value[2:-1], "%.0e" % 0.1)
+        self.assertEqual(value[2:-1], f"{0.1:.0e}")
 
     def test_newick_writer_preserves_small_branch_lengths(self):
         """Small nonzero branch lengths should not be rounded to zero."""
@@ -179,14 +179,12 @@ class IOTests(unittest.TestCase):
     def test_convert_phyloxml_to_newick_branch_length_only(self):
         """Write phyloxml with bootstrap values to newick format using branch_length_only=True"""
         trees = Phylo.parse(EX_APAF, "phyloxml")
-        tmp_filename = tempfile.mktemp()
-
-        try:
-            Phylo.write(trees, tmp_filename, "newick", branch_length_only=True)
-            os.remove(tmp_filename)
-
-        except TypeError:
-            self.fail()
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp_filename = os.path.join(tmpdir, "out.nwk")
+            try:
+                Phylo.write(trees, tmp_filename, "newick", branch_length_only=True)
+            except TypeError:
+                self.fail()
 
     def test_int_labels(self):
         """Read newick formatted tree with numeric labels."""

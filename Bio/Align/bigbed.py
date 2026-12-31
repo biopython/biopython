@@ -131,11 +131,12 @@ class AutoSQLTable(list):
         return cls.from_bytes(data.encode() + b"\0")
 
     def __str__(self):
+        """Return the AutoSQLTable as a formatted string."""
         type_width = max(len(str(field.as_type)) for field in self)
         name_width = max(len(field.name) for field in self) + 1
         lines = []
-        lines.append("table %s\n" % self.name)
-        lines.append('"%s"\n' % self.comment)
+        lines.append(f"table {self.name}\n")
+        lines.append(f'"{self.comment}"\n')
         lines.append("(\n")
         for field in self:
             name = field.name + ";"
@@ -151,9 +152,11 @@ class AutoSQLTable(list):
         return "".join(lines)
 
     def __bytes__(self):
+        """Return the AutoSQLTable as null-terminated UTF-8 bytes."""
         return str(self).encode() + b"\0"
 
     def __getitem__(self, i):
+        """Return a Field for an index, or an AutoSQLTable for a slice."""
         if isinstance(i, slice):
             fields = super().__getitem__(i)
             return AutoSQLTable(self.name, self.comment, fields)
@@ -791,7 +794,7 @@ class AlignmentIterator(interfaces.AlignmentIterator):
             elif field_type in ("float", "char", "string", "lstring"):
                 converter = str
             else:
-                raise Exception("Unknown field type %s" % field_type)
+                raise Exception(f"Unknown field type {field_type}")
             if make_array:
                 item_converter = converter
 
@@ -1036,6 +1039,7 @@ class AlignmentIterator(interfaces.AlignmentIterator):
         return alignment
 
     def __len__(self):
+        """Return the number of alignments in the bigBed file."""
         return self._length
 
     def search(self, chromosome=None, start=None, end=None):
@@ -1065,7 +1069,7 @@ class AlignmentIterator(interfaces.AlignmentIterator):
                 if target.id == chromosome:
                     break
             else:
-                raise ValueError("Failed to find %s in alignments" % chromosome)
+                raise ValueError(f"Failed to find {chromosome} in alignments")
             if start is None:
                 if end is None:
                     start = 0

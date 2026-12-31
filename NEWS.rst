@@ -10,29 +10,68 @@ https://www.open-bio.org/category/obf-projects/biopython/
 
 The latest news is at the top of this file.
 
-(In progress, not yet released): Biopython 1.89
+(In progress, not yet released): Biopython 1.90
 ===============================================
 
-This release of Biopython supports Python 3.10, 3.11, 3.12, 3.13, 3.14 and the
-Python 3.15 release candidate. It has also been tested on PyPy3.10 v7.3.19, as
-well as Python 3.11+ on Windows for ARM64. Python 3.10 is approaching end of
-life, our support for it is now deprecated.
+This release of Biopython supports Python 3.10, 3.11, 3.12, 3.13, 3.14 and
+3.15. It has also been tested on PyPy3.10 v7.3.19, as well as Python 3.11+ on
+Windows for ARM64. Python 3.10 is approaching end of life, our support for it
+is now deprecated.
 
-* ``Bio.PDB.PDBIO`` now raises ``PDBIOException`` when writing a modern residue
-  name longer than the legacy PDB format three character limit.
+This fixes regressions in `Bio.SCOP` (with MySQL) and `BioSQL` (special case
+for PostgreSQL rules) in Biopython 1.89 intended to close potential security
+issues with SQL validation.
 
 * ``Bio.Phylo`` now preserves the total branch length and all pairwise tip
   distances when ``root_with_outgroup(..., outgroup_branch_length=...)`` is
   called on a direct child of the root, and consequently when
   ``root_at_midpoint()`` places the new root on a root-adjacent branch.
 
-The Clustal parsers in ``Bio.AlignIO`` and ``Bio.Align`` now accept files whose
-header line starts with ``CLUSTALW`` as a single word, as written by some tools.
+Additionally, a number of small bugs, compiler warnings, and typos have been
+fixed with additions to the test suite annotations.
 
 Many thanks to the Biopython developers and community for making this release
 possible, especially the following contributors:
 
+- Aarif Mahdi (first contribution)
+- Andrew Dalke
+- Anindya Saha (first contribution)
+- Calvin Martin (first contribution)
+- Kaustav Paul (first contribution)
+- Michiel de Hoon
+- Peter Cock
+
+16 December 2026: Biopython 1.89
+================================
+
+This release of Biopython supports Python 3.10, 3.11, 3.12, 3.13, 3.14 and
+3.15. It has also been tested on PyPy3.10 v7.3.19, as well as Python 3.11+ on
+Windows for ARM64. Python 3.10 is approaching end of life, our support for it
+is now deprecated.
+
+This includes several security fixes including preventing SQL injections (eg
+in our BioSQL duplicate check when using PostgreSQL with optional rules), and
+stricter parsing of the Binary CIF and 2bit (TwoBit) file formats. Thank you
+to Dan Bolser and others for their private reports.
+
+``Bio.PDB.PDBIO`` now raises ``PDBIOException`` when writing a modern residue
+name longer than the legacy PDB format three character limit.
+
+The Clustal parsers in ``Bio.AlignIO`` and ``Bio.Align`` now accept files whose
+header line starts with ``CLUSTALW`` as a single word, as written by some tools.
+
+Additionally, a number of small bugs, compiler warnings, and typos have been
+fixed with additions to the test suite annotations.
+
+Many thanks to the Biopython developers and community for making this release
+possible, especially the following contributors:
+
+- Andrew Dalke
+- Brandon Mokrytzki (first contribution)
+- Michiel de Hoon
 - Mohit Arvind Khakharia (first contribution)
+- Peter Cock
+- Prakrith Vijey (first contribution)
 - Yuxuan Luo (first contribution)
 
 6 August 2026: Biopython 1.88

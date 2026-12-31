@@ -111,10 +111,10 @@ def main():
     raf_url = args[0]
     cla_url = args[1]
 
-    (raf_filename, headers) = _urlretrieve(raf_url)
+    raf_filename, headers = _urlretrieve(raf_url)
     seqMapIndex = Raf.SeqMapIndex(raf_filename)
 
-    (cla_filename, headers) = _urlretrieve(cla_url)
+    cla_filename, headers = _urlretrieve(cla_url)
     claIndex = Cla.Index(cla_filename)
 
     if input is None:

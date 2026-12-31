@@ -9,6 +9,7 @@ Provide tests for creating and manipulating pdf pictures of chromosomes.
 This tests the Graphics.BasicChromosome classes and the
 Graphics.DisplayRepresentation classes.
 """
+
 # standard library
 
 import os

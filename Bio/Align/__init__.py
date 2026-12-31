@@ -18,7 +18,6 @@ import importlib
 import numbers
 import sys
 import types
-import warnings
 from abc import ABC
 from abc import abstractmethod
 from itertools import zip_longest
@@ -32,7 +31,6 @@ except ImportError:
         "Please install NumPy if you want to use Bio.Align. See http://www.numpy.org/"
     ) from None
 
-from Bio import BiopythonDeprecationWarning
 from Bio.Align import _aligncore  # type: ignore
 from Bio.Align import _alignmentcounts  # type: ignore
 from Bio.Align import _codonaligner  # type: ignore
@@ -244,20 +242,12 @@ class MultipleSeqAlignment:
             if len(record.seq) <= length:
                 return f"{record.seq} {record.id}"
             else:
-                return "%s...%s %s" % (
-                    record.seq[: length - 3],
-                    record.seq[-3:],
-                    record.id,
-                )
+                return f"{record.seq[:length - 3]}...{record.seq[-3:]} {record.id}"
         else:
             if len(record.seq) <= length:
                 return f"{record.seq} {record.id}"
             else:
-                return "%s...%s %s" % (
-                    record.seq[: length - 6],
-                    record.seq[-3:],
-                    record.id,
-                )
+                return f"{record.seq[:length - 6]}...{record.seq[-3:]} {record.id}"
 
     def __str__(self):
         """Return a multi-line string summary of the alignment.
@@ -951,7 +941,7 @@ class MultipleSeqAlignment:
                         continue
                     if residue2 == "-":
                         continue
-                    m[(residue1, residue2)] += weight1 * weight2
+                    m[residue1, residue2] += weight1 * weight2
 
         m += m.transpose()
         m /= 2.0
@@ -2871,10 +2861,7 @@ class Alignment:
         <Alignment object (2 rows x 5 columns) at 0x...>
         """
         if self.coordinates is None:
-            return "<%s object at 0x%x>" % (
-                self.__class__.__name__,
-                id(self),
-            )
+            return f"<{self.__class__.__name__} object at 0x{id(self):x}>"
         n, m = self.shape
         return "<%s object (%i rows x %i columns) at 0x%x>" % (
             self.__class__.__name__,
@@ -4339,7 +4326,7 @@ class PairwiseAligner(_pairwisealigner.PairwiseAligner):
             self.open_gap_score = -12.0
             self.extend_gap_score = -1.0
         else:
-            raise ValueError("Unknown scoring scheme '%s'" % scoring)
+            raise ValueError(f"Unknown scoring scheme '{scoring}'")
         for name, value in kwargs.items():
             if name == "m":
                 match_score, mismatch_score = value
@@ -4397,103 +4384,13 @@ class PairwiseAligner(_pairwisealigner.PairwiseAligner):
                 name = "substitution_matrix"
             setattr(self, name, value)
 
-    _new_keys = {
-        "target_internal_open_gap_score": "open_internal_insertion_score",
-        "target_internal_extend_gap_score": "extend_internal_insertion_score",
-        "target_internal_gap_score": "internal_insertion_score",
-        "target_left_open_gap_score": "open_left_insertion_score",
-        "target_left_extend_gap_score": "extend_left_insertion_score",
-        "target_left_gap_score": "left_insertion_score",
-        "target_right_open_gap_score": "open_right_insertion_score",
-        "target_right_extend_gap_score": "extend_right_insertion_score",
-        "target_right_gap_score": "right_insertion_score",
-        "query_internal_open_gap_score": "open_internal_deletion_score",
-        "query_internal_extend_gap_score": "extend_internal_deletion_score",
-        "query_left_open_gap_score": "open_left_deletion_score",
-        "query_left_extend_gap_score": "extend_left_deletion_score",
-        "query_right_open_gap_score": "open_right_deletion_score",
-        "query_right_extend_gap_score": "extend_right_deletion_score",
-        "target_gap_function": "insertion_score_function",
-        "query_gap_function": "deletion_score_function",
-        "internal_open_gap_score": "open_internal_gap_score",
-        "internal_extend_gap_score": "extend_internal_gap_score",
-        "left_open_gap_score": "open_left_gap_score",
-        "left_extend_gap_score": "extend_left_gap_score",
-        "right_open_gap_score": "open_right_gap_score",
-        "right_extend_gap_score": "extend_right_gap_score",
-        "end_open_gap_score": "open_end_gap_score",
-        "end_extend_gap_score": "extend_end_gap_score",
-        "target_gap_score": "insertion_score",
-        "target_open_gap_score": "open_insertion_score",
-        "target_extend_gap_score": "extend_insertion_score",
-        "target_end_gap_score": "end_insertion_score",
-        "target_end_open_gap_score": "open_end_insertion_score",
-        "target_end_extend_gap_score": "extend_end_insertion_score",
-        "query_gap_score": "deletion_score",
-        "query_open_gap_score": "open_deletion_score",
-        "query_extend_gap_score": "extend_deletion_score",
-        "query_end_gap_score": "end_deletion_score",
-        "query_end_open_gap_score": "open_end_deletion_score",
-        "query_end_extend_gap_score": "extend_end_deletion_score",
-        "query_internal_gap_score": "internal_deletion_score",
-        "query_left_gap_score": "left_deletion_score",
-        "query_right_gap_score": "right_deletion_score",
-    }
-
     def __setattr__(self, key, value):
-        try:
-            new_key = self._new_keys[key]
-        except KeyError:
-            if key == "alphabet":
-                warnings.warn(
-                    "The alphabet property is deprecated. The current "
-                    "implementation stores the alphabet, but does not use it.",
-                    BiopythonDeprecationWarning,
-                )
-                _pairwisealigner.PairwiseAligner.__setattr__(self, key, value)
-                return
-            if key not in dir(_pairwisealigner.PairwiseAligner):
-                # To prevent confusion, don't allow users to create new attributes.
-                # On CPython, __slots__ can be used for this, but currently
-                # __slots__ does not behave the same way on PyPy at least.
-                raise AttributeError(
-                    "'PairwiseAligner' object has no attribute '%s'" % key
-                )
-        else:
-            warnings.warn(
-                """\
-The attribute '%s' was renamed to '%s'. This was done to be consistent with the
-AlignmentCounts object returned by the .counts method of an Alignment object."""
-                % (key, new_key),
-                BiopythonDeprecationWarning,
-            )
-            key = new_key
+        if key not in dir(_pairwisealigner.PairwiseAligner):
+            # To prevent confusion, don't allow users to create new attributes.
+            # On CPython, __slots__ can be used for this, but currently
+            # __slots__ does not behave the same way on PyPy at least.
+            raise AttributeError(f"'PairwiseAligner' object has no attribute '{key}'")
         _pairwisealigner.PairwiseAligner.__setattr__(self, key, value)
-
-    def __getattr__(self, key):
-        try:
-            new_key = self._new_keys[key]
-        except KeyError:
-            if key == "alphabet":
-                warnings.warn(
-                    "The alphabet property is deprecated. The current "
-                    "implementation stores the alphabet, but does not use it.",
-                    BiopythonDeprecationWarning,
-                )
-                try:
-                    return _pairwisealigner.PairwiseAligner.__getattr__(self, key)
-                except AttributeError:
-                    return None
-        else:
-            warnings.warn(
-                """\
-The attribute '%s' was renamed to '%s'. This was done to be consistent with the
-AlignmentCounts object returned by the .counts method of an Alignment object."""
-                % (key, new_key),
-                BiopythonDeprecationWarning,
-            )
-            key = new_key
-        return _pairwisealigner.PairwiseAligner.__getattribute__(self, key)
 
     def align(self, seqA, seqB, strand="+"):
         """Return the alignments of two sequences using PairwiseAligner."""
@@ -4535,7 +4432,7 @@ AlignmentCounts object returned by the .counts method of an Alignment object."""
                 substitution_matrix = self.substitution_matrix
                 if substitution_matrix is None:
                     try:
-                        alphabet
+                        alphabet  # noqa: B018
                     except NameError:
                         alphabet = []
                     for item in seqB:
@@ -4588,7 +4485,7 @@ AlignmentCounts object returned by the .counts method of an Alignment object."""
                 substitution_matrix = self.substitution_matrix
                 if substitution_matrix is None:
                     try:
-                        alphabet
+                        alphabet  # noqa: B018
                     except NameError:
                         alphabet = []
                     for item in seqB:
@@ -5333,7 +5230,7 @@ def _load(fmt: str) -> types.ModuleType:
     except KeyError:
         pass
     if fmt not in formats:
-        raise ValueError("Unknown file format %s" % fmt)
+        raise ValueError(f"Unknown file format {fmt}")
     module = importlib.import_module(f"Bio.Align.{fmt}")
     _modules[fmt] = module
     return module
