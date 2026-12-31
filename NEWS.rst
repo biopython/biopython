@@ -22,6 +22,11 @@ This fixes regressions in `Bio.SCOP` (with MySQL) and `BioSQL` (special case
 for PostgreSQL rules) in Biopython 1.89 intended to close potential security
 issues with SQL validation.
 
+* ``Bio.Phylo`` now preserves the total branch length and all pairwise tip
+  distances when ``root_with_outgroup(..., outgroup_branch_length=...)`` is
+  called on a direct child of the root, and consequently when
+  ``root_at_midpoint()`` places the new root on a root-adjacent branch.
+
 Additionally, a number of small bugs, compiler warnings, and typos have been
 fixed with additions to the test suite annotations.
 
