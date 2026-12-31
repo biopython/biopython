@@ -123,9 +123,13 @@ def _incomplete_gamma(x, alpha):
         if pn[5] != 0:
             rn = pn[4] / pn[5]
             dif = abs(gin - rn)
-            if dif > accurate:
+            # Use a relative convergence criterion and keep updating gin until
+            # convergence: comparing dif against the absolute tolerance alone
+            # can freeze gin one iteration behind rn, making dif <= accurate*rn
+            # unreachable and turning the loop into an effective hang.
+            if dif > accurate * abs(rn):
                 gin = rn
-            elif dif <= accurate * rn:
+            else:
                 break
         for i in range(4):
             pn[i] = pn[i + 2]
