@@ -2306,7 +2306,7 @@ it to resemble a distance measure, we actually take :math:`1-r`, where
 
    >>> distance, offset = pssm.dist_pearson(pssm_reb1)
    >>> print("distance = %5.3g" % distance)
-   distance = 0.239
+   distance = 0.363
    >>> print(offset)
    -2
 
@@ -2319,7 +2319,7 @@ obtained with the following alignment:
    m_reb1: GTTACCCGG
 
 where ``b`` stands for background distribution. The PCC itself is
-roughly :math:`1-0.239=0.761`.
+roughly :math:`1-0.363=0.637`.
 
 .. _`sec:find`:
 

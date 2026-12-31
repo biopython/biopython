@@ -592,14 +592,21 @@ class PositionSpecificScoringMatrix(GenericPositionMatrix):
         sxy = 0.0  # \sum x \cdot y
         syy = 0.0  # \sum y^2
         norm = max(self.length, offset + other.length) * len(letters)
+        # Positions outside the overlap are zero-padded, so the univariate
+        # moments must cover the full width of each PSSM; only the cross
+        # product is restricted to the overlapping columns.
+        for pos in range(self.length):
+            xi = [self[letter, pos] for letter in letters]
+            sx += sum(xi)
+            sxx += sum(x * x for x in xi)
+        for pos in range(other.length):
+            yi = [other[letter, pos] for letter in letters]
+            sy += sum(yi)
+            syy += sum(y * y for y in yi)
         for pos in range(min(self.length - offset, other.length)):
             xi = [self[letter, pos + offset] for letter in letters]
             yi = [other[letter, pos] for letter in letters]
-            sx += sum(xi)
-            sy += sum(yi)
-            sxx += sum(x * x for x in xi)
             sxy += sum(x * y for x, y in zip(xi, yi))
-            syy += sum(y * y for y in yi)
         sx /= norm
         sy /= norm
         sxx /= norm

@@ -5157,6 +5157,44 @@ class MotifTestPWM(unittest.TestCase):
         self.assertAlmostEqual(pseudocounts["T"], 1.695582495781317, places=5)
 
 
+class TestPSSMDistances(unittest.TestCase):
+    """Tests for PSSM Pearson distances."""
+
+    @staticmethod
+    def make_pssm(sequence):
+        motif = motifs.create([Seq(sequence)] * 10)
+        motif.pseudocounts = 0.5
+        return motif.pssm
+
+    def test_dist_pearson_at_zero_padded_overhangs(self):
+        """Univariate moments include zero-padded overhangs, not just overlap."""
+        x = self.make_pssm("CCCCCA")
+        y = self.make_pssm("AGGGGG")
+        u = np.pad(list(x.values()), ((0, 0), (0, 5)))
+        v = np.pad(list(y.values()), ((0, 0), (5, 0)))
+        expected = np.corrcoef(u.ravel(), v.ravel())[0, 1]
+        self.assertAlmostEqual(x.dist_pearson_at(y, 5), expected, places=9)
+        self.assertAlmostEqual(x.dist_pearson(y)[0], 1 - expected, places=9)
+        self.assertEqual(x.dist_pearson(y)[1], 5)
+
+    def test_dist_pearson_at_matches_numpy_across_offsets(self):
+        """Every offset agrees with Pearson correlation of zero-padded matrices."""
+        x = self.make_pssm("ACGTACGT")
+        y = self.make_pssm("TGCATGCA")
+        for offset in range(x.length):
+            width = max(x.length, offset + y.length)
+            u = np.zeros((len(x.alphabet), width))
+            v = np.zeros((len(x.alphabet), width))
+            u[:, : x.length] = list(x.values())
+            v[:, offset : offset + y.length] = list(y.values())
+            expected = np.corrcoef(u.ravel(), v.ravel())[0, 1]
+            self.assertAlmostEqual(x.dist_pearson_at(y, offset), expected, places=9)
+
+    def test_dist_pearson_identical_motifs(self):
+        x = self.make_pssm("ACGTACGT")
+        self.assertAlmostEqual(x.dist_pearson(x)[0], 0.0, places=9)
+
+
 if __name__ == "__main__":
     runner = unittest.TextTestRunner(verbosity=2)
     unittest.main(testRunner=runner)
