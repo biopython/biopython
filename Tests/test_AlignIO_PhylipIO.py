@@ -137,6 +137,13 @@ class TestPhylipIO(unittest.TestCase):
                 self.assertEqual(r1.id, r2.id)
                 self.assertEqual(r1.seq, r2.seq)
 
+    def test_sequential_non_positive_header(self):
+        for header in ("0 50", "1 0", "-1 5"):
+            with self.subTest(header=header):
+                handle = StringIO(header + "\n")
+                with self.assertRaisesRegex(ValueError, "two positive integers"):
+                    list(SequentialPhylipIterator(handle))
+
 
 if __name__ == "__main__":
     runner = unittest.TextTestRunner(verbosity=2)
