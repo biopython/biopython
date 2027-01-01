@@ -1094,6 +1094,25 @@ AlignmentCounts object with
         self.assertEqual(counts.positives, 681)
 
 
+class TestPhylipMalformed(unittest.TestCase):
+    def check(self, data, message):
+        with self.assertRaisesRegex(ValueError, message):
+            list(Align.parse(StringIO(data), "phylip"))
+
+    def test_non_positive_header(self):
+        for header in ("0 50", "1 0", "-1 5"):
+            with self.subTest(header=header):
+                self.check(header + "\n", "two positive integers")
+
+    def test_extra_lines(self):
+        self.check("1 8\nseq1      ACGT\n\nEXTRA\nMORE\n", "Unexpected file format")
+
+    def test_trailing_blank_lines(self):
+        data = "1 4\nseq1      ACGT\n\n\n"
+        (alignment,) = Align.parse(StringIO(data), "phylip")
+        self.assertEqual(alignment.shape, (1, 4))
+
+
 if __name__ == "__main__":
     runner = unittest.TextTestRunner(verbosity=2)
     unittest.main(testRunner=runner)
