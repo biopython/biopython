@@ -121,6 +121,9 @@ jobs:
           # setup-python does not have a Windows ARM64 build before 3.11
           - os: windows-11-arm
             python-version: "3.10"
+          # At the time of writing GHA is short on macOS machines
+          - os: macos-latest
+            python-version: ["3.11", 3.12", "3.13", "3.14"]
  
     runs-on: ${{ matrix.os }}
 
