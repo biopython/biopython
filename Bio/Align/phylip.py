@@ -85,9 +85,14 @@ class AlignmentIterator(interfaces.AlignmentIterator):
             try:
                 self._number_of_seqs = int(words[0])
                 self._length_of_seqs = int(words[1])
-                return
             except ValueError:
                 pass
+            else:
+                if self._number_of_seqs < 1 or self._length_of_seqs < 1:
+                    raise ValueError(
+                        f"Expected two positive integers in the first line, received '{line}'"
+                    )
+                return
         raise ValueError(f"Expected two integers in the first line, received '{line}'")
 
     def _parse_interleaved_first_block(self, lines, seqs, names):
@@ -103,8 +108,11 @@ class AlignmentIterator(interfaces.AlignmentIterator):
         for line in stream:
             line = line.rstrip()
             if not line:
-                assert i == self._number_of_seqs
+                if i != 0 and i != self._number_of_seqs:
+                    raise ValueError("Unexpected file format")
                 i = 0
+            elif i == self._number_of_seqs:
+                raise ValueError("Unexpected file format")
             else:
                 seq = line.replace(" ", "")
                 seqs[i].append(seq)
