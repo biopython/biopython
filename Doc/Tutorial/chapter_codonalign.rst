@@ -1,5 +1,7 @@
-Chapter XXX Codon Alignment
-===========================
+.. _`chapter:codonalign`:
+
+Codon Alignment
+===============
 
 This chapter is about Codon Alignments, which is a special case of
 nucleotide alignment in which the trinucleotides correspond directly to
@@ -15,8 +17,8 @@ dN/dS ratio estimation and neutrality test and so forth will be covered.
 Finally, IO support of codon alignment will help user to conduct
 analysis that cannot be done within Biopython.
 
-X.1 ``CodonSeq`` Class
-----------------------
+``CodonSeq`` Class
+------------------
 
 ``Bio.codonalign.CodonSeq`` object is the base object in Codon
 Alignment. It is similar to ``Bio.Seq`` but with some extra attributes.
@@ -129,8 +131,8 @@ correct for a ``CodonSeq`` (mainly ``rf_table``).
    >>> codon_seq.from_seq(seq, rf_table=(0, 2))
    CodonSeq('AAAAA')
 
-X.2 ``CodonAlignment`` Class
-----------------------------
+``CodonAlignment`` Class
+------------------------
 
 The ``CodonAlignment`` class is another new class in ``Codon.Align``.
 Its aim is to store codon alignment data and apply various analysis upon
@@ -196,8 +198,8 @@ sequence contains frameshift events!!
 There is a couple of methods that can be applied to ``CodonAlignment``
 class for evolutionary analysis. We will cover them more in X.4.
 
-X.3 Build a Codon Alignment
----------------------------
+Build a Codon Alignment
+-----------------------
 
 Building a codon alignment is the first step of many evolutionary
 analysis. But how to do that? ``Bio.codonalign`` provides you an easy
@@ -335,8 +337,8 @@ code (make sure the files are in your current python working directory):
 We can see, while building the codon alignment a mismatch event is
 found. And this is shown as a UserWarning.
 
-X.4 Codon Alignment Application
--------------------------------
+Codon Alignment Application
+---------------------------
 
 The most important application of codon alignment is to estimate
 nonsynonymous substitutions per site (dN) and synonymous substitutions
@@ -463,13 +465,13 @@ belongs to D. yakuba. ``mktest`` will return the p-value of the test. We
 can see in this case, 0.00206 << 0.01, therefore, the gene is under
 strong negative selection according to MK test.
 
-X.4 Future Development
-----------------------
+Future Development
+------------------
 
 Because of the limited time frame for Google Summer of Code project,
 some of the functions in ``codonalign`` is not tested comprehensively.
 In the following days, I will continue perfect the code and several new
 features will be added. I am always welcome to hear your suggestions and
 feature request. You are also highly encouraged to contribute to the
-existing code. Please do not hesitable to email me (zruan1991 at gmail
+existing code. Please do not hesitate to email me (zruan1991 at gmail
 dot com) when you have novel ideas that can make the code better.
