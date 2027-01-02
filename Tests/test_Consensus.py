@@ -34,6 +34,7 @@ class BitStringTest(unittest.TestCase):
         self.assertEqual(bitstr1 & bitstr2, _BitString("0001"))
         self.assertEqual(bitstr1 | bitstr2, _BitString("0111"))
         self.assertEqual(bitstr1 ^ bitstr2, _BitString("0110"))
+        self.assertEqual(~bitstr1, _BitString("1100"))
         self.assertFalse(bitstr1.contains(bitstr2))
         self.assertTrue(bitstr1.contains(bitstr1))
         self.assertTrue(bitstr1.contains(bitstr3))
@@ -128,6 +129,86 @@ class ConsensusTest(unittest.TestCase):
             [support_tree.find_any(name="Delta"), support_tree.find_any(name="Epsilon")]
         )
         self.assertEqual(clade.confidence, 2 * 100.0 / 3)
+
+    def test_reordered_taxa(self):
+        tree1 = BaseTree.Tree(
+            BaseTree.Clade(
+                clades=[
+                    BaseTree.Clade(
+                        clades=[
+                            BaseTree.Clade(name="A"),
+                            BaseTree.Clade(name="B"),
+                        ]
+                    ),
+                    BaseTree.Clade(name="C"),
+                ]
+            )
+        )
+        tree2 = BaseTree.Tree(
+            BaseTree.Clade(
+                clades=[
+                    BaseTree.Clade(name="C"),
+                    BaseTree.Clade(
+                        clades=[
+                            BaseTree.Clade(name="B"),
+                            BaseTree.Clade(name="A"),
+                        ]
+                    ),
+                ]
+            )
+        )
+        counts, tree_count = Consensus._count_clades([tree1, tree2])
+        self.assertEqual(tree_count, 2)
+        self.assertEqual(counts[_BitString("110")][0], 2)
+
+    def test_unary_and_polytomous_clades(self):
+        root = BaseTree.Clade(
+            clades=[
+                BaseTree.Clade(name="A"),
+                BaseTree.Clade(
+                    clades=[
+                        BaseTree.Clade(name="B"),
+                        BaseTree.Clade(name="C"),
+                    ]
+                ),
+                BaseTree.Clade(
+                    clades=[
+                        BaseTree.Clade(name="D"),
+                    ]
+                ),
+            ]
+        )
+        tree = BaseTree.Tree(root)
+        counts, tree_count = Consensus._count_clades([tree])
+        self.assertEqual(tree_count, 1)
+        self.assertEqual(counts[_BitString("1111")][0], 1)
+        self.assertNotIn(_BitString("1000"), counts)
+
+    def test_mismatched_taxa_raise_consistent_error(self):
+        tree1 = BaseTree.Tree(
+            BaseTree.Clade(
+                clades=[
+                    BaseTree.Clade(name="A"),
+                    BaseTree.Clade(name="B"),
+                ]
+            )
+        )
+        tree2 = BaseTree.Tree(
+            BaseTree.Clade(
+                clades=[
+                    BaseTree.Clade(name="A"),
+                    BaseTree.Clade(name="C"),
+                ]
+            )
+        )
+        with self.assertRaisesRegex(
+            ValueError, "Taxons in provided trees should be consistent"
+        ):
+            Consensus._count_clades([tree1, tree2])
+        with self.assertRaisesRegex(
+            ValueError, "Taxons in provided trees should be consistent"
+        ):
+            Consensus.strict_consensus([tree1, tree2])
 
 
 class BootstrapTest(unittest.TestCase):
