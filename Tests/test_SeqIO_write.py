@@ -174,6 +174,29 @@ test_records[4][0][2].annotations["weight"] = 2.5
 
 
 class WriterTests(SeqIOTestBaseClass):
+    def test_fasta_whitespace_description(self):
+        """Test FASTA output with whitespace-only descriptions."""
+        from io import StringIO
+
+        from Bio.SeqIO.FastaIO import FastaTwoLineWriter
+        from Bio.SeqIO.FastaIO import FastaWriter
+
+        for description in ("", "   ", "\t\t", " \t "):
+            with self.subTest(description=description):
+                record = SeqRecord(
+                    Seq("ACGT"),
+                    id="Example",
+                    description=description,
+                )
+                expected = ">Example\nACGT\n"
+
+                output = StringIO()
+                SeqIO.write(record, output, "fasta")
+                self.assertEqual(output.getvalue(), expected)
+
+                self.assertEqual(FastaWriter.to_string(record), expected)
+                self.assertEqual(FastaTwoLineWriter.to_string(record), expected)
+
     def check(self, records, fmt, descr):
         """General test function with with a little format specific information.
 

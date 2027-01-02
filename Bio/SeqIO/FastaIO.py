@@ -490,6 +490,8 @@ class FastaWriter(SequenceWriter):
         """Turn a SeqRecord into a FASTA formatted string, and return it."""
         id = _clean(record.id)
         description = _clean(record.description)
+        if description.isspace():
+            description = ""
         if description and description.split(None, 1)[0] == id:
             # The description includes the id at the start
             title = description
@@ -516,6 +518,9 @@ class FastaWriter(SequenceWriter):
         else:
             id = self.clean(record.id)
             description = self.clean(record.description)
+            if description.isspace():
+                description = ""
+
             if description and description.split(None, 1)[0] == id:
                 # The description includes the id at the start
                 title = description
@@ -584,6 +589,8 @@ class FastaTwoLineWriter(FastaWriter):
         """Return a string in FASTA format with the sequence as one line."""
         id = _clean(record.id)
         description = _clean(record.description)
+        if description.isspace():
+            description = ""
         if description and description.split(None, 1)[0] == id:
             # The description includes the id at the start
             title = description
