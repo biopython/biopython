@@ -656,9 +656,11 @@ def _tree_to_bitstrs(tree, term_names=None):
     if term_names is None:
         term_names = [term.name for term in tree.find_clades(terminal=True)]
 
-    name_to_mask = {}
+    n = len(term_names)
+    name_to_bit = {}
     for index, name in enumerate(term_names):
-        name_to_mask[name] = name_to_mask.get(name, 0) | (1 << index)
+        if name not in name_to_bit:
+            name_to_bit[name] = 1 << (n - 1 - index)
 
     stack = [(tree.root, False)]
     masks = {}
@@ -669,13 +671,13 @@ def _tree_to_bitstrs(tree, term_names=None):
             for child in reversed(clade.clades):
                 stack.append((child, False))
         elif clade.is_terminal():
-            masks[clade] = name_to_mask.get(clade.name, 0)
+            masks[clade] = name_to_bit.get(clade.name, 0)
         else:
             mask = 0
             for child in clade.clades:
                 mask |= masks[child]
             masks[clade] = mask
-            clades_bitstrs[clade] = _BitString(bin(mask)[2:].zfill(len(term_names)))
+            clades_bitstrs[clade] = _BitString(format(mask, f"0{n}b"))
     return clades_bitstrs
 
 
