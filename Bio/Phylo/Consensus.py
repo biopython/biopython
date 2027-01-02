@@ -14,7 +14,7 @@ adam consensus.
 
 import itertools
 import random
-from ast import literal_eval
+from collections import Counter
 
 from Bio.Align import MultipleSeqAlignment
 from Bio.Phylo import BaseTree
@@ -131,39 +131,44 @@ class _BitString(str):
             )
 
     def __and__(self, other):
-        selfint = literal_eval("0b" + self)
-        otherint = literal_eval("0b" + other)
+        selfint = int(self, 2)
+        otherint = int(other, 2)
         resultint = selfint & otherint
         return _BitString(bin(resultint)[2:].zfill(len(self)))
 
     def __or__(self, other):
-        selfint = literal_eval("0b" + self)
-        otherint = literal_eval("0b" + other)
+        selfint = int(self, 2)
+        otherint = int(other, 2)
         resultint = selfint | otherint
         return _BitString(bin(resultint)[2:].zfill(len(self)))
 
     def __xor__(self, other):
-        selfint = literal_eval("0b" + self)
-        otherint = literal_eval("0b" + other)
+        selfint = int(self, 2)
+        otherint = int(other, 2)
         resultint = selfint ^ otherint
         return _BitString(bin(resultint)[2:].zfill(len(self)))
 
     def __rand__(self, other):
-        selfint = literal_eval("0b" + self)
-        otherint = literal_eval("0b" + other)
+        selfint = int(self, 2)
+        otherint = int(other, 2)
         resultint = otherint & selfint
         return _BitString(bin(resultint)[2:].zfill(len(self)))
 
     def __ror__(self, other):
-        selfint = literal_eval("0b" + self)
-        otherint = literal_eval("0b" + other)
+        selfint = int(self, 2)
+        otherint = int(other, 2)
         resultint = otherint | selfint
         return _BitString(bin(resultint)[2:].zfill(len(self)))
 
     def __rxor__(self, other):
-        selfint = literal_eval("0b" + self)
-        otherint = literal_eval("0b" + other)
+        selfint = int(self, 2)
+        otherint = int(other, 2)
         resultint = otherint ^ selfint
+        return _BitString(bin(resultint)[2:].zfill(len(self)))
+
+    def __invert__(self):
+        selfint = int(self, 2)
+        resultint = ((1 << len(self)) - 1) ^ selfint
         return _BitString(bin(resultint)[2:].zfill(len(self)))
 
     def __repr__(self):
@@ -470,7 +475,7 @@ def _sub_clade(clade, term_names):
     return sub_clade
 
 
-def _count_clades(trees):
+def _count_clades(trees, term_names=None):
     """Count distinct clades (different sets of terminal names) in the trees (PRIVATE).
 
     Return a tuple first a dict of bitstring (representing clade) and a tuple of its count of
@@ -483,10 +488,18 @@ def _count_clades(trees):
     """
     bitstrs = {}
     tree_count = 0
+    canonical_term_names = term_names
     for tree in trees:
         tree_count += 1
-        clade_bitstrs = _tree_to_bitstrs(tree)
+        tree_term_names = [term.name for term in tree.find_clades(terminal=True)]
+        if canonical_term_names is None:
+            canonical_term_names = tree_term_names
+        elif Counter(canonical_term_names) != Counter(tree_term_names):
+            raise ValueError("Taxons in provided trees should be consistent")
+        clade_bitstrs = _tree_to_bitstrs(tree, canonical_term_names)
         for clade in tree.find_clades(terminal=False):
+            if len(clade.clades) == 1 and clade is not tree.root:
+                continue
             bitstr = clade_bitstrs[clade]
             if bitstr in bitstrs:
                 count, sum_bl = bitstrs[bitstr]
@@ -495,6 +508,16 @@ def _count_clades(trees):
                 bitstrs[bitstr] = (count, sum_bl)
             else:
                 bitstrs[bitstr] = (1, clade.branch_length or 0)
+        if tree.root.is_terminal():
+            bitstr = _BitString("1" * len(canonical_term_names))
+            if bitstr in bitstrs:
+                count, sum_bl = bitstrs[bitstr]
+                bitstrs[bitstr] = (
+                    count + 1,
+                    sum_bl + (tree.root.branch_length or 0),
+                )
+            else:
+                bitstrs[bitstr] = (1, tree.root.branch_length or 0)
     return bitstrs, tree_count
 
 
@@ -511,7 +534,7 @@ def get_support(target_tree, trees, len_trees=None):
             when len(trees) is not a valid operation.
 
     """
-    term_names = sorted(term.name for term in target_tree.find_clades(terminal=True))
+    term_names = [term.name for term in target_tree.find_clades(terminal=True)]
     bitstrs = {}
 
     size = len_trees
@@ -526,10 +549,17 @@ def get_support(target_tree, trees, len_trees=None):
             ) from None
 
     for clade in target_tree.find_clades(terminal=False):
+        if len(clade.clades) == 1 and clade is not target_tree.root:
+            continue
         bitstr = _clade_to_bitstr(clade, term_names)
         bitstrs[bitstr] = (clade, 0)
     for tree in trees:
+        tree_term_names = [term.name for term in tree.find_clades(terminal=True)]
+        if Counter(term_names) != Counter(tree_term_names):
+            raise ValueError("Taxons in provided trees should be consistent")
         for clade in tree.find_clades(terminal=False):
+            if len(clade.clades) == 1 and clade is not tree.root:
+                continue
             bitstr = _clade_to_bitstr(clade, term_names)
             if bitstr in bitstrs:
                 c, t = bitstrs[bitstr]
@@ -620,13 +650,34 @@ def _clade_to_bitstr(clade, tree_term_names):
     return _BitString.from_bool((name in clade_term_names) for name in tree_term_names)
 
 
-def _tree_to_bitstrs(tree):
+def _tree_to_bitstrs(tree, term_names=None):
     """Create a dict of a tree's clades to corresponding BitStrings (PRIVATE)."""
     clades_bitstrs = {}
-    term_names = [term.name for term in tree.find_clades(terminal=True)]
-    for clade in tree.find_clades(terminal=False):
-        bitstr = _clade_to_bitstr(clade, term_names)
-        clades_bitstrs[clade] = bitstr
+    if term_names is None:
+        term_names = [term.name for term in tree.find_clades(terminal=True)]
+
+    n = len(term_names)
+    name_to_bit = {}
+    for index, name in enumerate(term_names):
+        if name not in name_to_bit:
+            name_to_bit[name] = 1 << (n - 1 - index)
+
+    stack = [(tree.root, False)]
+    masks = {}
+    while stack:
+        clade, visited = stack.pop()
+        if not visited:
+            stack.append((clade, True))
+            for child in reversed(clade.clades):
+                stack.append((child, False))
+        elif clade.is_terminal():
+            masks[clade] = name_to_bit.get(clade.name, 0)
+        else:
+            mask = 0
+            for child in clade.clades:
+                mask |= masks[child]
+            masks[clade] = mask
+            clades_bitstrs[clade] = _BitString(format(mask, f"0{n}b"))
     return clades_bitstrs
 
 
