@@ -14,7 +14,7 @@ adam consensus.
 
 import itertools
 import random
-from ast import literal_eval
+from collections import Counter
 
 from Bio.Align import MultipleSeqAlignment
 from Bio.Phylo import BaseTree
@@ -131,39 +131,44 @@ class _BitString(str):
             )
 
     def __and__(self, other):
-        selfint = literal_eval("0b" + self)
-        otherint = literal_eval("0b" + other)
+        selfint = int(self, 2)
+        otherint = int(other, 2)
         resultint = selfint & otherint
         return _BitString(bin(resultint)[2:].zfill(len(self)))
 
     def __or__(self, other):
-        selfint = literal_eval("0b" + self)
-        otherint = literal_eval("0b" + other)
+        selfint = int(self, 2)
+        otherint = int(other, 2)
         resultint = selfint | otherint
         return _BitString(bin(resultint)[2:].zfill(len(self)))
 
     def __xor__(self, other):
-        selfint = literal_eval("0b" + self)
-        otherint = literal_eval("0b" + other)
+        selfint = int(self, 2)
+        otherint = int(other, 2)
         resultint = selfint ^ otherint
         return _BitString(bin(resultint)[2:].zfill(len(self)))
 
     def __rand__(self, other):
-        selfint = literal_eval("0b" + self)
-        otherint = literal_eval("0b" + other)
+        selfint = int(self, 2)
+        otherint = int(other, 2)
         resultint = otherint & selfint
         return _BitString(bin(resultint)[2:].zfill(len(self)))
 
     def __ror__(self, other):
-        selfint = literal_eval("0b" + self)
-        otherint = literal_eval("0b" + other)
+        selfint = int(self, 2)
+        otherint = int(other, 2)
         resultint = otherint | selfint
         return _BitString(bin(resultint)[2:].zfill(len(self)))
 
     def __rxor__(self, other):
-        selfint = literal_eval("0b" + self)
-        otherint = literal_eval("0b" + other)
+        selfint = int(self, 2)
+        otherint = int(other, 2)
         resultint = otherint ^ selfint
+        return _BitString(bin(resultint)[2:].zfill(len(self)))
+
+    def __invert__(self):
+        selfint = int(self, 2)
+        resultint = ((1 << len(self)) - 1) ^ selfint
         return _BitString(bin(resultint)[2:].zfill(len(self)))
 
     def __repr__(self):
