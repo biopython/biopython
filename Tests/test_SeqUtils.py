@@ -14,6 +14,7 @@ from Bio.Seq import Seq
 from Bio.SeqRecord import SeqRecord
 from Bio.SeqUtils import CodonAdaptationIndex
 from Bio.SeqUtils import gc_fraction
+from Bio.SeqUtils import GC123
 from Bio.SeqUtils import GC_skew
 from Bio.SeqUtils import molecular_weight
 from Bio.SeqUtils import seq1
@@ -389,6 +390,22 @@ TTT	0.886
 
         with self.assertRaises(ValueError):
             gc_fraction(seq, "other string")
+
+    def test_GC123(self):
+        """Tests GC123 function."""
+        seq = "ACTGTN"
+        self.assertEqual(GC123(seq), (40.0, 50.0, 50.0, 0.0))
+
+        # Mixed case is handled
+
+        self.assertEqual(GC123(seq.lower()), (40.0, 50.0, 50.0, 0.0))
+
+        # An RNA sequence must give the same result as its DNA equivalent
+
+        dna = "GGATCTTCGGATCT"
+        rna = "GGAUCUUCGGAUCU"
+        self.assertEqual(GC123(rna), GC123(dna))
+        self.assertEqual(GC123(rna), (50.0, 60.0, 60.0, 25.0))
 
     def test_GC_skew(self):
         s = "A" * 50
